@@ -1,0 +1,1 @@
+const fs=require('fs');let h=fs.readFileSync('template.html','utf8').replace('/*ENGINE*/',fs.readFileSync('engine.js','utf8').trim()).replace('/*ROADS*/',fs.readFileSync('roads.json','utf8'));for(let m of h.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(m[1]);fs.writeFileSync('index.html',h)

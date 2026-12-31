@@ -1,0 +1,39 @@
+const GAME = (() => {
+const cap=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+const DEF={
+ hall:{name:'Ayuntamiento',cost:280,hp:470,kind:'hall',sec:30},
+ chapel:{name:'Ermita de Santa Ana',cost:200,hp:260,kind:'chapel',sec:25},
+ tavern:{name:'Bar de la plaza',cost:180,hp:220,kind:'tavern',sec:20},
+ farm:{name:'Era de cereal',cost:130,hp:130,kind:'farm',rate:30,sec:12},
+ well:{name:'Pozo',cost:120,hp:140,kind:'well',rate:24,sec:12},
+ store:{name:'Pósito',cost:150,hp:230,kind:'store',sec:18},
+ tower:{name:'Torre de guardia',cost:200,hp:220,kind:'tower',damage:15,range:5,sec:20},
+ cannon:{name:'Trabuco',cost:160,hp:160,kind:'cannon',damage:23,range:3.3,sec:18},
+ barracks:{name:'Cuartel',cost:180,hp:210,kind:'barracks',sec:18},
+ house:{name:'Casa de vecinos',cost:100,hp:140,kind:'house',sec:10},
+ wall:{name:'Tapia',cost:35,hp:200,kind:'wall',sec:4}
+};
+const TROOP={guard:{name:'Mozo',cost:35,hp:95,damage:14,range:1.35,speed:1.8,sec:3},archer:{name:'Arquera',cost:45,hp:55,damage:17,range:3.4,speed:1.65,sec:4},giant:{name:'Fortachón',cost:90,hp:235,damage:26,range:1.3,speed:1.15,sec:6}};
+const starter=[['hall',12,14],['chapel',13,21],['tavern',15,11],['farm',5,9],['well',17,12],['store',10,10],['tower',10,16],['cannon',15,16],['barracks',8,13],['house',6,16],['house',17,17],['house',8,6]];
+function rng(seed){let z=seed>>>0;return ()=>{z=(Math.imul(z,1664525)+1013904223)>>>0;return z/4294967296}}
+function fresh(now=Date.now()){return {schema:1,gold:700,grain:450,cups:0,builds:starter.map(([type,x,y],i)=>({id:i+1,type,x,y,lv:1,ready:0})),nextId:13,army:{guard:5,archer:3,giant:1},queue:[],last:now,searches:0,wins:0,losses:0,record:[],aliases:{}}}
+const lvl=s=>s.builds.find(x=>x.type==='hall').lv;
+const limit=s=>500+400*s.builds.filter(b=>b.type==='store').reduce((n,b)=>n+b.lv,0)+300*lvl(s);
+const slots=s=>10+4*lvl(s);
+const armyCount=s=>Object.values(s.army).reduce((a,b)=>a+b,0)+s.queue.length;
+function tick(s,now=Date.now()){let elapsed=cap((now-s.last)/1000,0,8*3600);for(const b of s.builds){if(b.ready&&b.ready<=now){b.lv++;b.ready=0}let r=DEF[b.type].rate;if(r){let key=b.type==='farm'?'grain':'gold';s[key]=Math.min(limit(s),s[key]+r*b.lv*elapsed/60)}}s.queue=s.queue.filter(q=>{if(q.ready<=now){s.army[q.type]++;return false}return true});s.last=Math.max(now,s.last);return s}
+function upgrade(s,id,now=Date.now()){let b=s.builds.find(b=>b.id===id);if(!b||b.ready||b.lv>=6||b.type!=='hall'&&b.lv>=lvl(s)+1)return 'No disponible';if(s.builds.filter(b=>b.ready).length>=2)return 'Los dos constructores están ocupados';let c=DEF[b.type].cost*b.lv;if(s.gold<c)return 'Faltan monedas';s.gold-=c;b.ready=now+DEF[b.type].sec*b.lv*1000;return ''}
+function train(s,type,now=Date.now()){let d=TROOP[type];if(!d||armyCount(s)>=slots(s)||s.grain<d.cost)return 'No hay espacio o cereal suficiente';s.grain-=d.cost;s.queue.push({type,ready:Math.max(now,...s.queue.map(q=>q.ready))+d.sec*1000});return ''}
+function add(s,type,x,y){let d=DEF[type];if(!d||type==='hall'||type==='chapel'||type==='tavern'||x<2||y<2||x>21||y>21||s.builds.some(b=>Math.hypot(b.x-x,b.y-y)<(type==='wall'?1:1.7)))return 'Busca una parcela libre';if(s.gold<d.cost)return 'Faltan monedas';if(s.builds.length>=16+lvl(s)*5)return 'Mejora el Ayuntamiento para ampliar el pueblo';s.gold-=d.cost;s.builds.push({id:s.nextId++,type,x,y,lv:1,ready:0});return ''}
+const NAMES=['Las Eras','Valdecuervo','La Atalaya','Llanos del Alba','Castilviejo','Tierra del Olmo','La Loma Dorada','Peñasol'];
+function rival(s,seed){const r=rng(seed),tier=cap(1+Math.floor(s.cups/140),1,6),n=8+tier*2,builds=[],types=['hall','store','farm','well','tower','cannon','house','barracks','wall','tower','cannon'];while(builds.length<n){let x=5+Math.floor(r()*14),y=5+Math.floor(r()*14);if(builds.some(b=>Math.hypot(b.x-x,b.y-y)<2.05))continue;let type=types[builds.length%types.length];if(builds.length&&type==='hall')type='house';const lv=Math.max(1,tier-(r()<.4?1:0));builds.push({id:builds.length+1,type,x,y,lv,hp:DEF[type].hp*lv,max:DEF[type].hp*lv,next:0})}return {name:NAMES[Math.floor(r()*NAMES.length)],tier,seed,gold:Math.floor(230+tier*180+r()*180),grain:Math.floor(150+tier*110+r()*140),cups:18+tier*2,builds}}
+function begin(enemy,army){return {enemy:JSON.parse(JSON.stringify(enemy)),reserve:{...army},units:[],time:0,last:0,events:[],finished:false,spent:{guard:0,archer:0,giant:0},stars:0,pct:0}}
+function deploy(b,type,x,y){if(b.finished||!b.reserve[type]||x<0||y<0||x>24||y>24||!(x<=3||x>=21||y<=3||y>=21))return false;b.reserve[type]--;b.spent[type]++;b.units.push({id:b.units.length+1,type,x,y,hp:TROOP[type].hp,max:TROOP[type].hp,next:0});return true}
+function status(b){let rows=b.enemy.builds,dead=rows.filter(q=>q.hp<=0).length;b.pct=Math.floor(dead/rows.length*100);b.stars=Number(rows.some(q=>q.type==='hall'&&q.hp<=0))+Number(b.pct>=50)+Number(b.pct===100);return b}
+function step(b,dt=.25){if(b.finished)return;dt=cap(dt,0,.25);b.time+=dt;b.events=b.events.filter(e=>b.time-e.time<.4);let dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+for(let u of b.units){if(u.hp<=0)continue;let d=TROOP[u.type],live=b.enemy.builds.filter(q=>q.hp>0);if(!live.length)break;let t=live.sort((a,c)=>dist(u,a)-dist(u,c)||a.id-c.id)[0],dd=dist(u,t);if(dd<=d.range){if(u.next<=b.time){t.hp=Math.max(0,t.hp-d.damage);u.next=b.time+.9;b.events.push({a:{x:u.x,y:u.y},z:{x:t.x,y:t.y},time:b.time,friend:true})}}else{let v=Math.min(dd-d.range,d.speed*dt);u.x+=(t.x-u.x)*v/dd;u.y+=(t.y-u.y)*v/dd}}
+for(let t of b.enemy.builds){if(t.hp<=0||!DEF[t.type].damage||t.next>b.time)continue;let d=DEF[t.type],u=b.units.filter(x=>x.hp>0&&dist(x,t)<=d.range).sort((a,c)=>dist(a,t)-dist(c,t))[0];if(u){u.hp=Math.max(0,u.hp-d.damage*t.lv);t.next=b.time+1.15;b.events.push({a:{x:t.x,y:t.y},z:{x:u.x,y:u.y},time:b.time,friend:false})}}
+status(b);if(b.pct===100||b.time>=120||!b.units.some(x=>x.hp>0)&&!Object.values(b.reserve).some(Boolean)&&b.units.length)b.finished=true}
+function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;s.gold=Math.min(limit(s),s.gold+loot);s.grain=Math.min(limit(s),s.grain+food);let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let result={name:b.enemy.name,pct:b.pct,stars:b.stars,loot,food,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);return result}
+return {DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,train,add,rival,begin,deploy,step,status,settle,rng}
+})(); if(typeof module!=='undefined')module.exports=GAME;

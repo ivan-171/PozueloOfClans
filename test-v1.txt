@@ -1,0 +1,6 @@
+{
+  tests: 500,
+  wins: 498,
+  stars: [ 2, 6, 20, 472 ],
+  meanDestroyed: 98.2
+}
