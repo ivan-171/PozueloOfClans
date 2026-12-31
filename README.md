@@ -76,3 +76,6 @@ La selección reconoce los píxeles visibles del edificio, incluidos tejados, y 
 
 ### V24 · HUD de juego
 Escudo heráldico original, marca compacta y lectura de recursos. En 320×568, encabezado 54px frente a 69px y los botones Mejorar/Mover visibles completos al entrar (44px). Probado igualmente con Ayuntamiento 6, 2200 copas, 1801/1201 recursos, 393×852 y 844×390 sin desbordamiento; no se modifican reglas ni progreso.
+
+### V25 · Recompensas visibles
+Un contador discreto en Liga muestra las recompensas disponibles de los hitos ya existentes, no añade premios ni exige rachas. Se actualiza al recibir y cobrar premios, y desaparece sin pendientes. Accessible label anuncia el número real. 2.000 pruebas de contador sin mutaciones; Chrome 320×568 nuevo 0, Ayto2 2→1→0 tras cobrar, recarga conserva. Una incursión completa volvió a mostrar 2, y un almacén lleno no consumió ninguna recompensa. También se quitan avisos redundantes de nivel máximo/obra.
