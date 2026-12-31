@@ -29,13 +29,71 @@ function move(s,id,x,y){let b=s.builds.find(q=>q.id===id);if(!b)return 'Edificio
 function rename(s,id,name){let b=s.builds.find(q=>q.id===id);if(!b||b.type!=='house')return 'Solo se pueden renombrar las casas ficticias';name=String(name).trim().slice(0,40);s.aliases=s.aliases||{};if(name)s.aliases[id]=name;else delete s.aliases[id];return ''}
 const NAMES=['Las Eras','Valdecuervo','La Atalaya','Llanos del Alba','Castilviejo','Tierra del Olmo','La Loma Dorada','Peñasol'];
 function rival(s,seed){const r=rng(seed),tier=cap(1+Math.floor(s.cups/140),1,6),n=8+tier*2,builds=[],types=['hall','store','farm','well','tower','cannon','house','barracks','wall','tower','cannon'];while(builds.length<n){let x=5+Math.floor(r()*14),y=5+Math.floor(r()*14);if(builds.some(b=>Math.hypot(b.x-x,b.y-y)<2.05))continue;let type=types[builds.length%types.length];if(builds.length&&type==='hall')type='house';const lv=Math.max(1,tier-(r()<.4?1:0));builds.push({id:builds.length+1,type,x,y,lv,hp:DEF[type].hp*lv,max:DEF[type].hp*lv,next:0})}return {name:NAMES[Math.floor(r()*NAMES.length)],tier,seed,gold:Math.floor(230+tier*180+r()*180),grain:Math.floor(150+tier*110+r()*140),cups:18+tier*2,builds}}
-function begin(enemy,army){return {enemy:JSON.parse(JSON.stringify(enemy)),reserve:{...army},units:[],time:0,last:0,events:[],finished:false,spent:{guard:0,archer:0,giant:0},stars:0,pct:0}}
-function deploy(b,type,x,y){if(b.finished||!b.reserve[type]||x<0||y<0||x>24||y>24||!(x<=3||x>=21||y<=3||y>=21))return false;b.reserve[type]--;b.spent[type]++;b.units.push({id:b.units.length+1,type,x,y,hp:TROOP[type].hp,max:TROOP[type].hp,next:0});return true}
+function begin(enemy,army){return {rules:3,pending:[],impacts:[],enemy:JSON.parse(JSON.stringify(enemy)),reserve:{...army},units:[],time:0,last:0,events:[],finished:false,spent:{guard:0,archer:0,giant:0},stars:0,pct:0}}
+function deploy(b,type,x,y){if(b.finished||!TROOP[type]||!Number.isFinite(x)||!Number.isFinite(y)||!b.reserve[type]||x<0||y<0||x>24||y>24||!(x<=3||x>=21||y<=3||y>=21))return false;b.reserve[type]--;b.spent[type]++;b.units.push({id:b.units.length+1,type,x,y,hp:TROOP[type].hp,max:TROOP[type].hp,next:0});return true}
 function status(b){let rows=b.enemy.builds,dead=rows.filter(q=>q.hp<=0).length;b.pct=Math.floor(dead/rows.length*100);b.stars=Number(rows.some(q=>q.type==='hall'&&q.hp<=0))+Number(b.pct>=50)+Number(b.pct===100);return b}
-function step(b,dt=.25){if(b.finished)return;dt=cap(dt,0,.25);b.time+=dt;b.events=b.events.filter(e=>b.time-e.time<.4);let dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+function legacyStep(b,dt=.25){if(b.finished)return;dt=cap(dt,0,.25);b.time+=dt;b.events=b.events.filter(e=>b.time-e.time<.4);let dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
 for(let u of b.units){if(u.hp<=0)continue;let d=TROOP[u.type],live=b.enemy.builds.filter(q=>q.hp>0);if(!live.length)break;let t=live.sort((a,c)=>dist(u,a)-dist(u,c)||a.id-c.id)[0],dd=dist(u,t);if(dd<=d.range){if(u.next<=b.time){t.hp=Math.max(0,t.hp-d.damage);u.next=b.time+.9;b.events.push({a:{x:u.x,y:u.y},z:{x:t.x,y:t.y},time:b.time,friend:true})}}else{let v=Math.min(dd-d.range,d.speed*dt);u.x+=(t.x-u.x)*v/dd;u.y+=(t.y-u.y)*v/dd}}
 for(let t of b.enemy.builds){if(t.hp<=0||!DEF[t.type].damage||t.next>b.time)continue;let d=DEF[t.type],u=b.units.filter(x=>x.hp>0&&dist(x,t)<=d.range).sort((a,c)=>dist(a,t)-dist(c,t))[0];if(u){u.hp=Math.max(0,u.hp-d.damage*t.lv);t.next=b.time+1.15;b.events.push({a:{x:t.x,y:t.y},z:{x:u.x,y:u.y},time:b.time,friend:false})}}
 status(b);if(b.pct===100||b.time>=120||!b.units.some(x=>x.hp>0)&&!Object.values(b.reserve).some(Boolean)&&b.units.length)b.finished=true}
+// Fictional board geometry. An obstacle is the footprint of an intact game building.
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const radius=b=>b.type==='wall'?.47:b.type==='hall'?.85:.70;
+function segmentClear(a,z,live,ignore=0){
+ const dx=z.x-a.x,dy=z.y-a.y,den=dx*dx+dy*dy;
+ for(const o of live){if(o.id===ignore)continue;let r=radius(o)+.12;
+  let t=den?cap(((o.x-a.x)*dx+(o.y-a.y)*dy)/den,0,1):0;
+  if(Math.hypot(a.x+dx*t-o.x,a.y+dy*t-o.y)<r)return false;
+ }return true
+}
+function approach(u,t,live,d){
+ let dd=distance(u,t),v=Math.max(0,dd-d.range+.04),goal={x:u.x+(t.x-u.x)*v/(dd||1),y:u.y+(t.y-u.y)*v/(dd||1)};
+ if(segmentClear(u,goal,live,t.id))return goal;
+ // Fixed half-tile graph, searched only when direct motion is obstructed.
+ const size=49,unit=.5,idx=(x,y)=>y*size+x,coord=j=>({x:(j%size)*unit,y:Math.floor(j/size)*unit});
+ const seen=new Int32Array(size*size).fill(-2),q=[];let sx=Math.round(u.x/unit),sy=Math.round(u.y/unit),start=idx(sx,sy);seen[start]=-1;q.push(start);
+ const blocked=p=>live.some(o=>distance(p,o)<radius(o)+.12);
+ let found=-1;
+ for(let h=0;h<q.length;h++){let j=q[h],p=coord(j);if(distance(p,t)<=d.range-.02&&!blocked(p)){found=j;break}
+ let x=j%size,y=Math.floor(j/size);
+ for(let [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){let a=x+dx,c=y+dy;if(a<0||a>=size||c<0||c>=size)continue;let k=idx(a,c);if(seen[k]!==-2)continue;let z=coord(k);if(blocked(z)||!segmentClear(p,z,live))continue;seen[k]=j;q.push(k)}
+ }
+ if(found<0)return null;
+ let path=[];for(let j=found;j!==start&&j>=0;j=seen[j])path.unshift(coord(j));
+ // Take the farthest visible waypoint rather than following grid corners.
+ for(let k=path.length-1;k>=0;k--)if(segmentClear(u,path[k],live))return path[k];
+ return null
+}
+function launch(b,source,target,friend,damage,kind){
+ const delay=kind==='archer'||kind==='tower'? .5: .25;
+ b.pending.push({source:source.id,target:target.id,friend,damage,kind,time:b.time,hit:b.time+delay,a:{x:source.x,y:source.y},z:{x:target.x,y:target.y}})
+}
+function step(b,dt=.25){
+ if(b.rules!==3)return legacyStep(b,dt);
+ if(b.finished)return;dt=cap(dt,0,.25);b.time=Math.min(120,b.time+dt);b.pending=b.pending||[];b.impacts=(b.impacts||[]).filter(e=>b.time-e.time<.72);b.events=[];
+ let buildings=b.enemy.builds,units=b.units;
+ // At contact, verify both participants still exist and are alive; no post-KO damage.
+ const waiting=[];for(const e of b.pending){
+  let a=(e.friend?units:buildings).find(x=>x.id===e.source),z=(e.friend?buildings:units).find(x=>x.id===e.target);
+  if(!a||!z||a.hp<=0||z.hp<=0)continue;
+  if(e.hit>b.time+1e-8){waiting.push(e);continue}
+  let before=z.hp;z.hp=Math.max(0,z.hp-e.damage);
+  b.impacts.push({...e,z:{x:z.x,y:z.y},time:b.time,loss:before-z.hp,ko:z.hp===0});
+ }b.pending=waiting.filter(e=>(e.friend?units:buildings).some(x=>x.id===e.source&&x.hp>0)&&(e.friend?buildings:units).some(x=>x.id===e.target&&x.hp>0));
+ if(b.time>=120){status(b);b.finished=true;b.pending=[];return;}
+ for(const u of units){u.prevX=u.x;u.prevY=u.y;if(u.hp<=0)continue;let d=TROOP[u.type],live=buildings.filter(q=>q.hp>0);if(!live.length)break;
+  let targets=u.type==='giant'&&live.some(q=>DEF[q.type].damage)?live.filter(q=>DEF[q.type].damage):live;
+  let t=targets.find(q=>q.id===u.target);if(!t){t=targets.slice().sort((a,c)=>distance(u,a)-distance(u,c)||a.id-c.id)[0];u.target=t.id;u.way=null}
+  let dd=distance(u,t);
+  if(dd<=d.range){u.way=null;if(u.next<=b.time){u.next=b.time+.9;launch(b,u,t,true,d.damage,u.type)}}else{
+   if(!u.way||distance(u,u.way)<.045||!segmentClear(u,u.way,live,t.id)){u.way=approach(u,t,live,d);if(!u.way){ // If a wall actually blocks every path, attack the closest wall.
+     let reachable=live.filter(o=>o.type==='wall'&&distance(u,o)<=d.range+.08).sort((a,c)=>distance(u,a)-distance(u,c));if(reachable.length&&u.next<=b.time){u.next=b.time+.9;launch(b,u,reachable[0],true,d.damage,u.type)}continue}}
+   let wd=distance(u,u.way);if(wd>1e-8){let v=Math.min(wd,d.speed*dt);u.x+=(u.way.x-u.x)*v/wd;u.y+=(u.way.y-u.y)*v/wd}
+  }
+ }
+ for(const t of buildings){if(t.hp<=0||!DEF[t.type].damage||t.next>b.time)continue;let d=DEF[t.type],u=units.filter(x=>x.hp>0&&distance(x,t)<=d.range).sort((a,c)=>distance(a,t)-distance(c,t)||a.id-c.id)[0];if(u){t.next=b.time+1.15;launch(b,t,u,false,d.damage*t.lv,t.type)}}
+ status(b);if(b.pct===100||b.time>=120||!units.some(x=>x.hp>0)&&!Object.values(b.reserve).some(Boolean)&&units.length){b.finished=true;b.pending=[]}
+}
 function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;s.gold=Math.min(limit(s),s.gold+loot);s.grain=Math.min(limit(s),s.grain+food);let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let result={name:b.enemy.name,pct:b.pct,stars:b.stars,loot,food,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);return result}
-return {DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,train,add,move,rename,rival,begin,deploy,step,status,settle,rng}
+return {DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,train,add,move,rename,rival,begin,deploy,step,status,settle,rng,segmentClear,radius}
 })(); if(typeof module!=='undefined')module.exports=GAME;

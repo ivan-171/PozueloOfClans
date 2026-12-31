@@ -1,0 +1,14 @@
+{
+  battles: 1200,
+  impacts: 261866,
+  pending: 414709,
+  summary: [
+    { tier: 1, wins: 200, all: 200, ticks: 21661 },
+    { tier: 2, wins: 199, all: 109, ticks: 40319 },
+    { tier: 3, wins: 103, all: 3, ticks: 52439 },
+    { tier: 4, wins: 30, all: 0, ticks: 48773 },
+    { tier: 5, wins: 10, all: 0, ticks: 50246 },
+    { tier: 6, wins: 3, all: 0, ticks: 54203 }
+  ],
+  legacy: 'PASS'
+}
