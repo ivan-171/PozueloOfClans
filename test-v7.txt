@@ -1,0 +1,53 @@
+{
+  "paired": 800,
+  "results": [
+    {
+      "tier": 1,
+      "wins": [
+        200,
+        200
+      ],
+      "meanStars": [
+        3,
+        3
+      ]
+    },
+    {
+      "tier": 2,
+      "wins": [
+        194,
+        198
+      ],
+      "meanStars": [
+        2.395,
+        2.705
+      ]
+    },
+    {
+      "tier": 3,
+      "wins": [
+        132,
+        142
+      ],
+      "meanStars": [
+        1.105,
+        1.24
+      ]
+    },
+    {
+      "tier": 4,
+      "wins": [
+        63,
+        70
+      ],
+      "meanStars": [
+        0.42,
+        0.48
+      ]
+    }
+  ],
+  "oldSnapshot": "PASS",
+  "researchLock": "PASS",
+  "persistent": "PASS",
+  "forgeGate": "PASS"
+}
