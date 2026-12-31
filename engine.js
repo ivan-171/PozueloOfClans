@@ -19,11 +19,33 @@ function rng(seed){let z=seed>>>0;return ()=>{z=(Math.imul(z,1664525)+1013904223
 function fresh(now=Date.now()){return {schema:1,gold:700,grain:450,cups:0,builds:starter.map(([type,x,y],i)=>({id:i+1,type,x,y,lv:1,ready:0})),nextId:13,army:{guard:5,archer:3,giant:1},queue:[],last:now,searches:0,wins:0,losses:0,record:[],aliases:{}}}
 const lvl=s=>s.builds.find(x=>x.type==='hall').lv;
 const limit=s=>500+400*s.builds.filter(b=>b.type==='store').reduce((n,b)=>n+b.lv,0)+300*lvl(s);
-const slots=s=>10+4*lvl(s);
+const slots=s=>10+4*lvl(s)+2*s.builds.filter(b=>b.type==='barracks').reduce((n,b)=>n+Math.max(0,b.lv-1),0);
 const armyCount=s=>Object.values(s.army).reduce((a,b)=>a+b,0)+s.queue.length;
-function tick(s,now=Date.now()){let elapsed=cap((now-s.last)/1000,0,8*3600);for(const b of s.builds){if(b.ready&&b.ready<=now){b.lv++;b.ready=0}let r=DEF[b.type].rate;if(r){let key=b.type==='farm'?'grain':'gold';s[key]=Math.min(limit(s),s[key]+r*b.lv*elapsed/60)}}s.queue=s.queue.filter(q=>{if(q.ready<=now){s.army[q.type]++;return false}return true});s.last=Math.max(now,s.last);return s}
-function upgrade(s,id,now=Date.now()){let b=s.builds.find(b=>b.id===id);if(!b||b.ready||b.lv>=6||b.type!=='hall'&&b.lv>=lvl(s)+1)return 'No disponible';if(s.builds.filter(b=>b.ready).length>=2)return 'Los dos constructores están ocupados';let c=DEF[b.type].cost*b.lv;if(s.gold<c)return 'Faltan monedas';s.gold-=c;b.ready=now+DEF[b.type].sec*b.lv*1000;return ''}
+const upgradeCost=b=>DEF[b.type].cost*b.lv;
+const upgradeDuration=b=>DEF[b.type].sec*[1,3,7,15,30][Math.min(4,Math.max(0,b.lv-1))];
+const rates=s=>s.builds.reduce((out,b)=>{if(DEF[b.type].rate)out[b.type==='farm'?'grain':'gold']+=DEF[b.type].rate*b.lv;return out},{gold:0,grain:0});
+function credit(s,k,value){let lim=limit(s);if(s[k]<lim)s[k]+=Math.min(Math.max(0,value),lim-s[k])}
+function tick(s,now=Date.now()){
+ if(now<s.last)return s;
+ let at=Math.max(s.last,now-8*3600000);
+ const complete=t=>{for(const b of s.builds)if(b.ready&&b.ready<=t){b.lv++;b.ready=0;delete b.started;delete b.duration}};
+ const earn=ms=>{if(ms<=0)return;let r=rates(s);credit(s,'gold',r.gold*ms/60000);credit(s,'grain',r.grain*ms/60000)};
+ complete(at);
+ let boundaries=s.builds.filter(b=>b.ready>at&&b.ready<=now).map(b=>b.ready).sort((a,b)=>a-b);
+ for(let t of boundaries){earn(t-at);at=t;complete(t)}
+ earn(now-at);
+ s.queue=s.queue.filter(q=>{if(q.ready<=now){s.army[q.type]++;return false}return true});s.last=now;return s
+}
+function upgrade(s,id,now=Date.now()){
+ let b=s.builds.find(b=>b.id===id);if(!b||b.ready||b.lv>=6||b.type!=='hall'&&b.lv>=lvl(s)+1)return 'No disponible';if(s.builds.filter(b=>b.ready).length>=2)return 'Los dos constructores están ocupados';let c=upgradeCost(b);if(s.gold<c)return 'Faltan monedas';s.gold-=c;b.duration=upgradeDuration(b)*1000;b.started=now;b.ready=now+b.duration;return ''
+}
 function train(s,type,now=Date.now()){let d=TROOP[type];if(!d||armyCount(s)>=slots(s)||s.grain<d.cost)return 'No hay espacio o cereal suficiente';s.grain-=d.cost;s.queue.push({type,ready:Math.max(now,...s.queue.map(q=>q.ready))+d.sec*1000});return ''}
+function refillPlan(s){
+ let demand=s.lastArmy&&Object.values(s.lastArmy).some(Boolean)?s.lastArmy:{guard:5,archer:3,giant:1},types=[],spaces=slots(s)-armyCount(s),cost=0;
+ for(let k of Object.keys(TROOP)){let existing=(s.army[k]||0)+s.queue.filter(q=>q.type===k).length;for(let i=existing;i<demand[k]&&spaces>0;i++){types.push(k);cost+=TROOP[k].cost;spaces--}}
+ return {types,cost,sec:types.reduce((a,k)=>a+TROOP[k].sec,0)}
+}
+function refill(s,now=Date.now()){let p=refillPlan(s);if(!p.types.length)return 'La formación ya está lista o no hay espacio';if(s.grain<p.cost)return 'Faltan cereales para completar la formación';for(let k of p.types){let error=train(s,k,now);if(error)throw new Error(error)}return ''}
 function add(s,type,x,y){let d=DEF[type];if(!d||type==='hall'||type==='chapel'||type==='tavern'||x<2||y<2||x>21||y>21||s.builds.some(b=>Math.hypot(b.x-x,b.y-y)<(type==='wall'?1:1.7)))return 'Busca una parcela libre';if(s.gold<d.cost)return 'Faltan monedas';if(s.builds.length>=16+lvl(s)*5)return 'Mejora el Ayuntamiento para ampliar el pueblo';s.gold-=d.cost;s.builds.push({id:s.nextId++,type,x,y,lv:1,ready:0});return ''}
 function move(s,id,x,y){let b=s.builds.find(q=>q.id===id);if(!b)return 'Edificio no encontrado';if(!Number.isInteger(x)||!Number.isInteger(y)||x<2||y<2||x>21||y>21)return 'Elige una parcela dentro de la aldea';if(s.builds.some(q=>q.id!==id&&Math.hypot(q.x-x,q.y-y)<(b.type==='wall'?1:1.7)))return 'La parcela está ocupada';b.x=x;b.y=y;return ''}
 function rename(s,id,name){let b=s.builds.find(q=>q.id===id);if(!b||b.type!=='house')return 'Solo se pueden renombrar las casas ficticias';name=String(name).trim().slice(0,40);s.aliases=s.aliases||{};if(name)s.aliases[id]=name;else delete s.aliases[id];return ''}
@@ -94,6 +116,6 @@ function step(b,dt=.25){
  for(const t of buildings){if(t.hp<=0||!DEF[t.type].damage||t.next>b.time)continue;let d=DEF[t.type],u=units.filter(x=>x.hp>0&&distance(x,t)<=d.range).sort((a,c)=>distance(a,t)-distance(c,t)||a.id-c.id)[0];if(u){t.next=b.time+1.15;launch(b,t,u,false,d.damage*t.lv,t.type)}}
  status(b);if(b.pct===100||b.time>=120||!units.some(x=>x.hp>0)&&!Object.values(b.reserve).some(Boolean)&&units.length){b.finished=true;b.pending=[]}
 }
-function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;s.gold=Math.min(limit(s),s.gold+loot);s.grain=Math.min(limit(s),s.grain+food);let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let result={name:b.enemy.name,pct:b.pct,stars:b.stars,loot,food,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);return result}
-return {DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,train,add,move,rename,rival,begin,deploy,step,status,settle,rng,segmentClear,radius}
+function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);if(Object.values(b.spent).some(Boolean))s.lastArmy={...b.spent};let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;credit(s,'gold',loot);credit(s,'grain',food);let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let result={name:b.enemy.name,pct:b.pct,stars:b.stars,loot,food,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);return result}
+return {DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,move,rename,rival,begin,deploy,step,status,settle,rng,segmentClear,radius}
 })(); if(typeof module!=='undefined')module.exports=GAME;

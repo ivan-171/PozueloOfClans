@@ -1,0 +1,8 @@
+{
+  cases: 2000,
+  production54: 'PASS',
+  offlinePartition: 'PASS',
+  builders: 'PASS',
+  rollback: 'PASS',
+  refill: 'PASS'
+}
