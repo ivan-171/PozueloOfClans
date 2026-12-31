@@ -25,3 +25,6 @@ Pruebas: `node test-v6.cjs` 1.200 pares de simulaciones antes/después de mejora
 
 **V7.0**: Fragua de Pozuelo modelada en Blender; edificio único desbloqueado en Ayuntamiento 2. Investigación permanente de cada tropa, una a la vez: PS +12% y daño +14% por nivel (redondeo entero), limitadas por Ayuntamiento y nivel de Fragua. La ficha muestra estadísticas actuales/futuras, coste y duración. Las incursiones llevan instantánea de tecnología al empezar, las mejoras posteriores no cambian una pelea en marcha, los guardados anteriores se mantienen.
 Pruebas: `node test-v7.cjs` 800 parejas de simulaciones antes/después de mejora (1.600 batallas) y puertas de nivel, snapshots, recarga. Chrome 393×852: Fragua bloqueada en nivel1; construcción 220 monedas al nivel2, investigación del Mozo por 140 cereal y 45s, recarga mantiene cola, nivel2 PS106/daño16, batalla con unidad nivel2 y victoria100%, 108 copas tras recarga.
+
+### V8 — Un pueblo con vida
+Vecinos y carros animados de arte original, mapa navegable con zoom y calles públicas etiquetadas al acercarse. HUD fijo y panel desplazable/expandible; escritorio con panel lateral. Efectos de sonido opcionales (sin música), nombres accesibles en recursos. Motor de V7 conservado. QA 320×568, 393×852, 900×850 en Chrome; incursión completa de prueba y persistencia de conquista, copas y sonido.
