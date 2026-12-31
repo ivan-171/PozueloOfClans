@@ -73,3 +73,6 @@ Cinco renders 3D originales: casa encalada y casa de adobe con sus evoluciones, 
 
 ### V23 · Interacción con el mundo
 La selección reconoce los píxeles visibles del edificio, incluidos tejados, y prioriza el que se dibuja delante. Un toque cercano sigue siendo válido como apoyo. Zoom anclado al cursor/gesto y desplazamiento limitado para no perder la aldea. 380.928 verificaciones de máscaras, 1.728 de anclaje y 16 combinaciones de límites. En Chrome: selección directa de casa, torre y ermita, arrastre sin selección accidental, rueda centrada, traslado válido y rechazo fuera de la aldea, incursión real 100% y 108 copas tras recargar. Pinza probada matemáticamente, no en iPhone físico.
+
+### V24 · HUD de juego
+Escudo heráldico original, marca compacta y lectura de recursos. En 320×568, encabezado 54px frente a 69px y los botones Mejorar/Mover visibles completos al entrar (44px). Probado igualmente con Ayuntamiento 6, 2200 copas, 1801/1201 recursos, 393×852 y 844×390 sin desbordamiento; no se modifican reglas ni progreso.
