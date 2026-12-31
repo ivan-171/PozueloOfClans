@@ -1,0 +1,229 @@
+{
+  "scenarios": 1280,
+  "results": [
+    {
+      "name": "inicio",
+      "army": 10.85,
+      "n": 160,
+      "winRate": 0.9875,
+      "threeStarRate": 0.89375,
+      "meanStars": 2.84375,
+      "meanCups": 50.3125,
+      "tiers": {
+        "1": 115,
+        "2": 45
+      },
+      "groups": {
+        "1": {
+          "n": 115,
+          "wins": 115,
+          "three": 115
+        },
+        "2": {
+          "n": 45,
+          "wins": 43,
+          "three": 28
+        }
+      }
+    },
+    {
+      "name": "inicio incompleto",
+      "army": 4.15,
+      "n": 160,
+      "winRate": 0.9375,
+      "threeStarRate": 0.3875,
+      "meanStars": 2.10625,
+      "meanCups": 32.95,
+      "tiers": {
+        "1": 160
+      },
+      "groups": {
+        "1": {
+          "n": 160,
+          "wins": 150,
+          "three": 62
+        }
+      }
+    },
+    {
+      "name": "plata equilibrado",
+      "army": 18.46,
+      "n": 160,
+      "winRate": 0.89375,
+      "threeStarRate": 0.50625,
+      "meanStars": 2.15625,
+      "meanCups": 46.23125,
+      "tiers": {
+        "2": 46,
+        "3": 69,
+        "4": 45
+      },
+      "groups": {
+        "2": {
+          "n": 46,
+          "wins": 46,
+          "three": 46
+        },
+        "3": {
+          "n": 69,
+          "wins": 68,
+          "three": 35
+        },
+        "4": {
+          "n": 45,
+          "wins": 29,
+          "three": 0
+        }
+      }
+    },
+    {
+      "name": "plata rango",
+      "army": 18.52,
+      "n": 160,
+      "winRate": 0.90625,
+      "threeStarRate": 0.5125,
+      "meanStars": 2.2125,
+      "meanCups": 47.99375,
+      "tiers": {
+        "2": 46,
+        "3": 69,
+        "4": 45
+      },
+      "groups": {
+        "2": {
+          "n": 46,
+          "wins": 46,
+          "three": 46
+        },
+        "3": {
+          "n": 69,
+          "wins": 69,
+          "three": 36
+        },
+        "4": {
+          "n": 45,
+          "wins": 30,
+          "three": 0
+        }
+      }
+    },
+    {
+      "name": "oro equilibrado",
+      "army": 27.273,
+      "n": 160,
+      "winRate": 0.8375,
+      "threeStarRate": 0.29375,
+      "meanStars": 1.79375,
+      "meanCups": 44.1625,
+      "tiers": {
+        "3": 46,
+        "4": 69,
+        "5": 45
+      },
+      "groups": {
+        "3": {
+          "n": 46,
+          "wins": 46,
+          "three": 44
+        },
+        "4": {
+          "n": 69,
+          "wins": 61,
+          "three": 3
+        },
+        "5": {
+          "n": 45,
+          "wins": 27,
+          "three": 0
+        }
+      }
+    },
+    {
+      "name": "oro tanque",
+      "army": 31.628999999999998,
+      "n": 160,
+      "winRate": 0.9125,
+      "threeStarRate": 0.38125,
+      "meanStars": 2.05625,
+      "meanCups": 52.85,
+      "tiers": {
+        "3": 46,
+        "4": 69,
+        "5": 45
+      },
+      "groups": {
+        "3": {
+          "n": 46,
+          "wins": 46,
+          "three": 45
+        },
+        "4": {
+          "n": 69,
+          "wins": 65,
+          "three": 16
+        },
+        "5": {
+          "n": 45,
+          "wins": 35,
+          "three": 0
+        }
+      }
+    },
+    {
+      "name": "corona veterano",
+      "army": 49.314,
+      "n": 160,
+      "winRate": 0.89375,
+      "threeStarRate": 0.325,
+      "meanStars": 1.9125,
+      "meanCups": 55.76875,
+      "tiers": {
+        "4": 46,
+        "5": 69,
+        "6": 45
+      },
+      "groups": {
+        "4": {
+          "n": 46,
+          "wins": 46,
+          "three": 46
+        },
+        "5": {
+          "n": 69,
+          "wins": 68,
+          "three": 6
+        },
+        "6": {
+          "n": 45,
+          "wins": 29,
+          "three": 0
+        }
+      }
+    },
+    {
+      "name": "leyenda veterano",
+      "army": 71.262,
+      "n": 160,
+      "winRate": 0.89375,
+      "threeStarRate": 0.23125,
+      "meanStars": 1.85,
+      "meanCups": 65.23125,
+      "tiers": {
+        "5": 46,
+        "6": 114
+      },
+      "groups": {
+        "5": {
+          "n": 46,
+          "wins": 46,
+          "three": 37
+        },
+        "6": {
+          "n": 114,
+          "wins": 97,
+          "three": 0
+        }
+      }
+    }
+  ]
+}

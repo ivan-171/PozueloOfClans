@@ -55,3 +55,6 @@ El inspector muestra el beneficio real de la próxima mejora (p.ej. producción 
 
 ### V17 — Pueblo coherente y mejoras visibles
 Se conservaron las calles públicas como base; los caminos secundarios ficticios conectan cada edificio y decoraciones, rematan tramos en destinos/cruces/salidas y la plaza del Ayuntamiento tiene pavimento. Trasladar un edificio recalcula su acceso. Cuatro nuevos modelos originales para los niveles de Ayuntamiento/torrre/casa, andamios y progreso visibles durante obras, partículas de recurso solo mientras hay espacio. 1.000 disposiciones y viaje completo de construir/aportar/atacar verificados.
+
+### V18 — Rivalidades con identidad
+Núcleo fortificado, anillo, graneros protegidos y aldeas abiertas. Se ven las calles conectadas a los edificios y dos caminos de entrada también en las aldeas ficticias. La distribución cambia sin inflar atributos ni alterar el inicio; comprobación independiente con diferencias de victoria ≤2,5 puntos porcentuales y tres estrellas ≤3,75 puntos porcentuales. Ver BALANCE-V18.md.
