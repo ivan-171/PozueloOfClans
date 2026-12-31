@@ -40,3 +40,6 @@ Acción ofensiva visible sobre el mapa, navegación compacta, cámara inicial m�
 
 ### V12 — Tierra de Campos y menús móviles
 Dirección artística de pergamino, hierro azul y terracota, sin repetir cajas oscuras. El mapa tiene campos con surcos y más textura, caminos con sombra y tres nuevas miniaturas originales: palomar de adobe, haces de cereal y crucero de piedra. Referencias de arquitectura pública documentadas; son decoraciones ficticias, no emplazamientos privados. UI móvil probada a 320×568 y 393×852, contraste de botones, históricos y combate validado, motor y guardado intactos.
+
+### V13 — La siguiente acción se entiende sola
+Sin tropas: el botón principal abre el cuartel. Con tropas listas: busca rival e indica cuántas quedan en cola. Desde un resultado sin tropas, puedes reponer la formación directamente. No cambia la dificultad, no fuerza tutorial ni gasta automáticamente. UI móvil probada con una partida anterior sin ejército, reclutamiento, incursión, resultado y reload.
