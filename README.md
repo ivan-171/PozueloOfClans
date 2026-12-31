@@ -64,3 +64,6 @@ Se adapta a orientación horizontal con mapa y acciones lado a lado, objetivos t
 
 ### V20 · Regreso a la aldea
 Tras cinco minutos de ausencia, si hubo progreso efectivo, aparece un resumen discreto de monedas, cereal, obras, tropas e investigación completadas. No concede nada adicional y puede cerrarse. La recarga no duplica recursos o resultados. Véase AUDIT-V20.md para la segunda tanda y sus límites.
+
+### V21 · Territorio rural continuo
+Parcelas de cultivo de tamaños distintos, tonos más contrastados, tierra y vegetación sutiles, márgenes y senderos conectados. Los accesos principales prosiguen fuera del tablero (extensiones rurales ilustrativas, no datos cartográficos adicionales), también en aldeas rivales. Se mantienen reglas, atributos de edificios, coordenadas y guardados. Chrome 393×852: vista de exploración, zoom durante combate, 100% tres estrellas, 108 copas tras recargar; aproximadamente 60fps en la prueba, no garantía para iPhone físico.
