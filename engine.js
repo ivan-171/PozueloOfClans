@@ -109,6 +109,20 @@ function scout(s,seed,cycle){
  return e
 }
 // A scout report only estimates the maximum available storage and shows visible defenses.
+// Decorative, fictional approach lanes: connect playable buildings and landmarks to public street traces.
+function landscapeLinks(roads,builds,scenery=[]){
+ const segments=[];for(let i=0;i<roads.length;i++){let p=roads[i].points;for(let j=1;j<p.length;j++)segments.push({a:p[j-1],b:p[j],road:i})}
+ const projection=(p,e)=>{let dx=e.b[0]-e.a[0],dy=e.b[1]-e.a[1],den=dx*dx+dy*dy,t=den?cap(((p[0]-e.a[0])*dx+(p[1]-e.a[1])*dy)/den,0,1):0;let q=[e.a[0]+t*dx,e.a[1]+t*dy];return {q,d:Math.hypot(p[0]-q[0],p[1]-q[1])}}
+ function nearest(p,predicate=()=>true){let best=null;for(let e of segments){if(!predicate(e))continue;let r=projection(p,e);if(!best||r.d<best.d)best=r}return best}
+ const links=[],nodes=new Set(),places=[...builds.filter(b=>b.type!=='wall').map(b=>({x:b.x,y:b.y,type:b.type,id:b.id})),...scenery];
+ function push(a,b,kind,id){if(!a.every(Number.isFinite)||!b.every(Number.isFinite)||Math.hypot(a[0]-b[0],a[1]-b[1])<.24)return;let k=[a,b].map(p=>p.map(x=>Math.round(x*4)).join(',')).sort().join('|');if(nodes.has(k))return;nodes.add(k);links.push({a,b,kind,id})}
+ for(let b of places){let a=[b.x,b.y],r=nearest(a);if(r&&r.d>.52)push(a,r.q,'approach',b.id??b.type)}
+ for(let i=0;i<roads.length;i++){let ps=roads[i].points;for(let a of [ps[0],ps[ps.length-1]]){if(a.some(n=>n<0||n>24))continue;let near=nearest(a,e=>e.road!==i);if(near&&near.d<=.55)continue;let to=places.map(b=>({q:[b.x,b.y],d:Math.hypot(b.x-a[0],b.y-a[1])})).sort((a,b)=>a.d-b.d)[0];if(to?.d<1.6){push(a,to.q,'destination');continue}
+  let border=[{d:a[0],q:[-.7,a[1]]},{d:24-a[0],q:[24.7,a[1]]},{d:a[1],q:[a[0],-.7]},{d:24-a[1],q:[a[0],24.7]}].sort((a,b)=>a.d-b.d)[0];
+  if(border.d<2.8)push(a,border.q,'exit');else if(near&&near.d<3.6)push(a,near.q,'junction');else if(to&&to.d<5)push(a,to.q,'destination');else push(a,border.q,'exit')
+ }}
+ return links
+}
 function scoutReport(s,e){let freeGold=Math.max(0,limit(s)-Math.floor(s.gold)),freeGrain=Math.max(0,limit(s)-Math.floor(s.grain));let towers=0,cannons=0;for(let b of e.builds){if(b.type==='tower')towers++;if(b.type==='cannon')cannons++}return {gold:e.gold,grain:e.grain,keepGold:Math.min(e.gold,freeGold),keepGrain:Math.min(e.grain,freeGrain),towers,cannons,maxCups:e.cups*3}}
 function conquests(s){return s.conquests||[]}
 function claim(s,b){
@@ -256,5 +270,5 @@ function readVillage(code){
  delete v.active;delete v.scouting;return v
 }
 function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);if(Object.values(b.spent).some(Boolean))s.lastArmy={...b.spent};let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;let bg=Math.floor(s.gold),bf=Math.floor(s.grain);credit(s,'gold',loot);credit(s,'grain',food);let lootReceived=Math.floor(s.gold)-bg,foodReceived=Math.floor(s.grain)-bf;let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let conquered=claim(s,b);let result={name:b.enemy.name,conquered,rivalTier:b.enemy.tier,fortified:!!b.enemy.fortified,scoutRules:b.enemy.scoutRules||1,clanId:b.enemy.clanId||null,pct:b.pct,stars:b.stars,loot,food,lootReceived,foodReceived,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);if(won)dailyWin(s);goals(s);return result}
-return {upgradeInfo,scoutReport,exportVillage,readVillage,GOALS,goals,goalRows,collectGoal,dailyWin,DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,troopLevel,troopStats,researchInfo,research,move,rename,rival,scout,league,armyPower,conquests,defenseBattle,simulateDefense,maybeDefense,SHIELD_START,SHIELD_AFTER,begin,deploy,step,status,settle,rng,segmentClear,radius}
+return {landscapeLinks,upgradeInfo,scoutReport,exportVillage,readVillage,GOALS,goals,goalRows,collectGoal,dailyWin,DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,troopLevel,troopStats,researchInfo,research,move,rename,rival,scout,league,armyPower,conquests,defenseBattle,simulateDefense,maybeDefense,SHIELD_START,SHIELD_AFTER,begin,deploy,step,status,settle,rng,segmentClear,radius}
 })(); if(typeof module!=='undefined')module.exports=GAME;

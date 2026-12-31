@@ -52,3 +52,6 @@ HUD fijo de combate, zoom más cercano, arcos y proyectiles diferenciados según
 
 ### V16 — Mejoras transparentes y ligas veteranas
 El inspector muestra el beneficio real de la próxima mejora (p.ej. producción 30→60 cereal/min). En las ligas altas, las fortalezas de ejércitos veteranos tienen defensas adicionales visibles y botín mayor; se conservan las primeras etapas y las ofertas ya guardadas. 5.120 ejecuciones de combate emparejadas con comprobación independiente y 2.000 pruebas de mejoras: BALANCE-V16.md.
+
+### V17 — Pueblo coherente y mejoras visibles
+Se conservaron las calles públicas como base; los caminos secundarios ficticios conectan cada edificio y decoraciones, rematan tramos en destinos/cruces/salidas y la plaza del Ayuntamiento tiene pavimento. Trasladar un edificio recalcula su acceso. Cuatro nuevos modelos originales para los niveles de Ayuntamiento/torrre/casa, andamios y progreso visibles durante obras, partículas de recurso solo mientras hay espacio. 1.000 disposiciones y viaje completo de construir/aportar/atacar verificados.
