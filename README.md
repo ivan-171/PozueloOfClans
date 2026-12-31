@@ -37,3 +37,6 @@ Liga → Copia de partida. Genera un código portable para conservar tu progreso
 
 ### V11 — Dirección visual y HUD
 Acción ofensiva visible sobre el mapa, navegación compacta, cámara inicial más cercana, inspector de edificios y tropas ilustrado con los modelos propios. En escritorio los edificios se muestran en rejilla y en móvil conservan desplazamiento táctil. Referencias y plan de la segunda tanda en PLAN-V11-V20.md. Motor y guardados intactos.
+
+### V12 — Tierra de Campos y menús móviles
+Dirección artística de pergamino, hierro azul y terracota, sin repetir cajas oscuras. El mapa tiene campos con surcos y más textura, caminos con sombra y tres nuevas miniaturas originales: palomar de adobe, haces de cereal y crucero de piedra. Referencias de arquitectura pública documentadas; son decoraciones ficticias, no emplazamientos privados. UI móvil probada a 320×568 y 393×852, contraste de botones, históricos y combate validado, motor y guardado intactos.

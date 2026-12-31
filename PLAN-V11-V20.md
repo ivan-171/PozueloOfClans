@@ -18,3 +18,4 @@ Principio: la mejor interfaz permite mirar el mundo, entender qué ocurre y deci
 19. Accesibilidad, tamaño táctil, legibilidad, foco/teclado, guardado.
 20. Auditoría completa: sesiones, save migration, tests arte/funciones, balance, pulido.
 Siempre candidato aislado, pruebas y despliegue verificado antes de informar; no Work/Codex/subagente.
+- V12: [Junta de Castilla y León, boletín septiembre 2024](https://www.turismocastillayleon.com/es/espacio-profesionales/informaciones/boletin-turistico-castilla-leon/boletines-2024.ficheros/400541-Bolet%C3%ADn%20Septiembre%202024_compressed.pdf#page=6), palomares de tapial/adobe y variedad de formas; [BOE Santa Ana](https://www.boe.es/diario_boe/txt.php?id=BOE-A-1998-19568). Tres decoraciones originales Blender; no representan edificios privados concretos.
