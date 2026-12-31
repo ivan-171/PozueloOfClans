@@ -6,3 +6,7 @@ Juego de estrategia móvil inspirado en el ciclo clásico de construir, entrenar
 Fuentes: trazado simplificado de calles de OpenStreetMap, © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright. Los edificios y sus posiciones de juego son una interpretación, no un plano de viviendas privadas. Referencia ermita de Santa Ana https://www.boe.es/diario_boe/txt.php?id=BOE-A-1998-19568. Arte dibujado mediante Canvas, no imágenes extraídas de otros juegos.
 
 Construcción: `node build.cjs`. Pruebas del motor: `node test.cjs`. Consulta PLAN.md para las diez entregas previstas.
+
+**V2.0**: 12 miniaturas originales modeladas en Blender y renderizadas en perspectiva isométrica (ermita con pórtico, espadaña, bar con toldo y toneles, Ayuntamiento con balcón, etc.), campos alrededor del pueblo, mejor encuadre móvil. Se puede mover cada edificio y renombrar las casas ficticias localmente. Los nombres se guardan en el navegador, no se vinculan con casas reales. Guardados V1 compatibles. 
+Pruebas: `node test-v2.cjs` (20.000 intentos de traslado además de alias y casos inválidos); `node test.cjs` (500 incursiones). QA en Chrome 393×852: traslado libre/ocupado, alias persistente, entrenamiento, búsqueda, salto y victoria de tres estrellas. 
+Modelos procedurales reproducibles: `blender -b -t 6 --python render_sprites.py`. Las miniaturas WebP se empaquetan en sprites-v2.json para juego sin dependencias externas.
