@@ -67,3 +67,6 @@ Tras cinco minutos de ausencia, si hubo progreso efectivo, aparece un resumen di
 
 ### V21 · Territorio rural continuo
 Parcelas de cultivo de tamaños distintos, tonos más contrastados, tierra y vegetación sutiles, márgenes y senderos conectados. Los accesos principales prosiguen fuera del tablero (extensiones rurales ilustrativas, no datos cartográficos adicionales), también en aldeas rivales. Se mantienen reglas, atributos de edificios, coordenadas y guardados. Chrome 393×852: vista de exploración, zoom durante combate, 100% tres estrellas, 108 copas tras recargar; aproximadamente 60fps en la prueba, no garantía para iPhone físico.
+
+### V22 · Barrio y gestión más directa
+Cinco renders 3D originales: casa encalada y casa de adobe con sus evoluciones, pósito con acceso ancho y sacos. La vivienda conserva su estilo al moverla y mejorarla, y el inspector y miniatura se actualizan cuando acaba una obra. Acciones juntas en una barra táctil; al escoger un edificio, su inspector vuelve a verse, sin perder selección horizontal. Pruebas a 320×568, 393×852 y 844×390, dos mejoras y recarga conservadas.
