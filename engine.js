@@ -37,6 +37,11 @@ function tick(s,now=Date.now()){
  earn(now-at);
  s.queue=s.queue.filter(q=>{if(q.ready<=now){s.army[q.type]++;return false}return true});if(s.research&&s.research.ready<=now){s.tech=s.tech||{};s.tech[s.research.type]=s.research.to;s.research=null}s.last=now;return s
 }
+// A return report records actual passive gains and completed work, not new rewards.
+function returnSummary(s,now=Date.now()){
+ let elapsed=Math.max(0,now-s.last),gold=Math.floor(s.gold),grain=Math.floor(s.grain),levels=s.builds.reduce((n,b)=>n+b.lv,0),queued=s.queue.length,study=!!s.research;tick(s,now);
+ return {elapsed,gold:Math.max(0,Math.floor(s.gold)-gold),grain:Math.max(0,Math.floor(s.grain)-grain),works:s.builds.reduce((n,b)=>n+b.lv,0)-levels,troops:queued-s.queue.length,research:study&&!s.research}
+}
 function upgradeInfo(s,id){
  let b=s.builds.find(x=>x.id===id);if(!b)return null;let d=DEF[b.type],max=b.lv>=6;
  let reason=max?'Nivel máximo':b.ready?'En obras':b.type!=='hall'&&b.lv>=lvl(s)+1?'Mejora Ayuntamiento':s.builds.filter(b=>b.ready).length>=2?'Constructores ocupados':s.gold<upgradeCost(b)?'Faltan '+Math.ceil(upgradeCost(b)-s.gold)+' monedas':'';
@@ -289,5 +294,5 @@ function readVillage(code){
  delete v.active;delete v.scouting;return v
 }
 function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);if(Object.values(b.spent).some(Boolean))s.lastArmy={...b.spent};let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;let bg=Math.floor(s.gold),bf=Math.floor(s.grain);credit(s,'gold',loot);credit(s,'grain',food);let lootReceived=Math.floor(s.gold)-bg,foodReceived=Math.floor(s.grain)-bf;let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let conquered=claim(s,b);let result={name:b.enemy.name,conquered,rivalTier:b.enemy.tier,fortified:!!b.enemy.fortified,layout:b.enemy.layout||null,scoutRules:b.enemy.scoutRules||1,clanId:b.enemy.clanId||null,pct:b.pct,stars:b.stars,loot,food,lootReceived,foodReceived,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);if(won)dailyWin(s);goals(s);return result}
-return {LAYOUTS,setRivalLayout,rivalRoads,landscapeLinks,upgradeInfo,scoutReport,exportVillage,readVillage,GOALS,goals,goalRows,collectGoal,dailyWin,DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,troopLevel,troopStats,researchInfo,research,move,rename,rival,scout,league,armyPower,conquests,defenseBattle,simulateDefense,maybeDefense,SHIELD_START,SHIELD_AFTER,begin,deploy,step,status,settle,rng,segmentClear,radius}
+return {returnSummary,LAYOUTS,setRivalLayout,rivalRoads,landscapeLinks,upgradeInfo,scoutReport,exportVillage,readVillage,GOALS,goals,goalRows,collectGoal,dailyWin,DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,troopLevel,troopStats,researchInfo,research,move,rename,rival,scout,league,armyPower,conquests,defenseBattle,simulateDefense,maybeDefense,SHIELD_START,SHIELD_AFTER,begin,deploy,step,status,settle,rng,segmentClear,radius}
 })(); if(typeof module!=='undefined')module.exports=GAME;

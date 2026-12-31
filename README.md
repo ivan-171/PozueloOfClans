@@ -61,3 +61,6 @@ Núcleo fortificado, anillo, graneros protegidos y aldeas abiertas. Se ven las c
 
 ### V19 · Pantalla horizontal y accesibilidad
 Se adapta a orientación horizontal con mapa y acciones lado a lado, objetivos táctiles de 44px, foco estable al repintar el panel, navegación con estados accesibles y reducción de movimiento. Se comprobó cambiar orientación y recargar durante una incursión sin perder temporizador, tropas o progreso. No cambia el motor ni las reglas de balance.
+
+### V20 · Regreso a la aldea
+Tras cinco minutos de ausencia, si hubo progreso efectivo, aparece un resumen discreto de monedas, cereal, obras, tropas e investigación completadas. No concede nada adicional y puede cerrarse. La recarga no duplica recursos o resultados. Véase AUDIT-V20.md para la segunda tanda y sus límites.
