@@ -79,3 +79,6 @@ Escudo heráldico original, marca compacta y lectura de recursos. En 320×568, e
 
 ### V25 · Recompensas visibles
 Un contador discreto en Liga muestra las recompensas disponibles de los hitos ya existentes, no añade premios ni exige rachas. Se actualiza al recibir y cobrar premios, y desaparece sin pendientes. Accessible label anuncia el número real. 2.000 pruebas de contador sin mutaciones; Chrome 320×568 nuevo 0, Ayto2 2→1→0 tras cobrar, recarga conserva. Una incursión completa volvió a mostrar 2, y un almacén lleno no consumió ninguna recompensa. También se quitan avisos redundantes de nivel máximo/obra.
+
+### V26 · Desplazamiento fluido
+Caché del terreno con margen de desplazamiento, reutiliza el mapa al arrastrar y lo redibuja solo al exceder el margen o cambiar zoom/edificios. Los caminos públicos que salían de la zona ilustrada ahora se prolongan visualmente más allá del recorte, sin alterar los datos cartográficos. En prueba Chrome 393×852 de 240 fotogramas, p95 CPU al desplazar de 13,8–14,6 ms a 1,1 ms en candidato final; ≈92% menos, no garantía para teléfono físico. Ver PERF-V26.md. Obra y conquista persistentes.
