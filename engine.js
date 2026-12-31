@@ -37,6 +37,20 @@ function tick(s,now=Date.now()){
  earn(now-at);
  s.queue=s.queue.filter(q=>{if(q.ready<=now){s.army[q.type]++;return false}return true});if(s.research&&s.research.ready<=now){s.tech=s.tech||{};s.tech[s.research.type]=s.research.to;s.research=null}s.last=now;return s
 }
+function upgradeInfo(s,id){
+ let b=s.builds.find(x=>x.id===id);if(!b)return null;let d=DEF[b.type],max=b.lv>=6;
+ let reason=max?'Nivel máximo':b.ready?'En obras':b.type!=='hall'&&b.lv>=lvl(s)+1?'Mejora Ayuntamiento':s.builds.filter(b=>b.ready).length>=2?'Constructores ocupados':s.gold<upgradeCost(b)?'Faltan '+Math.ceil(upgradeCost(b)-s.gold)+' monedas':'';
+ let q={...s,builds:s.builds.map(x=>x.id===id?{...x,lv:Math.min(6,x.lv+1)}:x)};
+ let effects=[];const add=(name,from,to,unit='')=>{if(to!==from)effects.push({name,from,to,unit})};
+ if(d.rate)add('Producción',d.rate*b.lv,d.rate*Math.min(6,b.lv+1),b.type==='farm'?' cereal/min':' monedas/min');
+ if(b.type==='hall'||b.type==='store')add('Capacidad de almacén',limit(s),limit(q),'');
+ if(b.type==='hall'||b.type==='barracks')add('Capacidad de ejército',slots(s),slots(q),' tropas');
+ if(b.type==='hall')add('Edificios permitidos',16+lvl(s)*5,16+lvl(q)*5,'');
+ if(d.damage)add('Daño',d.damage*b.lv,d.damage*Math.min(6,b.lv+1),'');
+ if(b.type==='forge'||b.type==='hall'){let a=researchInfo(s,'guard').max,z=researchInfo(q,'guard').max;add('Nivel de tropas investigable',a,z,'')}
+ if(!effects.length||d.damage)add('Resistencia',d.hp*b.lv,d.hp*Math.min(6,b.lv+1),' PS');
+ return {cost:upgradeCost(b),sec:upgradeDuration(b),reason,max,effects}
+}
 function upgrade(s,id,now=Date.now()){
  let b=s.builds.find(b=>b.id===id);if(!b||b.ready||b.lv>=6||b.type!=='hall'&&b.lv>=lvl(s)+1)return 'No disponible';if(s.builds.filter(b=>b.ready).length>=2)return 'Los dos constructores están ocupados';let c=upgradeCost(b);if(s.gold<c)return 'Faltan monedas';s.gold-=c;b.duration=upgradeDuration(b)*1000;b.started=now;b.ready=now+b.duration;return ''
 }
@@ -77,9 +91,17 @@ function scout(s,seed,cycle){
  // A short rotation creates variety instead of always drawing harder opponents with a skip.
  const rotation=[0,-1,1,0,-1,0,1],shift=rotation[Math.abs(cycle??s.searches??0)%rotation.length];
  let tier=cap(middle+shift,1,maxTier);
- let e=rival(s,seed,tier);let unique=(seed>>>0).toString(36).toUpperCase().slice(-5);
+ // Veteran offers use additional fortifications, not inflated invisible stats.
+ if(s.cups>=2100&&lvl(s)>=5&&p>=45)tier=shift<0?5:6;
+ let e=rival(s,seed,tier);
+ if(s.cups>=1400&&lvl(s)>=5&&p>=40&&tier>=5){
+  const rr=rng(seed^0xbc35e2ab),extra=tier===6?(p>=65?8:5):(p>=65?4:2),types=['tower','cannon','tower','cannon','store','tower','cannon','wall'];
+  for(let i=0;i<extra;i++){let pos=null;for(let tries=0;tries<350&&!pos;tries++){let x=4+Math.floor(rr()*17),y=4+Math.floor(rr()*17);if(!e.builds.some(b=>Math.hypot(b.x-x,b.y-y)<1.9))pos={x,y}}if(!pos)break;let type=types[i],lv=tier;let d=DEF[type];e.builds.push({id:e.builds.length+1,type,...pos,lv,hp:d.hp*lv,max:d.hp*lv,next:0})}
+  e.gold=Math.round(e.gold*1.12);e.grain=Math.round(e.grain*1.12);e.fortified=true;
+ }
+ e.scoutRules=2;let unique=(seed>>>0).toString(36).toUpperCase().slice(-5);
  e.clanId='clan-'+(seed>>>0);e.name=e.name+' · '+EPITHETS[Math.floor(rnd()*EPITHETS.length)]+' '+unique;
- e.matchStyle=tier<middle?'Accesible':tier>middle?'Desafío':'Equilibrio';
+ e.matchStyle=e.fortified?'Fortaleza veterana':tier<middle?'Accesible':tier>middle?'Desafío':'Equilibrio';
  if(p<5)e.matchStyle='Ejército incompleto';
  e.cups=cap(Math.round(12+4*tier+(tier-middle)*3),10,42);
  e.defenses=e.builds.filter(b=>DEF[b.type].damage).length;
@@ -233,6 +255,6 @@ function readVillage(code){
  // A scouted offer is transient: it can be generated again. Avoid importing unvalidated enemy state.
  delete v.active;delete v.scouting;return v
 }
-function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);if(Object.values(b.spent).some(Boolean))s.lastArmy={...b.spent};let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;let bg=Math.floor(s.gold),bf=Math.floor(s.grain);credit(s,'gold',loot);credit(s,'grain',food);let lootReceived=Math.floor(s.gold)-bg,foodReceived=Math.floor(s.grain)-bf;let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let conquered=claim(s,b);let result={name:b.enemy.name,conquered,rivalTier:b.enemy.tier,clanId:b.enemy.clanId||null,pct:b.pct,stars:b.stars,loot,food,lootReceived,foodReceived,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);if(won)dailyWin(s);goals(s);return result}
-return {scoutReport,exportVillage,readVillage,GOALS,goals,goalRows,collectGoal,dailyWin,DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,troopLevel,troopStats,researchInfo,research,move,rename,rival,scout,league,armyPower,conquests,defenseBattle,simulateDefense,maybeDefense,SHIELD_START,SHIELD_AFTER,begin,deploy,step,status,settle,rng,segmentClear,radius}
+function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);if(Object.values(b.spent).some(Boolean))s.lastArmy={...b.spent};let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;let bg=Math.floor(s.gold),bf=Math.floor(s.grain);credit(s,'gold',loot);credit(s,'grain',food);let lootReceived=Math.floor(s.gold)-bg,foodReceived=Math.floor(s.grain)-bf;let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let conquered=claim(s,b);let result={name:b.enemy.name,conquered,rivalTier:b.enemy.tier,fortified:!!b.enemy.fortified,scoutRules:b.enemy.scoutRules||1,clanId:b.enemy.clanId||null,pct:b.pct,stars:b.stars,loot,food,lootReceived,foodReceived,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);if(won)dailyWin(s);goals(s);return result}
+return {upgradeInfo,scoutReport,exportVillage,readVillage,GOALS,goals,goalRows,collectGoal,dailyWin,DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,troopLevel,troopStats,researchInfo,research,move,rename,rival,scout,league,armyPower,conquests,defenseBattle,simulateDefense,maybeDefense,SHIELD_START,SHIELD_AFTER,begin,deploy,step,status,settle,rng,segmentClear,radius}
 })(); if(typeof module!=='undefined')module.exports=GAME;

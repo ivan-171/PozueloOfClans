@@ -49,3 +49,6 @@ Antes de atacar: fortaleza, dificultad relativa, botín máximo y cuánto cabe e
 
 ### V15 — Fluidez y combate legible
 HUD fijo de combate, zoom más cercano, arcos y proyectiles diferenciados según tropa, salud legible y daño simultáneo agrupado solo visualmente. El mapa evita recalcular árboles/rótulos/terreno y tamaños de lienzo cada frame. La comparación en Chrome móvil emulado está en PERF-V15.md; ~60 FPS y render CPU p95 de aldea 0,4–0,5 ms frente a 0,8–1 ms. No implica el mismo rendimiento en iPhone físico.
+
+### V16 — Mejoras transparentes y ligas veteranas
+El inspector muestra el beneficio real de la próxima mejora (p.ej. producción 30→60 cereal/min). En las ligas altas, las fortalezas de ejércitos veteranos tienen defensas adicionales visibles y botín mayor; se conservan las primeras etapas y las ofertas ya guardadas. 5.120 ejecuciones de combate emparejadas con comprobación independiente y 2.000 pruebas de mejoras: BALANCE-V16.md.
