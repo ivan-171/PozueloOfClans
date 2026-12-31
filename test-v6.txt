@@ -1,0 +1,13 @@
+{
+  defensePairs: 1200,
+  stats: [
+    { lv: 1, base: [Array], up: [Array] },
+    { lv: 2, base: [Array], up: [Array] },
+    { lv: 3, base: [Array], up: [Array] },
+    { lv: 6, base: [Array], up: [Array] }
+  ],
+  shield: 'PASS',
+  noMutation: 'PASS',
+  noCatchup: 'PASS',
+  practice: 'PASS'
+}

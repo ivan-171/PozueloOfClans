@@ -143,6 +143,31 @@ function step(b,dt=.25){
  for(const t of buildings){if(t.hp<=0||!DEF[t.type].damage||t.next>b.time)continue;let d=DEF[t.type],u=units.filter(x=>x.hp>0&&distance(x,t)<=d.range).sort((a,c)=>distance(a,t)-distance(c,t)||a.id-c.id)[0];if(u){t.next=b.time+1.15;launch(b,t,u,false,d.damage*t.lv,t.type)}}
  status(b);if(b.pct===100||b.time>=120||!units.some(x=>x.hp>0)&&!Object.values(b.reserve).some(Boolean)&&units.length){b.finished=true;b.pending=[]}
 }
+// Defensive raids use only the fictional tactical grid. No real players or addresses.
+const SHIELD_START=30*60*1000,SHIELD_AFTER=60*60*1000;
+function defenseBattle(s,seed=1){
+ const r=rng(seed),level=lvl(s),attacker=NAMES[Math.floor(r()*NAMES.length)]+' · '+EPITHETS[Math.floor(r()*EPITHETS.length)];
+ let buildings=s.builds.map(q=>({id:q.id,type:q.type,x:q.x,y:q.y,lv:q.lv,hp:DEF[q.type].hp*q.lv,max:DEF[q.type].hp*q.lv,next:0}));
+ let army={guard:1+Math.ceil(level/2)+(r()<.3?1:0),archer:1+Math.floor(level/3),giant:level>=3?Math.floor(level/3):0};
+ let b=begin({name:'Pozuelo · defensa simulada',tier:level,seed,gold:0,grain:0,cups:0,builds:buildings},army);
+ b.attacker=attacker;b.defense=true;let edge=Math.floor(r()*4),n=0;
+ for(let k of ['giant','guard','archer'])while(b.reserve[k]){let c=4+(Math.floor(r()*5)+n++*2)%17;let [x,y]=edge===0?[0,c]:edge===1?[24,c]:edge===2?[c,0]:[c,24];deploy(b,k,x,y)}
+ return b
+}
+function simulateDefense(s,seed){
+ let b=defenseBattle(s,seed);for(let i=0;i<480&&!b.finished;i++)step(b);
+ return {attacker:b.attacker,pct:b.pct,stars:b.stars,time:b.time,seed,remaining:b.units.filter(u=>u.hp>0).length,total:b.units.length,destroyed:b.enemy.builds.filter(q=>q.hp<=0).map(q=>({id:q.id,type:q.type})),won:b.stars===0}
+}
+function maybeDefense(s,now=Date.now()){
+ if(s.wins<1)return null;
+ if(!Number.isFinite(s.shieldUntil)){s.shieldUntil=now+SHIELD_START;return null}
+ if(now<s.shieldUntil||s.active&&!s.active.settled)return null;
+ let seq=(s.defenseSeq||0)+1,seed=(Math.floor(now/1000)+seq*2654435761)>>>0,r=simulateDefense(s,seed);
+ let gold=r.stars?Math.min(Math.floor(s.gold),100,Math.floor(s.gold*.06*r.pct/100)):0,grain=r.stars?Math.min(Math.floor(s.grain),80,Math.floor(s.grain*.06*r.pct/100)):0,cups=r.stars?Math.min(s.cups,8):0;
+ s.gold-=gold;s.grain-=grain;s.cups-=cups;s.defenseSeq=seq;s.shieldUntil=now+SHIELD_AFTER;
+ let report={...r,id:seq,at:now,gold,grain,cups};s.defenseReports=s.defenseReports||[];s.defenseReports.unshift(report);s.defenseReports=s.defenseReports.slice(0,30);
+ return report
+}
 function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);if(Object.values(b.spent).some(Boolean))s.lastArmy={...b.spent};let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;let bg=Math.floor(s.gold),bf=Math.floor(s.grain);credit(s,'gold',loot);credit(s,'grain',food);let lootReceived=Math.floor(s.gold)-bg,foodReceived=Math.floor(s.grain)-bf;let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let conquered=claim(s,b);let result={name:b.enemy.name,conquered,rivalTier:b.enemy.tier,clanId:b.enemy.clanId||null,pct:b.pct,stars:b.stars,loot,food,lootReceived,foodReceived,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);return result}
-return {DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,move,rename,rival,scout,league,armyPower,conquests,begin,deploy,step,status,settle,rng,segmentClear,radius}
+return {DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,move,rename,rival,scout,league,armyPower,conquests,defenseBattle,simulateDefense,maybeDefense,SHIELD_START,SHIELD_AFTER,begin,deploy,step,status,settle,rng,segmentClear,radius}
 })(); if(typeof module!=='undefined')module.exports=GAME;
