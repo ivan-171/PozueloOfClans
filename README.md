@@ -34,3 +34,6 @@ Liga → Ver hitos: objetivos permanentes y una incursión diaria, sin rachas ob
 
 ### V10 — Auditoría y copia de partida
 Liga → Copia de partida. Genera un código portable para conservar tu progreso o llevarlo a otro navegador. Revisa antes de reemplazar: el juego rechaza códigos inválidos y conserva una copia previa local. No incluye una incursión en curso ni una oferta temporal. La auditoría y los resultados de simulaciones están en AUDIT-V10.md. Se completaron las diez iteraciones contra rivales de IA; no hay multijugador real.
+
+### V11 — Dirección visual y HUD
+Acción ofensiva visible sobre el mapa, navegación compacta, cámara inicial más cercana, inspector de edificios y tropas ilustrado con los modelos propios. En escritorio los edificios se muestran en rejilla y en móvil conservan desplazamiento táctil. Referencias y plan de la segunda tanda en PLAN-V11-V20.md. Motor y guardados intactos.
