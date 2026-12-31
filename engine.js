@@ -86,6 +86,8 @@ function scout(s,seed,cycle){
  e.rewardClass=tier>middle?'Botín mayor':tier<middle?'Botín menor':'Botín normal';
  return e
 }
+// A scout report only estimates the maximum available storage and shows visible defenses.
+function scoutReport(s,e){let freeGold=Math.max(0,limit(s)-Math.floor(s.gold)),freeGrain=Math.max(0,limit(s)-Math.floor(s.grain));let towers=0,cannons=0;for(let b of e.builds){if(b.type==='tower')towers++;if(b.type==='cannon')cannons++}return {gold:e.gold,grain:e.grain,keepGold:Math.min(e.gold,freeGold),keepGrain:Math.min(e.grain,freeGrain),towers,cannons,maxCups:e.cups*3}}
 function conquests(s){return s.conquests||[]}
 function claim(s,b){
  if(b.stars!==3||!b.enemy.clanId)return false;s.conquests=s.conquests||[];
@@ -232,5 +234,5 @@ function readVillage(code){
  delete v.active;delete v.scouting;return v
 }
 function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);if(Object.values(b.spent).some(Boolean))s.lastArmy={...b.spent};let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;let bg=Math.floor(s.gold),bf=Math.floor(s.grain);credit(s,'gold',loot);credit(s,'grain',food);let lootReceived=Math.floor(s.gold)-bg,foodReceived=Math.floor(s.grain)-bf;let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let conquered=claim(s,b);let result={name:b.enemy.name,conquered,rivalTier:b.enemy.tier,clanId:b.enemy.clanId||null,pct:b.pct,stars:b.stars,loot,food,lootReceived,foodReceived,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);if(won)dailyWin(s);goals(s);return result}
-return {exportVillage,readVillage,GOALS,goals,goalRows,collectGoal,dailyWin,DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,troopLevel,troopStats,researchInfo,research,move,rename,rival,scout,league,armyPower,conquests,defenseBattle,simulateDefense,maybeDefense,SHIELD_START,SHIELD_AFTER,begin,deploy,step,status,settle,rng,segmentClear,radius}
+return {scoutReport,exportVillage,readVillage,GOALS,goals,goalRows,collectGoal,dailyWin,DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,troopLevel,troopStats,researchInfo,research,move,rename,rival,scout,league,armyPower,conquests,defenseBattle,simulateDefense,maybeDefense,SHIELD_START,SHIELD_AFTER,begin,deploy,step,status,settle,rng,segmentClear,radius}
 })(); if(typeof module!=='undefined')module.exports=GAME;

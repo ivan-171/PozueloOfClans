@@ -43,3 +43,6 @@ Dirección artística de pergamino, hierro azul y terracota, sin repetir cajas o
 
 ### V13 — La siguiente acción se entiende sola
 Sin tropas: el botón principal abre el cuartel. Con tropas listas: busca rival e indica cuántas quedan en cola. Desde un resultado sin tropas, puedes reponer la formación directamente. No cambia la dificultad, no fuerza tutorial ni gasta automáticamente. UI móvil probada con una partida anterior sin ejército, reclutamiento, incursión, resultado y reload.
+
+### V14 — Exploración táctica
+Antes de atacar: fortaleza, dificultad relativa, botín máximo y cuánto cabe en el almacén, recuento visual de torres/trabucos y botón de alcance real. Atacar permanece visible en el panel fijo incluso a 320 px. Puedes descartar o continuar la misma oferta tras volver/recargar. 2.000 casos del informe y una incursión real nivel 2 verificadas; combate intacto.

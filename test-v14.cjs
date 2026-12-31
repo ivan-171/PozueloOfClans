@@ -1,0 +1,3 @@
+const G=require('./engine.js'),A=require('node:assert/strict');
+for(let i=0;i<2000;i++){let p=G.fresh(0),r=G.rng(i);p.gold=r()*G.limit(p);p.grain=r()*G.limit(p);p.cups=i%2000;let e=G.scout(p,i+1,i),before=JSON.stringify(p),q=G.scoutReport(p,e);A.equal(q.towers,e.builds.filter(b=>b.type==='tower').length);A.equal(q.cannons,e.builds.filter(b=>b.type==='cannon').length);A.equal(q.towers+q.cannons,e.defenses);A.equal(q.maxCups,e.cups*3);A.equal(JSON.stringify(p),before);A.equal(q.keepGold,Math.floor(Math.min(G.limit(p),p.gold+e.gold))-Math.floor(p.gold));A.equal(q.keepGrain,Math.floor(Math.min(G.limit(p),p.grain+e.grain))-Math.floor(p.grain))}
+console.log('PASS 2,000 scouts: visible defenses, capacity, maximum cups, no mutation')
