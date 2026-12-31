@@ -1,0 +1,140 @@
+{
+  "cases": 1400,
+  "summary": [
+    {
+      "hall": 1,
+      "cups": 0,
+      "stats": {
+        "Equilibrio 1": {
+          "n": 143,
+          "won": 143,
+          "three": 143
+        },
+        "Desafío 2": {
+          "n": 57,
+          "won": 56,
+          "three": 31
+        }
+      }
+    },
+    {
+      "hall": 1,
+      "cups": 200,
+      "stats": {
+        "Accesible 1": {
+          "n": 58,
+          "won": 58,
+          "three": 58
+        },
+        "Desafío 3": {
+          "n": 57,
+          "won": 42,
+          "three": 1
+        },
+        "Equilibrio 2": {
+          "n": 85,
+          "won": 79,
+          "three": 37
+        }
+      }
+    },
+    {
+      "hall": 2,
+      "cups": 350,
+      "stats": {
+        "Accesible 2": {
+          "n": 58,
+          "won": 58,
+          "three": 58
+        },
+        "Desafío 4": {
+          "n": 57,
+          "won": 45,
+          "three": 2
+        },
+        "Equilibrio 3": {
+          "n": 85,
+          "won": 85,
+          "three": 69
+        }
+      }
+    },
+    {
+      "hall": 3,
+      "cups": 650,
+      "stats": {
+        "Accesible 3": {
+          "n": 58,
+          "won": 58,
+          "three": 58
+        },
+        "Desafío 5": {
+          "n": 57,
+          "won": 44,
+          "three": 0
+        },
+        "Equilibrio 4": {
+          "n": 85,
+          "won": 82,
+          "three": 29
+        }
+      }
+    },
+    {
+      "hall": 5,
+      "cups": 1400,
+      "stats": {
+        "Accesible 4": {
+          "n": 58,
+          "won": 58,
+          "three": 52
+        },
+        "Desafío 6": {
+          "n": 57,
+          "won": 53,
+          "three": 1
+        },
+        "Equilibrio 5": {
+          "n": 85,
+          "won": 81,
+          "three": 11
+        }
+      }
+    },
+    {
+      "hall": 6,
+      "cups": 2200,
+      "stats": {
+        "Accesible 4": {
+          "n": 58,
+          "won": 58,
+          "three": 58
+        },
+        "Desafío 6": {
+          "n": 57,
+          "won": 55,
+          "three": 22
+        },
+        "Equilibrio 5": {
+          "n": 85,
+          "won": 85,
+          "three": 73
+        }
+      }
+    },
+    {
+      "hall": 2,
+      "cups": 350,
+      "stats": {
+        "Ejército incompleto 1": {
+          "n": 200,
+          "won": 45,
+          "three": 0
+        }
+      }
+    }
+  ],
+  "league": "PASS",
+  "distinctConquest": "PASS"
+}
+PASS actual loot credit and full storage

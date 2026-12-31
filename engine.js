@@ -50,7 +50,34 @@ function add(s,type,x,y){let d=DEF[type];if(!d||type==='hall'||type==='chapel'||
 function move(s,id,x,y){let b=s.builds.find(q=>q.id===id);if(!b)return 'Edificio no encontrado';if(!Number.isInteger(x)||!Number.isInteger(y)||x<2||y<2||x>21||y>21)return 'Elige una parcela dentro de la aldea';if(s.builds.some(q=>q.id!==id&&Math.hypot(q.x-x,q.y-y)<(b.type==='wall'?1:1.7)))return 'La parcela está ocupada';b.x=x;b.y=y;return ''}
 function rename(s,id,name){let b=s.builds.find(q=>q.id===id);if(!b||b.type!=='house')return 'Solo se pueden renombrar las casas ficticias';name=String(name).trim().slice(0,40);s.aliases=s.aliases||{};if(name)s.aliases[id]=name;else delete s.aliases[id];return ''}
 const NAMES=['Las Eras','Valdecuervo','La Atalaya','Llanos del Alba','Castilviejo','Tierra del Olmo','La Loma Dorada','Peñasol'];
-function rival(s,seed){const r=rng(seed),tier=cap(1+Math.floor(s.cups/140),1,6),n=8+tier*2,builds=[],types=['hall','store','farm','well','tower','cannon','house','barracks','wall','tower','cannon'];while(builds.length<n){let x=5+Math.floor(r()*14),y=5+Math.floor(r()*14);if(builds.some(b=>Math.hypot(b.x-x,b.y-y)<2.05))continue;let type=types[builds.length%types.length];if(builds.length&&type==='hall')type='house';const lv=Math.max(1,tier-(r()<.4?1:0));builds.push({id:builds.length+1,type,x,y,lv,hp:DEF[type].hp*lv,max:DEF[type].hp*lv,next:0})}return {name:NAMES[Math.floor(r()*NAMES.length)],tier,seed,gold:Math.floor(230+tier*180+r()*180),grain:Math.floor(150+tier*110+r()*140),cups:18+tier*2,builds}}
+function rival(s,seed,override){const r=rng(seed),tier=cap(Number.isInteger(override)?override:1+Math.floor(s.cups/140),1,6),n=8+tier*2,builds=[],types=['hall','store','farm','well','tower','cannon','house','barracks','wall','tower','cannon'];while(builds.length<n){let x=5+Math.floor(r()*14),y=5+Math.floor(r()*14);if(builds.some(b=>Math.hypot(b.x-x,b.y-y)<2.05))continue;let type=types[builds.length%types.length];if(builds.length&&type==='hall')type='house';const lv=Math.max(1,tier-(r()<.4?1:0));builds.push({id:builds.length+1,type,x,y,lv,hp:DEF[type].hp*lv,max:DEF[type].hp*lv,next:0})}return {name:NAMES[Math.floor(r()*NAMES.length)],tier,seed,gold:Math.floor(230+tier*180+r()*180),grain:Math.floor(150+tier*110+r()*140),cups:18+tier*2,builds}}
+// Procedural opponents are fictional, identified by seed; no other human accounts.
+const EPITHETS=['Trigal','Alameda','Campana','Juncal','Encina','Palomar','Cerro','Albor','Fuente','Pinar','Rastrojo','Veguilla'];
+const LEAGUES=[['Bronce',0],['Plata',140],['Oro',420],['Roble',840],['Corona',1400],['Leyenda',2100]];
+function league(s){let i=0;while(i+1<LEAGUES.length&&s.cups>=LEAGUES[i+1][1])i++;return {name:LEAGUES[i][0],min:LEAGUES[i][1],next:LEAGUES[i+1]?.[1]??null,nextName:LEAGUES[i+1]?.[0]??null,rank:i+1}}
+function armyPower(army){return Object.keys(TROOP).reduce((n,k)=>n+(army[k]||0)*(k==='giant'?2.4:k==='archer'?1.15:1),0)}
+function scout(s,seed,cycle){
+ const p=armyPower(s.army),rnd=rng(seed^0x293d),cupTier=cap(1+Math.floor(s.cups/140),1,6),armyTier=cap(Math.floor(p/7)+1,1,6);
+ let maxTier=Math.min(6,armyTier+1,lvl(s)+2);if(s.wins<2&&s.cups<140)maxTier=Math.min(maxTier,2);if(p<5)maxTier=1;
+ const middle=cap(Math.round((cupTier+armyTier)/2),1,Math.max(1,maxTier-1));
+ // A short rotation creates variety instead of always drawing harder opponents with a skip.
+ const rotation=[0,-1,1,0,-1,0,1],shift=rotation[Math.abs(cycle??s.searches??0)%rotation.length];
+ let tier=cap(middle+shift,1,maxTier);
+ let e=rival(s,seed,tier);let unique=(seed>>>0).toString(36).toUpperCase().slice(-5);
+ e.clanId='clan-'+(seed>>>0);e.name=e.name+' · '+EPITHETS[Math.floor(rnd()*EPITHETS.length)]+' '+unique;
+ e.matchStyle=tier<middle?'Accesible':tier>middle?'Desafío':'Equilibrio';
+ if(p<5)e.matchStyle='Ejército incompleto';
+ e.cups=cap(Math.round(12+4*tier+(tier-middle)*3),10,42);
+ e.defenses=e.builds.filter(b=>DEF[b.type].damage).length;
+ e.rewardClass=tier>middle?'Botín mayor':tier<middle?'Botín menor':'Botín normal';
+ return e
+}
+function conquests(s){return s.conquests||[]}
+function claim(s,b){
+ if(b.stars!==3||!b.enemy.clanId)return false;s.conquests=s.conquests||[];
+ if(s.conquests.some(x=>x.id===b.enemy.clanId))return false;
+ s.conquests.unshift({id:b.enemy.clanId,name:b.enemy.name,tier:b.enemy.tier,seed:b.enemy.seed,at:Date.now()});return true
+}
 function begin(enemy,army){return {rules:3,pending:[],impacts:[],enemy:JSON.parse(JSON.stringify(enemy)),reserve:{...army},units:[],time:0,last:0,events:[],finished:false,spent:{guard:0,archer:0,giant:0},stars:0,pct:0}}
 function deploy(b,type,x,y){if(b.finished||!TROOP[type]||!Number.isFinite(x)||!Number.isFinite(y)||!b.reserve[type]||x<0||y<0||x>24||y>24||!(x<=3||x>=21||y<=3||y>=21))return false;b.reserve[type]--;b.spent[type]++;b.units.push({id:b.units.length+1,type,x,y,hp:TROOP[type].hp,max:TROOP[type].hp,next:0});return true}
 function status(b){let rows=b.enemy.builds,dead=rows.filter(q=>q.hp<=0).length;b.pct=Math.floor(dead/rows.length*100);b.stars=Number(rows.some(q=>q.type==='hall'&&q.hp<=0))+Number(b.pct>=50)+Number(b.pct===100);return b}
@@ -116,6 +143,6 @@ function step(b,dt=.25){
  for(const t of buildings){if(t.hp<=0||!DEF[t.type].damage||t.next>b.time)continue;let d=DEF[t.type],u=units.filter(x=>x.hp>0&&distance(x,t)<=d.range).sort((a,c)=>distance(a,t)-distance(c,t)||a.id-c.id)[0];if(u){t.next=b.time+1.15;launch(b,t,u,false,d.damage*t.lv,t.type)}}
  status(b);if(b.pct===100||b.time>=120||!units.some(x=>x.hp>0)&&!Object.values(b.reserve).some(Boolean)&&units.length){b.finished=true;b.pending=[]}
 }
-function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);if(Object.values(b.spent).some(Boolean))s.lastArmy={...b.spent};let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;credit(s,'gold',loot);credit(s,'grain',food);let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let result={name:b.enemy.name,pct:b.pct,stars:b.stars,loot,food,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);return result}
-return {DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,move,rename,rival,begin,deploy,step,status,settle,rng,segmentClear,radius}
+function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);if(Object.values(b.spent).some(Boolean))s.lastArmy={...b.spent};let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;let bg=Math.floor(s.gold),bf=Math.floor(s.grain);credit(s,'gold',loot);credit(s,'grain',food);let lootReceived=Math.floor(s.gold)-bg,foodReceived=Math.floor(s.grain)-bf;let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let conquered=claim(s,b);let result={name:b.enemy.name,conquered,rivalTier:b.enemy.tier,clanId:b.enemy.clanId||null,pct:b.pct,stars:b.stars,loot,food,lootReceived,foodReceived,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);return result}
+return {DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,move,rename,rival,scout,league,armyPower,conquests,begin,deploy,step,status,settle,rng,segmentClear,radius}
 })(); if(typeof module!=='undefined')module.exports=GAME;
