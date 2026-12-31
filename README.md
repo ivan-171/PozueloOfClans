@@ -58,3 +58,6 @@ Se conservaron las calles públicas como base; los caminos secundarios ficticios
 
 ### V18 — Rivalidades con identidad
 Núcleo fortificado, anillo, graneros protegidos y aldeas abiertas. Se ven las calles conectadas a los edificios y dos caminos de entrada también en las aldeas ficticias. La distribución cambia sin inflar atributos ni alterar el inicio; comprobación independiente con diferencias de victoria ≤2,5 puntos porcentuales y tres estrellas ≤3,75 puntos porcentuales. Ver BALANCE-V18.md.
+
+### V19 · Pantalla horizontal y accesibilidad
+Se adapta a orientación horizontal con mapa y acciones lado a lado, objetivos táctiles de 44px, foco estable al repintar el panel, navegación con estados accesibles y reducción de movimiento. Se comprobó cambiar orientación y recargar durante una incursión sin perder temporizador, tropas o progreso. No cambia el motor ni las reglas de balance.
