@@ -1,0 +1,1063 @@
+[
+  {
+    "schema": 1,
+    "gold": 1266,
+    "grain": 847,
+    "cups": 60,
+    "builds": [
+      {
+        "id": 1,
+        "type": "hall",
+        "x": 12,
+        "y": 14,
+        "lv": 2,
+        "ready": 0
+      },
+      {
+        "id": 2,
+        "type": "chapel",
+        "x": 13,
+        "y": 21,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 3,
+        "type": "tavern",
+        "x": 15,
+        "y": 11,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 4,
+        "type": "farm",
+        "x": 5,
+        "y": 9,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 5,
+        "type": "well",
+        "x": 17,
+        "y": 12,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 6,
+        "type": "store",
+        "x": 10,
+        "y": 10,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 7,
+        "type": "tower",
+        "x": 10,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 8,
+        "type": "cannon",
+        "x": 15,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 9,
+        "type": "barracks",
+        "x": 8,
+        "y": 13,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 10,
+        "type": "house",
+        "x": 6,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 11,
+        "type": "house",
+        "x": 17,
+        "y": 17,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 12,
+        "type": "house",
+        "x": 8,
+        "y": 6,
+        "lv": 1,
+        "ready": 0
+      }
+    ],
+    "nextId": 13,
+    "army": {
+      "guard": 0,
+      "archer": 0,
+      "giant": 0
+    },
+    "queue": [],
+    "last": 0,
+    "searches": 0,
+    "wins": 1,
+    "losses": 0,
+    "record": [
+      {
+        "name": "Peñasol",
+        "pct": 100,
+        "stars": 3,
+        "loot": 566,
+        "food": 397,
+        "delta": 60,
+        "won": true
+      }
+    ],
+    "aliases": {}
+  },
+  {
+    "schema": 1,
+    "gold": 1177,
+    "grain": 848,
+    "cups": 60,
+    "builds": [
+      {
+        "id": 1,
+        "type": "hall",
+        "x": 12,
+        "y": 14,
+        "lv": 2,
+        "ready": 0
+      },
+      {
+        "id": 2,
+        "type": "chapel",
+        "x": 13,
+        "y": 21,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 3,
+        "type": "tavern",
+        "x": 15,
+        "y": 11,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 4,
+        "type": "farm",
+        "x": 5,
+        "y": 9,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 5,
+        "type": "well",
+        "x": 17,
+        "y": 12,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 6,
+        "type": "store",
+        "x": 10,
+        "y": 10,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 7,
+        "type": "tower",
+        "x": 10,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 8,
+        "type": "cannon",
+        "x": 15,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 9,
+        "type": "barracks",
+        "x": 8,
+        "y": 13,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 10,
+        "type": "house",
+        "x": 6,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 11,
+        "type": "house",
+        "x": 17,
+        "y": 17,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 12,
+        "type": "house",
+        "x": 8,
+        "y": 6,
+        "lv": 1,
+        "ready": 0
+      }
+    ],
+    "nextId": 13,
+    "army": {
+      "guard": 0,
+      "archer": 0,
+      "giant": 0
+    },
+    "queue": [],
+    "last": 0,
+    "searches": 0,
+    "wins": 1,
+    "losses": 0,
+    "record": [
+      {
+        "name": "Peñasol",
+        "pct": 100,
+        "stars": 3,
+        "loot": 477,
+        "food": 398,
+        "delta": 60,
+        "won": true
+      }
+    ],
+    "aliases": {}
+  },
+  {
+    "schema": 1,
+    "gold": 1237,
+    "grain": 759,
+    "cups": 60,
+    "builds": [
+      {
+        "id": 1,
+        "type": "hall",
+        "x": 12,
+        "y": 14,
+        "lv": 2,
+        "ready": 0
+      },
+      {
+        "id": 2,
+        "type": "chapel",
+        "x": 13,
+        "y": 21,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 3,
+        "type": "tavern",
+        "x": 15,
+        "y": 11,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 4,
+        "type": "farm",
+        "x": 5,
+        "y": 9,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 5,
+        "type": "well",
+        "x": 17,
+        "y": 12,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 6,
+        "type": "store",
+        "x": 10,
+        "y": 10,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 7,
+        "type": "tower",
+        "x": 10,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 8,
+        "type": "cannon",
+        "x": 15,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 9,
+        "type": "barracks",
+        "x": 8,
+        "y": 13,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 10,
+        "type": "house",
+        "x": 6,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 11,
+        "type": "house",
+        "x": 17,
+        "y": 17,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 12,
+        "type": "house",
+        "x": 8,
+        "y": 6,
+        "lv": 1,
+        "ready": 0
+      }
+    ],
+    "nextId": 13,
+    "army": {
+      "guard": 0,
+      "archer": 0,
+      "giant": 0
+    },
+    "queue": [],
+    "last": 0,
+    "searches": 0,
+    "wins": 1,
+    "losses": 0,
+    "record": [
+      {
+        "name": "Las Eras",
+        "pct": 100,
+        "stars": 3,
+        "loot": 537,
+        "food": 309,
+        "delta": 60,
+        "won": true
+      }
+    ],
+    "aliases": {}
+  },
+  {
+    "schema": 1,
+    "gold": 1224,
+    "grain": 773,
+    "cups": 60,
+    "builds": [
+      {
+        "id": 1,
+        "type": "hall",
+        "x": 12,
+        "y": 14,
+        "lv": 2,
+        "ready": 0
+      },
+      {
+        "id": 2,
+        "type": "chapel",
+        "x": 13,
+        "y": 21,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 3,
+        "type": "tavern",
+        "x": 15,
+        "y": 11,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 4,
+        "type": "farm",
+        "x": 5,
+        "y": 9,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 5,
+        "type": "well",
+        "x": 17,
+        "y": 12,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 6,
+        "type": "store",
+        "x": 10,
+        "y": 10,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 7,
+        "type": "tower",
+        "x": 10,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 8,
+        "type": "cannon",
+        "x": 15,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 9,
+        "type": "barracks",
+        "x": 8,
+        "y": 13,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 10,
+        "type": "house",
+        "x": 6,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 11,
+        "type": "house",
+        "x": 17,
+        "y": 17,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 12,
+        "type": "house",
+        "x": 8,
+        "y": 6,
+        "lv": 1,
+        "ready": 0
+      }
+    ],
+    "nextId": 13,
+    "army": {
+      "guard": 0,
+      "archer": 0,
+      "giant": 0
+    },
+    "queue": [],
+    "last": 0,
+    "searches": 0,
+    "wins": 1,
+    "losses": 0,
+    "record": [
+      {
+        "name": "Las Eras",
+        "pct": 100,
+        "stars": 3,
+        "loot": 524,
+        "food": 323,
+        "delta": 60,
+        "won": true
+      }
+    ],
+    "aliases": {},
+    "lastArmy": {
+      "guard": 5,
+      "archer": 3,
+      "giant": 1
+    }
+  },
+  {
+    "schema": 1,
+    "gold": 1243,
+    "grain": 791,
+    "cups": 60,
+    "builds": [
+      {
+        "id": 1,
+        "type": "hall",
+        "x": 12,
+        "y": 14,
+        "lv": 2,
+        "ready": 0
+      },
+      {
+        "id": 2,
+        "type": "chapel",
+        "x": 13,
+        "y": 21,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 3,
+        "type": "tavern",
+        "x": 15,
+        "y": 11,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 4,
+        "type": "farm",
+        "x": 5,
+        "y": 9,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 5,
+        "type": "well",
+        "x": 17,
+        "y": 12,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 6,
+        "type": "store",
+        "x": 10,
+        "y": 10,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 7,
+        "type": "tower",
+        "x": 10,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 8,
+        "type": "cannon",
+        "x": 15,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 9,
+        "type": "barracks",
+        "x": 8,
+        "y": 13,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 10,
+        "type": "house",
+        "x": 6,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 11,
+        "type": "house",
+        "x": 17,
+        "y": 17,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 12,
+        "type": "house",
+        "x": 8,
+        "y": 6,
+        "lv": 1,
+        "ready": 0
+      }
+    ],
+    "nextId": 13,
+    "army": {
+      "guard": 0,
+      "archer": 0,
+      "giant": 0
+    },
+    "queue": [],
+    "last": 0,
+    "searches": 0,
+    "wins": 1,
+    "losses": 0,
+    "record": [
+      {
+        "name": "Las Eras",
+        "conquered": false,
+        "rivalTier": 1,
+        "clanId": null,
+        "pct": 100,
+        "stars": 3,
+        "loot": 543,
+        "food": 341,
+        "lootReceived": 543,
+        "foodReceived": 341,
+        "delta": 60,
+        "won": true
+      }
+    ],
+    "aliases": {},
+    "lastArmy": {
+      "guard": 5,
+      "archer": 3,
+      "giant": 1
+    }
+  },
+  {
+    "schema": 1,
+    "gold": 1269,
+    "grain": 753,
+    "cups": 60,
+    "builds": [
+      {
+        "id": 1,
+        "type": "hall",
+        "x": 12,
+        "y": 14,
+        "lv": 2,
+        "ready": 0
+      },
+      {
+        "id": 2,
+        "type": "chapel",
+        "x": 13,
+        "y": 21,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 3,
+        "type": "tavern",
+        "x": 15,
+        "y": 11,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 4,
+        "type": "farm",
+        "x": 5,
+        "y": 9,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 5,
+        "type": "well",
+        "x": 17,
+        "y": 12,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 6,
+        "type": "store",
+        "x": 10,
+        "y": 10,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 7,
+        "type": "tower",
+        "x": 10,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 8,
+        "type": "cannon",
+        "x": 15,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 9,
+        "type": "barracks",
+        "x": 8,
+        "y": 13,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 10,
+        "type": "house",
+        "x": 6,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 11,
+        "type": "house",
+        "x": 17,
+        "y": 17,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 12,
+        "type": "house",
+        "x": 8,
+        "y": 6,
+        "lv": 1,
+        "ready": 0
+      }
+    ],
+    "nextId": 13,
+    "army": {
+      "guard": 0,
+      "archer": 0,
+      "giant": 0
+    },
+    "queue": [],
+    "last": 0,
+    "searches": 0,
+    "wins": 1,
+    "losses": 0,
+    "record": [
+      {
+        "name": "Las Eras",
+        "conquered": false,
+        "rivalTier": 1,
+        "clanId": null,
+        "pct": 100,
+        "stars": 3,
+        "loot": 569,
+        "food": 303,
+        "lootReceived": 569,
+        "foodReceived": 303,
+        "delta": 60,
+        "won": true
+      }
+    ],
+    "aliases": {},
+    "lastArmy": {
+      "guard": 5,
+      "archer": 3,
+      "giant": 1
+    }
+  },
+  {
+    "schema": 1,
+    "gold": 1288,
+    "grain": 822,
+    "cups": 60,
+    "builds": [
+      {
+        "id": 1,
+        "type": "hall",
+        "x": 12,
+        "y": 14,
+        "lv": 2,
+        "ready": 0
+      },
+      {
+        "id": 2,
+        "type": "chapel",
+        "x": 13,
+        "y": 21,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 3,
+        "type": "tavern",
+        "x": 15,
+        "y": 11,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 4,
+        "type": "farm",
+        "x": 5,
+        "y": 9,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 5,
+        "type": "well",
+        "x": 17,
+        "y": 12,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 6,
+        "type": "store",
+        "x": 10,
+        "y": 10,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 7,
+        "type": "tower",
+        "x": 10,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 8,
+        "type": "cannon",
+        "x": 15,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 9,
+        "type": "barracks",
+        "x": 8,
+        "y": 13,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 10,
+        "type": "house",
+        "x": 6,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 11,
+        "type": "house",
+        "x": 17,
+        "y": 17,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 12,
+        "type": "house",
+        "x": 8,
+        "y": 6,
+        "lv": 1,
+        "ready": 0
+      }
+    ],
+    "nextId": 13,
+    "army": {
+      "guard": 0,
+      "archer": 0,
+      "giant": 0
+    },
+    "queue": [],
+    "last": 0,
+    "searches": 0,
+    "wins": 1,
+    "losses": 0,
+    "record": [
+      {
+        "name": "Peñasol",
+        "conquered": false,
+        "rivalTier": 1,
+        "clanId": null,
+        "pct": 100,
+        "stars": 3,
+        "loot": 588,
+        "food": 372,
+        "lootReceived": 588,
+        "foodReceived": 372,
+        "delta": 60,
+        "won": true
+      }
+    ],
+    "aliases": {},
+    "lastArmy": {
+      "guard": 5,
+      "archer": 3,
+      "giant": 1
+    }
+  },
+  {
+    "schema": 1,
+    "gold": 1137,
+    "grain": 730,
+    "cups": 60,
+    "builds": [
+      {
+        "id": 1,
+        "type": "hall",
+        "x": 12,
+        "y": 14,
+        "lv": 2,
+        "ready": 0
+      },
+      {
+        "id": 2,
+        "type": "chapel",
+        "x": 13,
+        "y": 21,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 3,
+        "type": "tavern",
+        "x": 15,
+        "y": 11,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 4,
+        "type": "farm",
+        "x": 5,
+        "y": 9,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 5,
+        "type": "well",
+        "x": 17,
+        "y": 12,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 6,
+        "type": "store",
+        "x": 10,
+        "y": 10,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 7,
+        "type": "tower",
+        "x": 10,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 8,
+        "type": "cannon",
+        "x": 15,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 9,
+        "type": "barracks",
+        "x": 8,
+        "y": 13,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 10,
+        "type": "house",
+        "x": 6,
+        "y": 16,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 11,
+        "type": "house",
+        "x": 17,
+        "y": 17,
+        "lv": 1,
+        "ready": 0
+      },
+      {
+        "id": 12,
+        "type": "house",
+        "x": 8,
+        "y": 6,
+        "lv": 1,
+        "ready": 0
+      }
+    ],
+    "nextId": 13,
+    "army": {
+      "guard": 0,
+      "archer": 0,
+      "giant": 0
+    },
+    "queue": [],
+    "last": 0,
+    "searches": 0,
+    "wins": 1,
+    "losses": 0,
+    "record": [
+      {
+        "name": "La Loma Dorada",
+        "conquered": false,
+        "rivalTier": 1,
+        "clanId": null,
+        "pct": 100,
+        "stars": 3,
+        "loot": 437,
+        "food": 280,
+        "lootReceived": 437,
+        "foodReceived": 280,
+        "delta": 60,
+        "won": true
+      }
+    ],
+    "aliases": {},
+    "lastArmy": {
+      "guard": 5,
+      "archer": 3,
+      "giant": 1
+    }
+  }
+]

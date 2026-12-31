@@ -201,6 +201,36 @@ function goals(s,now=Date.now()){
 function dailyWin(s,now=Date.now()){let g=goals(s,now);if(g.daily&&g.daily.day===localDay(now)&&!g.daily.claimed)g.daily.earned=true}
 function goalRows(s,now=Date.now()){let g=goals(s,now);let rows=GOALS.map(({done,...r})=>({...r,status:g.milestones[r.id]||'locked'}));if(g.daily)rows.unshift({id:'daily@'+g.daily.day,name:'Incursión del día',hint:'Gana una incursión hoy. Opcional, sin rachas.',gold:80,grain:50,status:g.daily.claimed?'claimed':g.daily.earned?'earned':'locked'});for(let day of g.pending)rows.unshift({id:'daily@'+day,name:'Recompensa pendiente',hint:day,gold:80,grain:50,status:'earned'});return rows}
 function collectGoal(s,id,now=Date.now()){let g=goals(s,now),row=goalRows(s,now).find(r=>r.id===id);if(!row||row.status!=='earned')return 'Recompensa no disponible';if(s.gold+row.gold>limit(s)||s.grain+row.grain>limit(s))return 'Haz sitio en el Pósito para recogerla íntegra';s.gold+=row.gold;s.grain+=row.grain;if(id.startsWith('daily@')){let day=id.slice(6);if(day===g.daily?.day)g.daily.claimed=true;else g.pending=g.pending.filter(d=>d!==day)}else g.milestones[id]='claimed';return ''}
+// Portable saves accept whole home-state snapshots only. No silent replacement.
+function exportVillage(s){if(s.active&&!s.active.settled)throw Error('Termina la incursión antes de copiar tu aldea');let state=JSON.parse(JSON.stringify(s));delete state.active;delete state.scouting;return JSON.stringify({game:'PozueloOfClans',format:1,state})}
+const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+const num=(v,min=0,max=1e15)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
+const int=(v,min=0,max=1e9)=>Number.isInteger(v)&&v>=min&&v<=max;
+const str=(v,max=120)=>typeof v==='string'&&v.length<=max;
+const arr=(v,max)=>Array.isArray(v)&&v.length<=max;
+const troops=(v,min=0,max=100)=>isObj(v)&&Object.keys(v).every(k=>Object.hasOwn(TROOP,k)&&int(v[k],min,max));
+function readVillage(code){
+ if(typeof code!=='string'||code.length>1500000)throw Error('Copia demasiado grande o no válida');
+ let e=JSON.parse(code),v=e?.state;if(e?.game!=='PozueloOfClans'||e.format!==1||!isObj(v)||v.schema!==1)throw Error('No es una copia de Pozuelo');
+ let need=(b)=>{if(!b)throw Error('La copia contiene datos incoherentes')};
+ for(let k of ['gold','grain','last'])need(num(v[k]));
+ for(let k of ['cups','wins','losses','nextId','searches'])need(int(v[k],k==='nextId'?1:0));
+ need(arr(v.builds,400)&&v.builds.length>0&&v.builds.filter(b=>b?.type==='hall').length===1);
+ let ids=new Set(),tiles=new Set();for(let b of v.builds){need(isObj(b)&&Object.hasOwn(DEF,b.type)&&int(b.id,1)&&int(b.x,2,21)&&int(b.y,2,21)&&int(b.lv,1,6)&&num(b.ready)&&!ids.has(b.id)&&!tiles.has(b.x+','+b.y));ids.add(b.id);tiles.add(b.x+','+b.y);for(let k of ['started','duration'])if(b[k]!=null)need(num(b[k]));}
+ need(v.nextId>Math.max(...ids)&&v.builds.filter(b=>b.ready).length<=2&&v.gold<=limit(v)+1e-6&&v.grain<=limit(v)+1e-6);
+ need(troops(v.army)&&Object.keys(TROOP).every(k=>int(v.army[k],0,100))&&arr(v.queue,100));for(let q of v.queue)need(isObj(q)&&Object.hasOwn(TROOP,q.type)&&num(q.ready));need(armyCount(v)<=slots(v));
+ for(let k of ['lastArmy','tech'])if(v[k]!=null)need(troops(v[k],k==='tech'?1:0,k==='tech'?6:100));
+ if(v.research!=null){let r=v.research;need(isObj(r)&&Object.hasOwn(TROOP,r.type)&&int(r.to,2,6)&&num(r.started)&&num(r.ready,r.started));}
+ need(isObj(v.aliases)&&Object.entries(v.aliases).every(([k,n])=>v.builds.some(b=>String(b.id)===k&&b.type==='house')&&str(n,40)));
+ need(arr(v.record,40)&&v.record.every(r=>isObj(r)&&str(r.name)&&int(r.pct,0,100)&&int(r.stars,0,3)&&typeof r.won==='boolean'&&int(r.delta,-1000,1000)));
+ if(v.conquests!=null)need(arr(v.conquests,20000)&&v.conquests.every(r=>isObj(r)&&str(r.id)&&str(r.name)&&int(r.tier,1,6)&&num(r.at)));
+ if(v.defenseReports!=null)need(arr(v.defenseReports,30)&&v.defenseReports.every(r=>isObj(r)&&str(r.attacker)&&int(r.pct,0,100)&&int(r.stars,0,3)&&num(r.gold,0,100)&&num(r.grain,0,80)&&int(r.cups,0,8)));
+ if(v.shieldUntil!=null)need(num(v.shieldUntil));if(v.defenseSeq!=null)need(int(v.defenseSeq));
+ if(v.goals!=null){let g=v.goals,day=x=>str(x,10)&&/^\d{4}-\d{2}-\d{2}$/.test(x);need(isObj(g)&&day(g.day)&&isObj(g.milestones)&&Object.entries(g.milestones).every(([k,z])=>GOALS.some(q=>q.id===k)&&['earned','claimed'].includes(z))&&arr(g.pending,20000)&&g.pending.every(day)&&new Set(g.pending).size===g.pending.length&&isObj(g.daily)&&g.daily.day===g.day&&typeof g.daily.earned==='boolean'&&typeof g.daily.claimed==='boolean')}
+ need(!v.active||v.active.settled===true);
+ // A scouted offer is transient: it can be generated again. Avoid importing unvalidated enemy state.
+ delete v.active;delete v.scouting;return v
+}
 function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);if(Object.values(b.spent).some(Boolean))s.lastArmy={...b.spent};let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;let bg=Math.floor(s.gold),bf=Math.floor(s.grain);credit(s,'gold',loot);credit(s,'grain',food);let lootReceived=Math.floor(s.gold)-bg,foodReceived=Math.floor(s.grain)-bf;let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let conquered=claim(s,b);let result={name:b.enemy.name,conquered,rivalTier:b.enemy.tier,clanId:b.enemy.clanId||null,pct:b.pct,stars:b.stars,loot,food,lootReceived,foodReceived,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);if(won)dailyWin(s);goals(s);return result}
-return {GOALS,goals,goalRows,collectGoal,dailyWin,DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,troopLevel,troopStats,researchInfo,research,move,rename,rival,scout,league,armyPower,conquests,defenseBattle,simulateDefense,maybeDefense,SHIELD_START,SHIELD_AFTER,begin,deploy,step,status,settle,rng,segmentClear,radius}
+return {exportVillage,readVillage,GOALS,goals,goalRows,collectGoal,dailyWin,DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,troopLevel,troopStats,researchInfo,research,move,rename,rival,scout,league,armyPower,conquests,defenseBattle,simulateDefense,maybeDefense,SHIELD_START,SHIELD_AFTER,begin,deploy,step,status,settle,rng,segmentClear,radius}
 })(); if(typeof module!=='undefined')module.exports=GAME;

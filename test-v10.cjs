@@ -1,0 +1,8 @@
+const G=require('./engine.js'),assert=require('node:assert/strict');
+let s=G.fresh(0);assert.deepEqual(G.readVillage(G.exportVillage(s)),s);s.builds[0].lv=2;s.cups=60;s.gold=1000;s.grain=900;s.wins=1;s.shieldUntil=4000000;s.last=1000;G.goals(s,1000);G.train(s,'guard',1000);G.add(s,'forge',4,4);G.research(s,'guard',1000);G.rename(s,10,'Casa ficticia');let raw=G.exportVillage(s);assert.deepEqual(G.readVillage(raw),s);
+for(let f of [v=>v.gold=-1,v=>v.cups='abc',v=>v.builds[0].type='constructor',v=>v.builds[1].id=v.builds[0].id,v=>v.army.guard=200,v=>v.queue.push({type:'x',ready:1}),v=>v.research.type='x',v=>v.builds[0].lv=NaN,v=>v.goals.pending=['<script>'],v=>v.active={settled:false}]){let e=JSON.parse(raw);f(e.state);assert.throws(()=>G.readVillage(JSON.stringify(e)))}
+assert.throws(()=>G.readVillage('invalid'));assert.throws(()=>G.readVillage('{}'));assert.throws(()=>G.readVillage('a'.repeat(1500001)));
+let wins=0;for(let i=0;i<500;i++){let p=G.fresh(0);p.cups=i%200;p.builds[0].lv=1+i%3;let en=G.scout(p,i+1,i),b=G.begin(en,p.army);let j=0;for(let k in b.reserve)while(b.reserve[k])G.deploy(b,k,3,7+j++%10);for(let t=0;t<480&&!b.finished;t++)G.step(b);let result=G.settle(p,b);wins+=result.won;G.maybeDefense(p,0);let q=G.readVillage(G.exportVillage(p));assert.deepEqual(q,p);assert.equal(G.settle(p,b),null)}
+console.log({migration:'PASS',invalidCopies:'PASS',portableAfterRaids:500,wins});
+const legacy=require('./legacy-save-fixtures.json');for(let p of legacy){let q=G.readVillage(G.exportVillage(p));assert.deepEqual(q,p);assert.equal(q.cups,p.cups)}
+console.log('V1–V8 real engine snapshots with completed raids migrated without loss')

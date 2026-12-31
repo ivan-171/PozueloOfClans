@@ -31,3 +31,6 @@ Vecinos y carros animados de arte original, mapa navegable con zoom y calles pú
 
 ### V9 — Hitos y objetivos opcionales
 Liga → Ver hitos: objetivos permanentes y una incursión diaria, sin rachas obligatorias. Alcanzar un hito en versiones anteriores cuenta; los premios ganados quedan pendientes y no se desperdician si el almacén está lleno. Mapa por teclado: flechas, Intro, Escape. Validado con partida anterior, cobro, escudo, combate y recarga.
+
+### V10 — Auditoría y copia de partida
+Liga → Copia de partida. Genera un código portable para conservar tu progreso o llevarlo a otro navegador. Revisa antes de reemplazar: el juego rechaza códigos inválidos y conserva una copia previa local. No incluye una incursión en curso ni una oferta temporal. La auditoría y los resultados de simulaciones están en AUDIT-V10.md. Se completaron las diez iteraciones contra rivales de IA; no hay multijugador real.

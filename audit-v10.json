@@ -1,0 +1,48 @@
+{
+  "scenarios": 1200,
+  "economyPairs": 2000,
+  "results": [
+    {
+      "tier": 1,
+      "raids": 200,
+      "winRate": 1,
+      "threeStarRate": 1,
+      "meanStars": 3
+    },
+    {
+      "tier": 2,
+      "raids": 200,
+      "winRate": 0.97,
+      "threeStarRate": 0.555,
+      "meanStars": 2.39
+    },
+    {
+      "tier": 3,
+      "raids": 200,
+      "winRate": 0.655,
+      "threeStarRate": 0.035,
+      "meanStars": 1.1
+    },
+    {
+      "tier": 4,
+      "raids": 200,
+      "winRate": 0.315,
+      "threeStarRate": 0,
+      "meanStars": 0.42
+    },
+    {
+      "tier": 5,
+      "raids": 200,
+      "winRate": 0.2,
+      "threeStarRate": 0,
+      "meanStars": 0.22
+    },
+    {
+      "tier": 6,
+      "raids": 200,
+      "winRate": 0.145,
+      "threeStarRate": 0,
+      "meanStars": 0.145
+    }
+  ]
+}
