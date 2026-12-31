@@ -46,3 +46,6 @@ Sin tropas: el botón principal abre el cuartel. Con tropas listas: busca rival 
 
 ### V14 — Exploración táctica
 Antes de atacar: fortaleza, dificultad relativa, botín máximo y cuánto cabe en el almacén, recuento visual de torres/trabucos y botón de alcance real. Atacar permanece visible en el panel fijo incluso a 320 px. Puedes descartar o continuar la misma oferta tras volver/recargar. 2.000 casos del informe y una incursión real nivel 2 verificadas; combate intacto.
+
+### V15 — Fluidez y combate legible
+HUD fijo de combate, zoom más cercano, arcos y proyectiles diferenciados según tropa, salud legible y daño simultáneo agrupado solo visualmente. El mapa evita recalcular árboles/rótulos/terreno y tamaños de lienzo cada frame. La comparación en Chrome móvil emulado está en PERF-V15.md; ~60 FPS y render CPU p95 de aldea 0,4–0,5 ms frente a 0,8–1 ms. No implica el mismo rendimiento en iPhone físico.
