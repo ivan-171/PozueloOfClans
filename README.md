@@ -28,3 +28,6 @@ Pruebas: `node test-v7.cjs` 800 parejas de simulaciones antes/después de mejora
 
 ### V8 — Un pueblo con vida
 Vecinos y carros animados de arte original, mapa navegable con zoom y calles públicas etiquetadas al acercarse. HUD fijo y panel desplazable/expandible; escritorio con panel lateral. Efectos de sonido opcionales (sin música), nombres accesibles en recursos. Motor de V7 conservado. QA 320×568, 393×852, 900×850 en Chrome; incursión completa de prueba y persistencia de conquista, copas y sonido.
+
+### V9 — Hitos y objetivos opcionales
+Liga → Ver hitos: objetivos permanentes y una incursión diaria, sin rachas obligatorias. Alcanzar un hito en versiones anteriores cuenta; los premios ganados quedan pendientes y no se desperdician si el almacén está lleno. Mapa por teclado: flechas, Intro, Escape. Validado con partida anterior, cobro, escudo, combate y recarga.

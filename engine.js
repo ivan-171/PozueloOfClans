@@ -182,6 +182,25 @@ function maybeDefense(s,now=Date.now()){
  let report={...r,id:seq,at:now,gold,grain,cups};s.defenseReports=s.defenseReports||[];s.defenseReports.unshift(report);s.defenseReports=s.defenseReports.slice(0,30);
  return report
 }
-function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);if(Object.values(b.spent).some(Boolean))s.lastArmy={...b.spent};let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;let bg=Math.floor(s.gold),bf=Math.floor(s.grain);credit(s,'gold',loot);credit(s,'grain',food);let lootReceived=Math.floor(s.gold)-bg,foodReceived=Math.floor(s.grain)-bf;let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let conquered=claim(s,b);let result={name:b.enemy.name,conquered,rivalTier:b.enemy.tier,clanId:b.enemy.clanId||null,pct:b.pct,stars:b.stars,loot,food,lootReceived,foodReceived,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);return result}
-return {DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,troopLevel,troopStats,researchInfo,research,move,rename,rival,scout,league,armyPower,conquests,defenseBattle,simulateDefense,maybeDefense,SHIELD_START,SHIELD_AFTER,begin,deploy,step,status,settle,rng,segmentClear,radius}
+const GOALS=[
+ {id:'hall2',name:'Un pueblo en marcha',hint:'Ayuntamiento nivel 2',gold:100,grain:60,done:s=>lvl(s)>=2},
+ {id:'firstWin',name:'El primer estandarte',hint:'Gana una incursión',gold:120,grain:70,done:s=>s.wins>=1},
+ {id:'conquer',name:'Una aldea conquistada',hint:'Consigue tres estrellas',gold:150,grain:100,done:s=>conquests(s).length>0},
+ {id:'research',name:'Manos de maestro',hint:'Investiga una mejora de tropa',gold:120,grain:100,done:s=>Object.keys(TROOP).some(k=>troopLevel(s,k)>1)},
+ {id:'silver',name:'Entre los mejores',hint:'Asciende a Liga Plata',gold:180,grain:120,done:s=>s.cups>=140},
+ {id:'gold',name:'Señor de Tierra de Campos',hint:'Alcanza Liga Oro',gold:250,grain:170,done:s=>s.cups>=420}
+];
+function localDay(now){let d=new Date(now);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function goals(s,now=Date.now()){
+ let day=localDay(now),g=s.goals||(s.goals={milestones:{},day:'',daily:null,pending:[]});
+ g.milestones=g.milestones||{};g.pending=g.pending||[];
+ if(!g.day||day>g.day){if(g.daily?.earned&&!g.daily.claimed)g.pending.push(g.daily.day);g.day=day;g.daily={day,earned:false,claimed:false};}
+ for(let d of GOALS)if(!g.milestones[d.id]&&d.done(s))g.milestones[d.id]='earned';
+ return g
+}
+function dailyWin(s,now=Date.now()){let g=goals(s,now);if(g.daily&&g.daily.day===localDay(now)&&!g.daily.claimed)g.daily.earned=true}
+function goalRows(s,now=Date.now()){let g=goals(s,now);let rows=GOALS.map(({done,...r})=>({...r,status:g.milestones[r.id]||'locked'}));if(g.daily)rows.unshift({id:'daily@'+g.daily.day,name:'Incursión del día',hint:'Gana una incursión hoy. Opcional, sin rachas.',gold:80,grain:50,status:g.daily.claimed?'claimed':g.daily.earned?'earned':'locked'});for(let day of g.pending)rows.unshift({id:'daily@'+day,name:'Recompensa pendiente',hint:day,gold:80,grain:50,status:'earned'});return rows}
+function collectGoal(s,id,now=Date.now()){let g=goals(s,now),row=goalRows(s,now).find(r=>r.id===id);if(!row||row.status!=='earned')return 'Recompensa no disponible';if(s.gold+row.gold>limit(s)||s.grain+row.grain>limit(s))return 'Haz sitio en el Pósito para recogerla íntegra';s.gold+=row.gold;s.grain+=row.grain;if(id.startsWith('daily@')){let day=id.slice(6);if(day===g.daily?.day)g.daily.claimed=true;else g.pending=g.pending.filter(d=>d!==day)}else g.milestones[id]='claimed';return ''}
+function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);if(Object.values(b.spent).some(Boolean))s.lastArmy={...b.spent};let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;let bg=Math.floor(s.gold),bf=Math.floor(s.grain);credit(s,'gold',loot);credit(s,'grain',food);let lootReceived=Math.floor(s.gold)-bg,foodReceived=Math.floor(s.grain)-bf;let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let conquered=claim(s,b);let result={name:b.enemy.name,conquered,rivalTier:b.enemy.tier,clanId:b.enemy.clanId||null,pct:b.pct,stars:b.stars,loot,food,lootReceived,foodReceived,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);if(won)dailyWin(s);goals(s);return result}
+return {GOALS,goals,goalRows,collectGoal,dailyWin,DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,troopLevel,troopStats,researchInfo,research,move,rename,rival,scout,league,armyPower,conquests,defenseBattle,simulateDefense,maybeDefense,SHIELD_START,SHIELD_AFTER,begin,deploy,step,status,settle,rng,segmentClear,radius}
 })(); if(typeof module!=='undefined')module.exports=GAME;
