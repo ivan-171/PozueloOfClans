@@ -82,3 +82,6 @@ Un contador discreto en Liga muestra las recompensas disponibles de los hitos ya
 
 ### V26 · Desplazamiento fluido
 Caché del terreno con margen de desplazamiento, reutiliza el mapa al arrastrar y lo redibuja solo al exceder el margen o cambiar zoom/edificios. Los caminos públicos que salían de la zona ilustrada ahora se prolongan visualmente más allá del recorte, sin alterar los datos cartográficos. En prueba Chrome 393×852 de 240 fotogramas, p95 CPU al desplazar de 13,8–14,6 ms a 1,1 ms en candidato final; ≈92% menos, no garantía para teléfono físico. Ver PERF-V26.md. Obra y conquista persistentes.
+
+### V27 · Despliegue legible
+Una unidad sin reservas queda desactivada y el selector salta a una disponible. Cuando se despliega todo el grupo, se indica que el combate es automático y se desactiva el botón agotado. Retirarse siempre disponible. 4.992 combinaciones de reservas y prueba real: cinco Mozos por teclado, selección automática de Arquera, resto de grupo, recarga durante batalla, 100% y 108 copas tras recargar. Ningún cambio a atributos ni reglas.
