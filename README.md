@@ -70,3 +70,6 @@ Parcelas de cultivo de tamaños distintos, tonos más contrastados, tierra y veg
 
 ### V22 · Barrio y gestión más directa
 Cinco renders 3D originales: casa encalada y casa de adobe con sus evoluciones, pósito con acceso ancho y sacos. La vivienda conserva su estilo al moverla y mejorarla, y el inspector y miniatura se actualizan cuando acaba una obra. Acciones juntas en una barra táctil; al escoger un edificio, su inspector vuelve a verse, sin perder selección horizontal. Pruebas a 320×568, 393×852 y 844×390, dos mejoras y recarga conservadas.
+
+### V23 · Interacción con el mundo
+La selección reconoce los píxeles visibles del edificio, incluidos tejados, y prioriza el que se dibuja delante. Un toque cercano sigue siendo válido como apoyo. Zoom anclado al cursor/gesto y desplazamiento limitado para no perder la aldea. 380.928 verificaciones de máscaras, 1.728 de anclaje y 16 combinaciones de límites. En Chrome: selección directa de casa, torre y ermita, arrastre sin selección accidental, rueda centrada, traslado válido y rechazo fuera de la aldea, incursión real 100% y 108 copas tras recargar. Pinza probada matemáticamente, no en iPhone físico.
