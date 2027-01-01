@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict'),fs=require('fs');let s=fs.readFileSync(__dirname+'/template.html','utf8'),i=s.indexOf('function resultTotals'),j=s.indexOf('function resultNumbers',i),f=new Function(s.slice(i,j)+';return resultTotals')(),n=0;
+for(let seed=0;seed<2000;seed++){let r={loot:seed*7,food:seed*3,delta:seed%120-12};if(seed%2){r.lootReceived=seed%10;r.foodReceived=seed%7}
+let original=JSON.stringify(r),q=f(r);assert.equal(q.gold,r.lootReceived??r.loot);assert.equal(q.grain,r.foodReceived??r.food);assert.equal(q.lostGold,r.loot-q.gold);assert.equal(q.lostGrain,r.food-q.grain);assert.equal(q.delta,r.delta);assert.equal(JSON.stringify(r),original);n++}console.log('PASS',n,'loot received and excess cases')

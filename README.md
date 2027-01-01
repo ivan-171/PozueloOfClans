@@ -88,3 +88,6 @@ Una unidad sin reservas queda desactivada y el selector salta a una disponible. 
 
 ### V28 · Reconocimiento y preparación
 Ejército disponible desglosado por tipo y cola de entrenamiento en el reconocimiento. Volver al cuartel conserva el rival, y cambiar de rival y atacar quedan juntos, con botones de 44px en 320×568. 2.000 pruebas de lectura sin mutar el guardado; Chrome verificó 9→11 tropas, mismo rival, otro rival por 15 monedas, incursión retirada al 66% con +46 copas y persistencia sin doble cobro.
+
+### V29 · Informe de incursión
+Botín acreditado, cereal y copas en tres columnas, objetivo siguiente destacado (buscar o reponer), y excedentes reales. 2.000 casos aritméticos, Chrome 320×568 victoria al 100% (+48 copas, 487 monedas y 316 cereal; 19 excedentes) y retirada al 0% (−12 copas, +0 recursos). Botones de 44px visibles y transición al cuartel. Sin cambiar las reglas.
