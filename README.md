@@ -172,3 +172,6 @@ Los edificios en construcción muestran andamios de madera originales, salientes
 
 ### V56.0 — selección visible
 Al pulsar la tarjeta de un edificio, el mapa lo encuadra si queda fuera del área cómoda, sin cambiar el zoom ni mover la cámara cuando ya es visible. Los avisos temporales de la acción anterior desaparecen al seleccionar otra estructura. Probados 13.105 estados geométricos, 44 suites, traslado y mejora de era, victoria y recarga.
+
+### V57.0 — volver y seguir jugando
+El resumen al volver muestra ingresos y la obra que terminó, con acceso directo al edificio. Si terminó sólo entrenamiento o investigación, abre el cuartel o la fragua; si sólo hay recursos, permite cerrar sin acciones innecesarias. El ingreso pasivo no se modifica ni se cobra dos veces. Se verificaron 2.000 retornos y las cuatro ramas en Chrome móvil.
