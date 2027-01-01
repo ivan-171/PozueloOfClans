@@ -151,3 +151,6 @@ Seis modelos originales de Blender reemplazan los bloques de destrucción: adobe
 
 ### V49.0 — golpes y desenlaces
 Diferentes partículas para espada, flecha, cañón y fortachón, fragmentos cuando cae un edificio. Se conserva la lectura de daño real y el ajuste de movimiento reducido. Al acabar, los efectos y números temporales desaparecen para que el informe muestre el terreno sin texto congelado. En Chrome: dos victorias completas y una defensa reproducida, sin duplicar la pérdida de copas.
+
+### V50.0 — cámara que sigue la acción
+La cámara automática incluye tanto las tropas vivas como los objetivos cercanos que atacan. Si el ejército se agrupa, puede acercarse más (hasta 2,6×) sin ocultar deliberadamente el objetivo; puedes salir del seguimiento tocando el zoom y volver con el botón de seguir. Las reglas no cambian. Pruebas geométricas y recorrido móvil/vertical/horizontal, victoria, retirada y recarga.
