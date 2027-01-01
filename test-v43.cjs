@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),fs=require('fs'),G=require('./engine.js'),atlas=require('./sprites-v17.json'),masks=require('./hit-masks.json');
+const s=fs.readFileSync(__dirname+'/template.html','utf8'),i=s.indexOf('function spriteFor'),j=s.indexOf('function iconArt',i),sprite=new Function(s.slice(i,j)+';return spriteFor')();let count=0;
+for(let type of ['farm','well','store','tavern','barracks','chapel','forge']){let art=new Set();for(let lv=1;lv<=6;lv++)for(let id=1;id<=100;id++){let b={type,id,lv,x:id%20,y:id%18},before=JSON.stringify(b);let name=sprite(b);assert(atlas[name]&&masks[name]&&masks[name].length===32);assert.equal(name,(type==='store'?'store_graner':type)+(lv>=4?'4':lv>=2?'2':''));assert.equal(JSON.stringify(b),before);art.add(name);count++}assert.equal(art.size,3)}
+console.log('PASS',count,'building milestone selections, 7 distinct three-stage families');
