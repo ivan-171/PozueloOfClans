@@ -91,3 +91,6 @@ Ejército disponible desglosado por tipo y cola de entrenamiento en el reconocim
 
 ### V29 · Informe de incursión
 Botín acreditado, cereal y copas en tres columnas, objetivo siguiente destacado (buscar o reponer), y excedentes reales. 2.000 casos aritméticos, Chrome 320×568 victoria al 100% (+48 copas, 487 monedas y 316 cereal; 19 excedentes) y retirada al 0% (−12 copas, +0 recursos). Botones de 44px visibles y transición al cuartel. Sin cambiar las reglas.
+
+### V30 · Dirección artística
+Renovación general: 31 miniaturas 3D con materiales y nueva iluminación, cinco elementos del paisaje, sombras de silueta, caminos/parcelas más detallados, cámara más cercana, HUD hierro/latón. Motor y guardados intactos. Ver ART-V30.md: comparativa y QA en 320/393/844, victoria 100%, casa2 y 108 copas tras recargar, 21 suites.
