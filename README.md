@@ -97,3 +97,6 @@ Renovación general: 31 miniaturas 3D con materiales y nueva iluminación, cinco
 
 ### V31 · Combate animado y mapa coherente
 Doce poses 3D de marcha y ataque sincronizadas con el evento real, orientación visual, escombros y polvo en derribo, profundidad correcta entre edificios y unidades. Cámara automática al terminar de desplegar; tocar zoom/arrastrar o pulsar seguimiento devuelve control. Sin seguimiento ni poses animadas si se reduce movimiento. Caminos dibujados por capas de red completas, sin contornos de extremos redondos en cruces. 8.316 objetivos de cámara y 144 casos de poses sin mutación, Chrome 393→320→844 incursión de prueba, 100%/3 estrellas, +48 copas (60→108) y guardado. FPS estable 59–60 tras carga inicial; no equipo físico.
+
+### V32 · Arquitectura y regiones
+Seis siluetas de Ayuntamiento (cada nivel), cinco de torre y tres paisajes persistentes por identidad del rival: Campiña, Páramo y Encinar. Siete modelos nuevos/rehechos con cámara ajustada y anclaje geométrico, sin recortes; decoración y color no modifican el combate. 10.000 identidades deterministas y 24 correspondencias nivel/arte; Chrome Leyenda 2.200 copas, torre mejorada a 2, tres paisajes observados, rival Encinar conservado tras recarga 320, incursión de 34 tropas, victoria de una estrella 35% +39 a 2239, torre2 y Ayto6 tras recarga.
