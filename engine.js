@@ -234,6 +234,8 @@ function simulateDefense(s,seed){
  let b=defenseBattle(s,seed);for(let i=0;i<480&&!b.finished;i++)step(b);
  return {attacker:b.attacker,pct:b.pct,stars:b.stars,time:b.time,seed,remaining:b.units.filter(u=>u.hp>0).length,total:b.units.length,destroyed:b.enemy.builds.filter(q=>q.hp<=0).map(q=>({id:q.id,type:q.type})),won:b.stars===0}
 }
+function validDefenseSnapshot(r){if(!r||!Number.isInteger(r.seed)||r.seed<0||r.seed>0xffffffff||r.replayVersion!==1||!Array.isArray(r.buildings)||!r.buildings.length||r.buildings.length>400)return false;let ids=new Set(),tiles=new Set(),hall=0;for(let b of r.buildings){if(!b||!Object.hasOwn(DEF,b.type)||!Number.isInteger(b.id)||b.id<1||ids.has(b.id)||!Number.isInteger(b.x)||!Number.isInteger(b.y)||b.x<2||b.x>21||b.y<2||b.y>21||tiles.has(b.x+','+b.y)||!Number.isInteger(b.lv)||b.lv<1||b.lv>6)return false;ids.add(b.id);tiles.add(b.x+','+b.y);hall+=b.type==='hall'}return hall===1}
+function defenseReplay(r){if(!validDefenseSnapshot(r))return null;let b=defenseBattle({builds:r.buildings},r.seed);if(b.attacker!==r.attacker)return null;b.replay=true;b.reportId=r.id;return b}
 function maybeDefense(s,now=Date.now()){
  if(s.wins<1)return null;
  if(!Number.isFinite(s.shieldUntil)){s.shieldUntil=now+SHIELD_START;return null}
@@ -241,7 +243,7 @@ function maybeDefense(s,now=Date.now()){
  let seq=(s.defenseSeq||0)+1,seed=(Math.floor(now/1000)+seq*2654435761)>>>0,r=simulateDefense(s,seed);
  let gold=r.stars?Math.min(Math.floor(s.gold),100,Math.floor(s.gold*.06*r.pct/100)):0,grain=r.stars?Math.min(Math.floor(s.grain),80,Math.floor(s.grain*.06*r.pct/100)):0,cups=r.stars?Math.min(s.cups,8):0;
  s.gold-=gold;s.grain-=grain;s.cups-=cups;s.defenseSeq=seq;s.shieldUntil=now+SHIELD_AFTER;
- let report={...r,id:seq,at:now,gold,grain,cups};s.defenseReports=s.defenseReports||[];s.defenseReports.unshift(report);s.defenseReports=s.defenseReports.slice(0,30);
+ let report={...r,id:seq,at:now,gold,grain,cups,replayVersion:1,buildings:s.builds.map(({id,type,x,y,lv})=>({id,type,x,y,lv}))};s.defenseReports=s.defenseReports||[];s.defenseReports.unshift(report);s.defenseReports=s.defenseReports.slice(0,30);
  return report
 }
 const GOALS=[
@@ -294,7 +296,7 @@ function readVillage(code){
  need(isObj(v.aliases)&&Object.entries(v.aliases).every(([k,n])=>v.builds.some(b=>String(b.id)===k&&b.type==='house')&&str(n,40)));
  need(arr(v.record,40)&&v.record.every(r=>isObj(r)&&str(r.name)&&int(r.pct,0,100)&&int(r.stars,0,3)&&typeof r.won==='boolean'&&int(r.delta,-1000,1000)));
  if(v.conquests!=null)need(arr(v.conquests,20000)&&v.conquests.every(r=>isObj(r)&&str(r.id)&&str(r.name)&&int(r.tier,1,6)&&num(r.at)));
- if(v.defenseReports!=null)need(arr(v.defenseReports,30)&&v.defenseReports.every(r=>isObj(r)&&str(r.attacker)&&int(r.pct,0,100)&&int(r.stars,0,3)&&num(r.gold,0,100)&&num(r.grain,0,80)&&int(r.cups,0,8)));
+ if(v.defenseReports!=null)need(arr(v.defenseReports,30)&&v.defenseReports.every(r=>isObj(r)&&str(r.attacker)&&int(r.pct,0,100)&&int(r.stars,0,3)&&num(r.gold,0,100)&&num(r.grain,0,80)&&int(r.cups,0,8)&&(r.replayVersion==null&&r.buildings==null||validDefenseSnapshot(r))));
  if(v.shieldUntil!=null)need(num(v.shieldUntil));if(v.defenseSeq!=null)need(int(v.defenseSeq));
  if(v.goals!=null){let g=v.goals,day=x=>str(x,10)&&/^\d{4}-\d{2}-\d{2}$/.test(x);need(isObj(g)&&day(g.day)&&isObj(g.milestones)&&Object.entries(g.milestones).every(([k,z])=>GOALS.some(q=>q.id===k)&&['earned','claimed'].includes(z))&&arr(g.pending,20000)&&g.pending.every(day)&&new Set(g.pending).size===g.pending.length&&isObj(g.daily)&&g.daily.day===g.day&&typeof g.daily.earned==='boolean'&&typeof g.daily.claimed==='boolean')}
  need(!v.active||v.active.settled===true);
@@ -302,5 +304,5 @@ function readVillage(code){
  delete v.active;delete v.scouting;return v
 }
 function settle(s,b){if(b.settled)return null;b.settled=true;b.finished=true;status(b);for(let t in b.spent)s.army[t]=Math.max(0,s.army[t]-b.spent[t]);if(Object.values(b.spent).some(Boolean))s.lastArmy={...b.spent};let won=b.stars>0,loot=Math.floor(b.enemy.gold*b.pct/100),food=Math.floor(b.enemy.grain*b.pct/100),delta=won?b.enemy.cups*b.stars: -12;let bg=Math.floor(s.gold),bf=Math.floor(s.grain);credit(s,'gold',loot);credit(s,'grain',food);let lootReceived=Math.floor(s.gold)-bg,foodReceived=Math.floor(s.grain)-bf;let before=s.cups;s.cups=Math.max(0,s.cups+delta);s[won?'wins':'losses']++;let conquered=claim(s,b);let result={name:b.enemy.name,conquered,rivalTier:b.enemy.tier,fortified:!!b.enemy.fortified,layout:b.enemy.layout||null,scoutRules:b.enemy.scoutRules||1,clanId:b.enemy.clanId||null,pct:b.pct,stars:b.stars,loot,food,lootReceived,foodReceived,delta:s.cups-before,won};s.record.unshift(result);s.record=s.record.slice(0,40);if(won)dailyWin(s);goals(s);return result}
-return {returnSummary,LAYOUTS,setRivalLayout,rivalRoads,landscapeLinks,upgradeInfo,scoutReport,exportVillage,readVillage,GOALS,goals,goalRows,collectGoal,dailyWin,DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,troopLevel,troopStats,researchInfo,research,move,rename,rival,scout,league,armyPower,conquests,defenseBattle,simulateDefense,maybeDefense,SHIELD_START,SHIELD_AFTER,begin,deploy,step,status,settle,rng,segmentClear,radius}
+return {returnSummary,LAYOUTS,setRivalLayout,rivalRoads,landscapeLinks,upgradeInfo,scoutReport,exportVillage,readVillage,GOALS,goals,goalRows,collectGoal,dailyWin,DEF,TROOP,cap,fresh,tick,lvl,limit,slots,armyCount,upgrade,upgradeCost,upgradeDuration,rates,refillPlan,refill,train,add,troopLevel,troopStats,researchInfo,research,move,rename,rival,scout,league,armyPower,conquests,defenseBattle,simulateDefense,defenseReplay,validDefenseSnapshot,maybeDefense,SHIELD_START,SHIELD_AFTER,begin,deploy,step,status,settle,rng,segmentClear,radius}
 })(); if(typeof module!=='undefined')module.exports=GAME;

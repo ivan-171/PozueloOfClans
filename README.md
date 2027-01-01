@@ -115,3 +115,6 @@ Ocho hitos opcionales nuevos de ayuntamiento, conquistas y ligas avanzadas. La s
 
 ### V37 · Atlas de conquistas
 Liga → Ver mapa de conquistas muestra las aldeas ficticias conquistadas con tres estrellas, paginación adaptada al espacio, fortalezas originales y detalle seleccionable mediante toque o teclado. No introduce campañas ni bloqueos ficticios y no altera los guardados. 9.900 casos de disposición e identidad sin duplicación; Chrome móvil 320×568, 393×852 y 844×390 con 15 conquistas, navegación completa y selección de un marcador con Intro.
+
+### V38 · Repeticiones de las defensas
+Las nuevas defensas automáticas guardan una instantánea del nivel y posición de los edificios, semilla y reglas del combate. Liga → Guardia → Ver repetición permite reproducir sin volver a pagar pérdidas, a ×1/×2/×4. Los informes anteriores que no guardaron instantánea no se recrean artificialmente. 600 repeticiones exactas, incluida exportación/importación y defensa después de cambiar la aldea. En Chrome 320 se reprodujo el informe real 41%, 0 estrellas, 7/12 edificios; cierre anticipado distinguió progreso y resultado original. 393 tras recarga mantuvo único informe y 60 copas.
