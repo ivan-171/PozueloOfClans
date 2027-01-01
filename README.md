@@ -142,3 +142,6 @@ La preparación de ataque mantiene el reloj en pausa hasta que se despliega la p
 
 ### V46.0 — modo observación
 Una vez desplegada la última tropa, el panel muestra retratos y efectivos vivos por clase, deja la retirada accesible y cede espacio al campo de batalla en móvil. No cambia la simulación, costes ni recompensas. Verificación: 2.000 estados puros y una incursión en Chrome 320×568 → 393×852 → 844×390, victoria y recarga conservadas.
+
+### V47.0 — guardado protegido entre pestañas
+Una única instancia actual mantiene el control del guardado. Otra ventana se pausa y pide recargar en vez de escribir datos antiguos; como medida adicional, detectamos cambios externos en el guardado. El combate se pausa en segundo plano y los recursos/obras avanzan al regresar. Las pestañas antiguas no entienden esta protección: ciérralas antes de continuar. Probado con 1.000 trazas de arbitraje, dos instancias del navegador, victoria y restauración con copia previa.
