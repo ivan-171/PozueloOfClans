@@ -112,3 +112,6 @@ Los árboles conservan su ubicación si es segura o se desplazan a una margen ce
 
 ### V36 · Consejos y metas a largo plazo
 Ocho hitos opcionales nuevos de ayuntamiento, conquistas y ligas avanzadas. La sección de objetivos muestra recompensas disponibles, los cuatro siguientes, y permite consultar resto/cobrados; se amplía al abrir en móvil para ver la primera acción. Tras un ataque con pocas tropas, aconseja reponer sin comprar automáticamente. Auditoría 360 sesiones sintéticas, holdout mediana de copas Δ+4/+6/−1 y victorias ≤0,30pp; no cambiaron atributos, costes ni combate. 7.310 comprobaciones cobro/migración, 12.696 recomendaciones y suite completa. Chrome 320 veterano cobra 100/70 y recarga 1/14, nuevo jugador ve 4 próximos, victoria 100% +48 deja 1/9 tropa y muestra Reponer, recarga 48 copas. Ver BALANCE-V36.md.
+
+### V37 · Atlas de conquistas
+Liga → Ver mapa de conquistas muestra las aldeas ficticias conquistadas con tres estrellas, paginación adaptada al espacio, fortalezas originales y detalle seleccionable mediante toque o teclado. No introduce campañas ni bloqueos ficticios y no altera los guardados. 9.900 casos de disposición e identidad sin duplicación; Chrome móvil 320×568, 393×852 y 844×390 con 15 conquistas, navegación completa y selección de un marcador con Intro.
