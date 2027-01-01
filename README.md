@@ -118,3 +118,6 @@ Liga → Ver mapa de conquistas muestra las aldeas ficticias conquistadas con tr
 
 ### V38 · Repeticiones de las defensas
 Las nuevas defensas automáticas guardan una instantánea del nivel y posición de los edificios, semilla y reglas del combate. Liga → Guardia → Ver repetición permite reproducir sin volver a pagar pérdidas, a ×1/×2/×4. Los informes anteriores que no guardaron instantánea no se recrean artificialmente. 600 repeticiones exactas, incluida exportación/importación y defensa después de cambiar la aldea. En Chrome 320 se reprodujo el informe real 41%, 0 estrellas, 7/12 edificios; cierre anticipado distinguió progreso y resultado original. 393 tras recarga mantuvo único informe y 60 copas.
+
+### V39 · Caminos de tierra y campos
+Material procedural original de grava y color con uniones suaves, anclado al mundo, cruces sin bordes superpuestos, parcelas con márgenes y relieve más visibles. Se conserva el trazado público y las conexiones de juego; la microcurvatura solo es visual. 27.244 comprobaciones de extremos y radios, sin modificar coordenadas. Comparativa Chrome móvil 393, incursión completa 320→844 contra La Atalaya · Palomar: 100%, 3★, +48 (60→108), recarga 393 mantuvo dos victorias, una conquista y 108 copas; atlas real muestra ese rival. Render p95 observado 0,7 ms en batalla horizontal, 0,6 ms en vertical. Motor idéntico a V38.

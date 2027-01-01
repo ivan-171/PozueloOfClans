@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict'),fs=require('fs'),G=require('./engine.js');
+const src=fs.readFileSync(__dirname+'/template.html','utf8'),start=src.indexOf('function roadCorners('),end=src.indexOf('let dirtSurface',start),f=new Function(src.slice(start,end)+';return roadCorners')();
+let checked=0;
+for(let seed=0;seed<2000;seed++){let rng=G.rng(seed),ps=Array.from({length:2+Math.floor(rng()*12)},()=>({x:rng()*90-45,y:rng()*90-45}));if(seed%7===0)ps[1]={...ps[0]};let original=JSON.stringify(ps),r=.17*(1+rng()*20),cs=f(ps,r);assert.equal(JSON.stringify(ps),original);assert.equal(cs.length,ps.length);assert.deepEqual(cs[0].in,ps[0]);assert.deepEqual(cs.at(-1).out,ps.at(-1));for(let i=1;i<ps.length-1;i++){let p=ps[i],c=cs[i];assert.deepEqual(c.p,p);for(let [n,o] of [[ps[i-1],c.in],[ps[i+1],c.out]]){assert(Number.isFinite(o.x+o.y));let distance=Math.hypot(o.x-p.x,o.y-p.y);assert(distance<=r+1e-8);assert(distance<=.22*Math.hypot(n.x-p.x,n.y-p.y)+1e-8);assert(Math.abs((n.x-p.x)*(o.y-p.y)-(n.y-p.y)*(o.x-p.x))<1e-7);checked++}}}
+console.log('PASS',checked,'corner anchors, exact endpoints, no source changes');
