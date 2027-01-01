@@ -166,3 +166,6 @@ Oveja, cabra y gallinas originales modeladas en Blender merodean por zonas libre
 
 ### V54.0 — conquistas que dejan huella
 La plaza de Pozuelo cambia al conquistar 1, 5 y 15 aldeas: pendón, monumento de piedra y copa sobre pedestal. Los tres modelos originales se colocan sólo en zonas libres, sin bloquear caminos, ganado ni edificios. Los hitos tienen un aviso breve al ganar, no modifican las reglas ni requieren gastar recursos. Confirmados en prueba de victoria real, traslado de ayuntamiento y recarga.
+
+### V55.0 — obras reconocibles en el mapa
+Los edificios en construcción muestran andamios de madera originales, salientes, travesaños y escaleras adaptados a su altura; la era de cereal usa un carro agrícola. Se conserva la barra de progreso y los timers. Probadas cuatro obras, dos simultáneas, una incursión mientras terminaban y recarga con niveles intactos.
