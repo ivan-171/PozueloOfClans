@@ -154,3 +154,6 @@ Diferentes partículas para espada, flecha, cañón y fortachón, fragmentos cua
 
 ### V50.0 — cámara que sigue la acción
 La cámara automática incluye tanto las tropas vivas como los objetivos cercanos que atacan. Si el ejército se agrupa, puede acercarse más (hasta 2,6×) sin ocultar deliberadamente el objetivo; puedes salir del seguimiento tocando el zoom y volver con el botón de seguir. Las reglas no cambian. Pruebas geométricas y recorrido móvil/vertical/horizontal, victoria, retirada y recarga.
+
+### V51.0 — vista amplia opcional
+Después de desplegar todas las tropas, el botón de ampliar campo permite ver más terreno manteniendo los efectivos, el reloj, las estrellas y Retirarse. En las pruebas de móvil de 320×568 aumentó de 348 a 370 px de campo vertical; en 844×390 de 524 a 614 px de ancho. La atribución del mapa permanece visible y al finalizar vuelve el informe habitual.
