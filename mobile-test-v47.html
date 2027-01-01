@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>QA V47 · dos pestañas simuladas</title><style>body{background:#302e29;color:#fff;text-align:center;font:14px system-ui}iframe{display:inline-block;width:393px;height:852px;border:0;margin:6px;vertical-align:top}button{padding:10px;margin:4px}</style>
+<div><button id="reset">Crear partida de prueba</button><button id="second">Abrir segunda instancia</button><button id="closeA">Cerrar primera instancia</button><button id="legacy">Simular escritura antigua (+7 copas)</button><button id="reloadB">Recargar segunda instancia</button></div><div id="frames"></div>
+<script>
+const key='pozuelo-clans-test-v47',panel=document.getElementById('frames');
+function add(id){let old=document.getElementById(id);if(old)old.remove();let f=document.createElement('iframe');f.id=id;f.title=id==='a'?'Primera instancia':'Segunda instancia';f.src='preview-v47.html?v='+Date.now();panel.append(f)}
+document.getElementById('reset').onclick=()=>{panel.replaceChildren();setTimeout(()=>{localStorage.removeItem(key);localStorage.removeItem(key+'-writer-v47');add('a')},250)};
+document.getElementById('second').onclick=()=>add('b');
+document.getElementById('closeA').onclick=()=>document.getElementById('a')?.remove();
+document.getElementById('reloadB').onclick=()=>add('b');
+document.getElementById('legacy').onclick=()=>{let x=JSON.parse(localStorage.getItem(key));if(x){x.cups+=7;localStorage.setItem(key,JSON.stringify(x))}};
+</script>
