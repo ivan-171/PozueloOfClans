@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),fs=require('fs'),s=fs.readFileSync(__dirname+'/template.html','utf8'),art=require('./sprites-v17.json'),masks=require('./hit-masks.json');
+let i=s.indexOf('function spriteFor'),j=s.indexOf('\n',i),spriteFor=new Function(s.slice(i,j)+';return spriteFor')();let count=0;
+for(let k of ['farm','farm2','farm4']){assert(art[k].startsWith('data:image/webp;base64,'));assert(Buffer.from(art[k].split(',')[1],'base64').length>10000);assert.equal(masks[k].length,32);assert(masks[k].filter(Boolean).length>10);const q=s.match(new RegExp('"'+k+'":"translate\\(([-.0-9]+)%,([-.0-9]+)%\\) scale\\(([.0-9]+)\\)"'));assert(q);assert(+q[3]>=1&&+q[3]<=2.6);}
+for(let id=1;id<=1000;id++)for(let lv=1;lv<=6;lv++){assert.equal(spriteFor({id,lv,type:'farm'}),'farm'+(lv>=4?'4':lv>=2?'2':''));count++}console.log({selectorTests:count})
