@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict'),fs=require('fs'),G=require('./engine.js'),s=fs.readFileSync(__dirname+'/template.html','utf8'),ref=fs.readFileSync(__dirname+'/reference-v60.html','utf8')
+function get(s,stop){let i=s.indexOf('function placeDamageLabel'),j=s.indexOf(stop,i);return new Function(s.slice(i,j)+';return placeDamageLabel')()}
+let old=get(ref,'const troopTopV60'),fresh=get(s,'const troopTopV60');const a=(r,q)=>Math.max(0,Math.min(r.x+r.w,q.x+q.w)-Math.max(r.x,q.x))*Math.max(0,Math.min(r.y+r.h,q.y+q.h)-Math.max(r.y,q.y))
+let totals=[0,0],blocks=[0,0],distance=[0,0],n=0;
+for(let seed=0;seed<2400;seed++){let rng=G.rng(seed+19),W=[320,393,524,900][seed%4],H=seed%2?300:520,base={x:25+rng()*(W-50),y:25+rng()*(H-50)},data=[],reserved=[],used=[[],[]];let count=1+seed%14;for(let i=0;i<count;i++){data.push({x:base.x+(rng()-.5)*68,y:base.y+(rng()-.5)*45,w:25+rng()*14,h:14+rng()*6});if(i%3===0)reserved.push({x:base.x+(rng()-.5)*70,y:base.y+(rng()-.5)*60,w:22,h:7})}
+for(let d of data){for(let k=0;k<2;k++){const before=[...used[k]],p=(k?fresh:old)(d.x,d.y,d.w,d.h,used[k],W,H,reserved);totals[k]+=before.reduce((n,r)=>n+a(r,p.rect),0);blocks[k]+=reserved.reduce((n,r)=>n+a(r,p.rect),0);distance[k]+=Math.hypot(p.x-d.x,p.y-d.y);assert(p.x>=d.w/2&&p.x<=W-d.w/2);assert(p.y>=d.h/2&&p.y<=H-d.h/2)}n++}}
+assert(totals[1]<totals[0]*.85);assert(blocks[1]<blocks[0]*.75);console.log({n,overlap:totals,reserved:blocks,meanOffset:distance.map(x=>x/n)})
