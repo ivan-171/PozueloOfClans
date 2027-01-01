@@ -157,3 +157,6 @@ La cámara automática incluye tanto las tropas vivas como los objetivos cercano
 
 ### V51.0 — vista amplia opcional
 Después de desplegar todas las tropas, el botón de ampliar campo permite ver más terreno manteniendo los efectivos, el reloj, las estrellas y Retirarse. En las pruebas de móvil de 320×568 aumentó de 348 a 370 px de campo vertical; en 844×390 de 524 a 614 px de ancho. La atribución del mapa permanece visible y al finalizar vuelve el informe habitual.
+
+### V52.0 — profundidad del paisaje
+Las copas de árboles se dibujan delante o detrás de edificios, vecinos y tropas según su posición, con las sombras separadas del suelo. Al cubrir una tropa u objetivo activo se vuelven gradualmente transparentes. El motor y las colisiones no cambian; se comprobaron 5.000 casos geométricos, dos conquistas y una defensa completa, más los guardados.
