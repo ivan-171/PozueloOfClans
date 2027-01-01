@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),fs=require('fs'),G=require('./engine.js'),ROADS=require('./roads.json'),s=fs.readFileSync(__dirname+'/template.html','utf8');let a=s.indexOf('function distanceToSegment'),b=s.indexOf('function livestockPlan',a),f=new Function('G',s.slice(a,b)+';return {landscapeDetails,distanceToSegment}')(G),c=s.indexOf('function livestockPlan'),e=s.indexOf('const livestockCache',c),{livestockPlan,livestockPosition}=new Function(s.slice(c,e)+';return {livestockPlan,livestockPosition}')();
+let count=0,placements=0,min=Infinity;
+for(let seed=0;seed<1000;seed++){let rng=G.rng(seed+99),state=G.fresh(0),bs=state.builds,roads=[...ROADS.flatMap(r=>r.points.slice(1).map((b,i)=>({a:r.points[i],b}))),...G.landscapeLinks(ROADS,bs,[])];let props=Array.from({length:115},()=>({x:rng()*24,y:rng()*24,art:'rock',scale:1})),layout=f.landscapeDetails(bs,roads,{detail:'rock'},[],props,[]),before=JSON.stringify(layout),q=livestockPlan(layout,bs);
+assert.equal(JSON.stringify(layout),before);assert(q.length<=4);assert.equal(new Set(q.map(a=>a.index)).size,q.length);
+for(let i=0;i<q.length;i++){let p=q[i];for(let j=i+1;j<q.length;j++)assert(Math.hypot(p.x-q[j].x,p.y-q[j].y)>=1.25);for(let t=0;t<16;t+=.25){let z=livestockPosition(p,t),dist=Math.min(...roads.map(r=>f.distanceToSegment(z,r.a,r.b)));min=Math.min(min,dist);assert(dist>=.66);assert(bs.every(b=>Math.hypot(b.x-z.x,b.y-z.y)>=1.59));assert(Math.hypot(z.x-p.x,z.y-p.y)<=.25);count++}assert.equal(livestockPosition(p,3,true).x,p.x);placements++}}
+console.log('PASS',placements,'animal placements',count,'wander positions, min road gap',min.toFixed(3));
+
+let x=s.indexOf('function drawNaturalDetails('),y=s.indexOf('function villageSigns(',x),calls=0;
+let draw=new Function('sprites','project','S','spriteShadow','ellipse','ctx',s.slice(x,y)+';return drawNaturalDetails')({rock:{complete:true,naturalWidth:320}},(x,y)=>({x,y}),1,()=>{},()=>{},{drawImage(){calls++}});
+draw({details:[{x:0,y:0,art:'rock',scale:1},{x:1,y:1,art:'rock',scale:1}]},[1]);assert.equal(calls,1);console.log('PASS actual renderer skips assigned decoration without shadowing index');

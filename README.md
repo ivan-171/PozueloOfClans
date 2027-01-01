@@ -160,3 +160,6 @@ Después de desplegar todas las tropas, el botón de ampliar campo permite ver m
 
 ### V52.0 — profundidad del paisaje
 Las copas de árboles se dibujan delante o detrás de edificios, vecinos y tropas según su posición, con las sombras separadas del suelo. Al cubrir una tropa u objetivo activo se vuelven gradualmente transparentes. El motor y las colisiones no cambian; se comprobaron 5.000 casos geométricos, dos conquistas y una defensa completa, más los guardados.
+
+### V53.0 — vida rural
+Oveja, cabra y gallinas originales modeladas en Blender merodean por zonas libres de la propia aldea, junto a granjas y casas, lejos de caminos y edificios. Respetan movimiento reducido y desaparecen al explorar o luchar en aldeas ajenas. No alteran recursos ni reglas. Se verificaron 41 suites, 256.000 posiciones de paseo y una conquista completa con mejora de granja.
