@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict'),fs=require('fs'),G=require('./engine.js'),atlas=require('./sprites-v17.json'),masks=require('./hit-masks.json');let s=fs.readFileSync(__dirname+'/template.html','utf8'),a=s.indexOf('function treeStyle'),b=s.indexOf('function tree(',a),f=new Function(s.slice(a,b)+';return treeStyle')();
+const totals=[];let count=0;for(let bi=0;bi<3;bi++){let r=G.rng(37),counts={};for(let n=0;n<10000;n++){let x=r()*24,y=r()*24,z=r(),k=f(bi,x,y,z);assert(atlas[k]&&masks[k].length===32);assert.equal(f(bi,x,y,z),k);counts[k]=(counts[k]||0)+1;count++}totals.push(counts)}
+assert(totals[0].tree>4000);assert(totals[1].tree_oak>7300);assert(totals[2].tree_dry>7000);console.log('PASS',count,'deterministic tree choices',totals);
