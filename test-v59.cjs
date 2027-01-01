@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict'),fs=require('fs'),G=require('./engine.js'),s=fs.readFileSync(__dirname+'/template.html','utf8');
+let a=s.indexOf('function fieldParcels('),b=s.indexOf('function biomeFor(',a),{fieldParcels,fieldStyle}=new Function('G',s.slice(a,b)+';return {fieldParcels,fieldStyle}')(G)
+let total=0,rows=0,plants=0
+for(let bi=0;bi<3;bi++){let parcels=fieldParcels(bi);assert.deepEqual(parcels,fieldParcels(bi));assert(parcels.length>150);for(let p of parcels){assert(p.x>=-48&&p.y>=-48&&p.x+p.width<=72+1e-8&&p.y+p.depth<=72+1e-8);assert(p.x+p.width<=0+1e-8||p.y+p.depth<=0+1e-8||p.x>=24||p.y>=24);let f=fieldStyle(p.tone,bi);assert(f.spacing>=.5&&f.thickness>0&&f.margin.length===7);let span=Math.min(p.width,p.depth);for(let n=.55;n<span-.45;n+=f.spacing){assert(n>0&&n<span);rows++;if(f.plants)for(let t=.58;t<Math.max(p.width,p.depth)-.52;t+=f.plants){assert(t>0&&t<Math.max(p.width,p.depth));plants++}}total++}}
+console.log('PASS',total,'external parcels',rows,'rows',plants,'plant marks; never inside playable land')

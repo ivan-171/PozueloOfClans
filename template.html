@@ -216,7 +216,7 @@ body.cinema-eligible #drawerToggle{display:inline-grid;place-items:center}
 /* Avoid duplicating the map's rival name; expose defense composition before the army summary. */
 .scoutbrief h2{margin-bottom:2px}.scoutbrief small{display:block;line-height:1.1}.scout-guard{margin-top:5px;margin-bottom:4px}
 @media(max-width:350px){.scoutbrief small{font-size:10px}.scout-loot{padding-top:5px;padding-bottom:3px}.scout-guard{margin-top:2px;margin-bottom:2px}}
-</style></head><body><header class="bar"><div class="mark" aria-label="Pozuelo of Clans · Tierra de Campos · V58.0"><svg class="village-crest" viewBox="0 0 42 48" aria-hidden="true"><path d="M3 3h36v23c0 10-8 16-18 20C11 42 3 35 3 26Z" fill="#263e4a" stroke="#cfaa6a" stroke-width="2"/><path d="M10 28V15h4v-4h5v4h4v-4h5v4h4v13Z" fill="#e0c58e"/><path d="M18 28v-8h6v8M10 28h22" fill="#263e4a" stroke="#263e4a" stroke-width="1"/><path d="M12 33l9 5 9-5M21 29v9" fill="none" stroke="#cda665" stroke-width="1.5" stroke-linecap="round"/></svg><div class="wordmark"><strong>POZUELO <span>OF CLANS</span></strong><small>TIERRA DE CAMPOS <b>· V58.0</b></small></div></div><div class="resources" aria-label="Recursos"><span class="coin"><svg aria-hidden="true" viewBox="0 0 24 24" class="resicon"><circle cx="12" cy="12" r="9" fill="#e1ae48" stroke="#674329" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#ffe0a2" stroke-width="1.5"/><path d="M12 8v8m-3-6h5" stroke="#774d24" stroke-width="1.8"/></svg><b id="gold">700</b></span><span class="grain"><svg aria-hidden="true" viewBox="0 0 24 24" class="resicon"><path d="M12 21V4M12 10l-6-4m6 8-7-4m7 4 7-5m-7 9 6-4m-6 4-6-4" stroke="#e9c78e" stroke-width="2.6" stroke-linecap="round"/><path d="M12 4l2-2-2 2-2-2z" fill="#d2a153"/></svg><b id="grain">450</b></span><span class="cup"><svg aria-hidden="true" viewBox="0 0 24 24" class="resicon"><path d="M7 3h10v7c0 3-2 5-5 5s-5-2-5-5zM7 5H3v3c0 3 2 4 4 4m10-7h4v3c0 3-2 4-4 4M12 15v4m-5 2h10" stroke="#e4b75a" stroke-width="2.3" fill="none" stroke-linejoin="round"/></svg><b id="cups">0</b></span></div><button id="soundToggle" class="sound-toggle" aria-label="Activar efectos de sonido" aria-pressed="false" title="Efectos de sonido">♪</button></header>
+</style></head><body><header class="bar"><div class="mark" aria-label="Pozuelo of Clans · Tierra de Campos · V59.0"><svg class="village-crest" viewBox="0 0 42 48" aria-hidden="true"><path d="M3 3h36v23c0 10-8 16-18 20C11 42 3 35 3 26Z" fill="#263e4a" stroke="#cfaa6a" stroke-width="2"/><path d="M10 28V15h4v-4h5v4h4v-4h5v4h4v13Z" fill="#e0c58e"/><path d="M18 28v-8h6v8M10 28h22" fill="#263e4a" stroke="#263e4a" stroke-width="1"/><path d="M12 33l9 5 9-5M21 29v9" fill="none" stroke="#cda665" stroke-width="1.5" stroke-linecap="round"/></svg><div class="wordmark"><strong>POZUELO <span>OF CLANS</span></strong><small>TIERRA DE CAMPOS <b>· V59.0</b></small></div></div><div class="resources" aria-label="Recursos"><span class="coin"><svg aria-hidden="true" viewBox="0 0 24 24" class="resicon"><circle cx="12" cy="12" r="9" fill="#e1ae48" stroke="#674329" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#ffe0a2" stroke-width="1.5"/><path d="M12 8v8m-3-6h5" stroke="#774d24" stroke-width="1.8"/></svg><b id="gold">700</b></span><span class="grain"><svg aria-hidden="true" viewBox="0 0 24 24" class="resicon"><path d="M12 21V4M12 10l-6-4m6 8-7-4m7 4 7-5m-7 9 6-4m-6 4-6-4" stroke="#e9c78e" stroke-width="2.6" stroke-linecap="round"/><path d="M12 4l2-2-2 2-2-2z" fill="#d2a153"/></svg><b id="grain">450</b></span><span class="cup"><svg aria-hidden="true" viewBox="0 0 24 24" class="resicon"><path d="M7 3h10v7c0 3-2 5-5 5s-5-2-5-5zM7 5H3v3c0 3 2 4 4 4m10-7h4v3c0 3-2 4-4 4M12 15v4m-5 2h10" stroke="#e4b75a" stroke-width="2.3" fill="none" stroke-linejoin="round"/></svg><b id="cups">0</b></span></div><button id="soundToggle" class="sound-toggle" aria-label="Activar efectos de sonido" aria-pressed="false" title="Efectos de sonido">♪</button></header>
 <main><div class="world"><canvas id="map" aria-label="Mapa de juego. Flechas para elegir parcela, Intro para actuar, Escape para cancelar. Los edificios también están en el menú." tabindex="0"></canvas><div id="atlasMap" class="atlas-map" hidden aria-label="Atlas ilustrativo de aldeas conquistadas"></div><div class="location"><strong id="place">Pozuelo de la Orden</strong><small id="where">Tu aldea · Ayuntamiento 1</small></div><div class="tipmap" id="maptip">Toca un edificio para inspeccionarlo. Arrastra para explorar.</div><button class="raid-command" id="raidCommand" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4l21 21M27 4L6 25M8 3l2 9-7-2M24 3l-2 9 7-2M3 21l8 8m10-26 8 8M21 21l8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg><span class="raid-copy"><span id="raidLabel">Buscar rival</span><small id="raidMeta"></small></span></button><div id="mapFeedback" class="map-feedback" hidden></div><div class="zoom"><button id="drawerToggle" aria-label="Ampliar panel" title="Ampliar panel">⌃</button><button id="followBattle" hidden aria-label="Seguir combate" aria-pressed="false" title="Seguir combate">⌖</button><button id="resetZoom" aria-label="Centrar mapa" title="Centrar mapa">⟳</button><button id="minus" aria-label="Alejar">−</button><button id="plus" aria-label="Acercar">+</button></div></div><section class="dock" id="dock"></section></main>
 <div id="saveConflict" role="alertdialog" aria-modal="true" aria-labelledby="saveConflictTitle" aria-describedby="saveConflictText" hidden><section><h2 id="saveConflictTitle"></h2><p id="saveConflictText"></p><button id="reloadConflict">Recargar partida</button></section></div><script>/*ENGINE*/</script><script>
 const ROADS=/*ROADS*/;const ART=/*ART*/;const FOOTPRINTS=/*FOOTPRINTS*/;const sprites={};for(const [k,v] of Object.entries(ART)){let i=new Image;i.src=v;sprites[k]=i}
@@ -491,6 +491,24 @@ const BIOMES=[
  {name:'Encinar',field:['#697a3e','#879453','#506f3e','#a09b64','#765e3e','#89965b'],grass:['#80a05b','#708f4d','#4b7042'],earth:['#73834f','#9a9d60','#536d42'],treeScale:1.13,detail:'shrub'},
  {name:'Páramo',field:['#ae8b52','#d0b77b','#a29b58','#bd975e','#92704b','#bfa66b'],grass:['#b8b07b','#a99d63','#8a8458'],earth:['#a08a64','#c4a775','#9b8054'],treeScale:.82,detail:'rock'}
 ];
+function fieldParcels(bi){
+ const bands=[[-48,72,-48,0],[-48,72,24,72],[-48,0,0,24],[24,72,0,24]],out=[];
+ for(let k=0;k<bands.length;k++){let [x0,x1,y0,y1]=bands[k],pr=G.rng(542+k*8+bi*319),y=y0;
+ while(y<y1){let depth=Math.min(y1-y,3.8+pr()*5.4),x=x0;
+ while(x<x1){let width=Math.min(x1-x,4.2+pr()*8.6),tone=Math.floor(pr()*6);if(width>1&&depth>1)out.push({x,y,width,depth,tone,seed:Math.imul(Math.round(x*1000),73856093)^Math.imul(Math.round(y*1000),19349663)});x+=width}y+=depth}}
+ return out;
+}
+function fieldStyle(tone,bi){
+ const styles=[
+  {spacing:.52,thickness:.20,dark:'#75532883',light:'#ebcc739c',raised:true,plants:0},
+  {spacing:.69,thickness:.26,dark:'#795a2985',light:'#f0d48aa5',raised:true,plants:0},
+  {spacing:.73,thickness:.21,dark:'#36562c92',light:'#b7c86da8',raised:true,plants:.65},
+  {spacing:.84,thickness:.085,dark:'#71593970',light:'#e5d09c70',raised:false,plants:0},
+  {spacing:.60,thickness:.15,dark:'#50372382',light:'#c49d6e74',raised:true,plants:0},
+  {spacing:1.04,thickness:.10,dark:'#80633772',light:'#e0bd738a',raised:false,plants:.85}
+ ];
+ return {...styles[tone],margin:bi===1?'#81905a':bi===2?'#b0a16c':'#a3a369'};
+}
 function biomeFor(e){if(!e)return 0;let id=String(e.clanId||e.name||''),h=2166136261;for(let i=0;i<id.length;i++)h=Math.imul(h^id.charCodeAt(i),16777619)>>>0;return h%BIOMES.length}
 const decorativeSeeds=(()=>{let r=G.rng(7341),out=[];for(let i=0;i<115;i++){let x=.45+r()*23.1,y=.45+r()*23.1,z=r();out.push({x,y,scale:.76+r()*.54,art:z<.41?'shrub':z<.70?'flowers':z<.90?'rock':z<.97?'woodpile':'haycart'})}return out})();
 function distanceToSegment(p,a,b){let dx=b[0]-a[0],dy=b[1]-a[1],t=G.cap(((p.x-a[0])*dx+(p.y-a[1])*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(p.x-a[0]-t*dx,p.y-a[1]-t*dy)}
@@ -519,20 +537,24 @@ function villageSigns(){for(let b of s.builds){let d=G.DEF[b.type];if(d.rate){le
 function smoke(){if(reduced)return;for(let b of s.builds.filter(b=>['house','forge'].includes(b.type))){let p=project(b.x-.45,b.y+.18,1.9);for(let i=0;i<3;i++){let t=(performance.now()/1700+i*.32+b.id*.19)%1;ctx.globalAlpha=(1-t)*.14;ellipse({x:p.x+t*S*.35,y:p.y-t*S*.7},S*(.08+t*.14),S*(.08+t*.12),'#d1c7af')}ctx.globalAlpha=1}}
 function render(){if(mode==='home'&&panel==='atlas'){requestAnimationFrame(render);return}const t0=perfMode?performance.now():0;if(!hasResize||rectDirty||!cachedRect){cachedRect=cv.getBoundingClientRect();rectDirty=false}const rect=cachedRect,dpr=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(rect.width*dpr)||cv.height!==Math.round(rect.height*dpr)){cv.width=Math.round(rect.width*dpr);cv.height=Math.round(rect.height*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);W=rect.width;H=rect.height;trackFight(performance.now(),W,H);S=Math.min(W/49,H/27)*zoom;ox=W/2+pan.x;oy=H/2-24*S*.49+pan.y;hits=[];let ownTerrain=['home','defense','practiceResult'].includes(mode),homeLayout=mode==='home'?s.builds:ownTerrain?battle?.enemy?.builds||[]:[];let bi=['home','defense','practiceResult'].includes(mode)?0:biomeFor(mode==='search'?enemy:battle?.enemy||enemy),biome=BIOMES[bi];let key=[W,H,dpr,S,bi,mode==='home'?'home':mode==='battle'?'battle':'other',mode==='home'?s.builds.map(b=>b.id+':'+b.x+':'+b.y).join('|'):(mode==='search'?enemy: battle?.enemy||enemy)?.builds?.map(b=>b.id+':'+b.x+':'+b.y).join('|')||'',moving,buildType,mode==='home'?victoryArt((s.conquests||[]).length):null,Boolean(surfaceImage.complete&&surfaceImage.naturalWidth),['tree','tree_oak','tree_poplar','tree_dry','shrub','flowers','rock','woodpile','haycart'].map(k=>Boolean(sprites[k]?.complete&&sprites[k].naturalWidth)).join('')].join(';');if(terrainKey!==key||!cacheFits(terrainPad,terrainPan,pan)){terrainKey=key;terrainPan={...pan};terrainPad=cachePadding(W,H,dpr);terrainCache.width=cv.width+2*Math.round(terrainPad.x*dpr);terrainCache.height=cv.height+2*Math.round(terrainPad.y*dpr);let original=ctx;ctx=terrainCache.getContext('2d');ctx.setTransform(dpr,0,0,dpr,Math.round(terrainPad.x*dpr),Math.round(terrainPad.y*dpr));
 let bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,biome.earth[0]);bg.addColorStop(.52,biome.earth[1]);bg.addColorStop(1,biome.earth[2]);ctx.fillStyle=bg;ctx.fillRect(-terrainPad.x-1,-terrainPad.y-1,W+2*terrainPad.x+2,H+2*terrainPad.y+2);
-// V21: varied field parcels, not a regular checkerboard. Geometry is decorative.
-const fieldBands=[[-48,72,-48,0],[-48,72,24,72],[-48,0,0,24],[24,72,0,24]];
-for(let k=0;k<fieldBands.length;k++){let [x0,x1,y0,y1]=fieldBands[k],pr=G.rng(542+k*8+bi*319),y=y0;
- while(y<y1){let depth=Math.min(y1-y,3.8+pr()*5.4),x=x0;
- while(x<x1){let width=Math.min(x1-x,4.2+pr()*8.6),tone=Math.floor(pr()*6),p0=project(x,y),p1=project(x+width,y+depth),p2=project(x+width,y),p3=project(x,y+depth);
- if(Math.max(p0.x,p1.x,p2.x,p3.x)>-terrainPad.x-20&&Math.min(p0.x,p1.x,p2.x,p3.x)<W+terrainPad.x+20&&Math.max(p0.y,p1.y,p2.y,p3.y)>-terrainPad.y-20&&Math.min(p0.y,p1.y,p2.y,p3.y)<H+terrainPad.y+20){
- let c=biome.field[tone],m=.22;
- poly([project(x+m,y+m),project(x+width-m,y+m),project(x+width-m,y+depth-m),project(x+m,y+depth-m)],c,'#72634460',Math.max(.5,S*.04));
- let spacing=.39+tone*.053;for(let n=.34;n<(width<depth?depth:width)-.22;n+=spacing){let ps=width<depth?[project(x+.18,y+n),project(x+width-.18,y+n)]:[project(x+n,y+.18),project(x+n,y+depth-.18)];line(ps,tone===2?'#46633375':'#63432667',Math.max(.65,S*.067));let hi=ps.map(p=>({x:p.x-S*.06,y:p.y-S*.035}));line(hi,tone===2?'#b4c1745c':'#f8d69750',Math.max(.45,S*.045));}
- // headlands and grassy margins distinguish the cultivated rows from tracks
- line([project(x+.25,y+.24),project(x+width-.25,y+.24)],'#ddd19b88',Math.max(.6,S*.075));
- }x+=width;
- }y+=depth;
- }}
+// V59: field geometry remains decorative; crops are visually distinct at phone scale.
+for(let {x,y,width,depth,tone,seed} of fieldParcels(bi)){
+ let p0=project(x,y),p1=project(x+width,y+depth),p2=project(x+width,y),p3=project(x,y+depth);
+ if(Math.max(p0.x,p1.x,p2.x,p3.x)<=-terrainPad.x-20||Math.min(p0.x,p1.x,p2.x,p3.x)>=W+terrainPad.x+20||Math.max(p0.y,p1.y,p2.y,p3.y)<=-terrainPad.y-20||Math.min(p0.y,p1.y,p2.y,p3.y)>=H+terrainPad.y+20)continue;
+ let c=biome.field[tone],style=fieldStyle(tone,bi),m=.26;
+ let corners=[project(x+m,y+m),project(x+width-m,y+m),project(x+width-m,y+depth-m),project(x+m,y+depth-m)];
+ poly([project(x+.04,y+.04),project(x+width-.04,y+.04),project(x+width-.04,y+depth-.04),project(x+.04,y+depth-.04)],style.margin);
+ poly(corners,c,'#6d62424a',Math.max(.5,S*.035));
+ let rr=G.rng(seed),along=width>=depth;
+ const row=(n,k=0,z=0)=>along?[project(x+.40,y+n+k,z),project(x+width-.40,y+n+k,z)]:[project(x+n+k,y+.40,z),project(x+n+k,y+depth-.40,z)];
+ for(let n=.55;n<(along?depth:width)-.45;n+=style.spacing){
+  let ps=row(n);line(ps,style.dark,Math.max(.55,S*style.thickness));
+  if(style.raised)line(row(n,-.08,.06),style.light,Math.max(.5,S*style.thickness*.56));
+  if(style.plants&&S>=7){let length=along?width:depth;for(let t=.58;t<length-.52;t+=style.plants){let delta=(rr()-.5)*.11,a=along?x+t:x+n+delta,b=along?y+n+delta:y+t,p=project(a,b,.06);ellipse(p,S*.075,S*.047,style.light);}}
+ }
+ // The headlands are left clear; dirt tracks and road network are painted above them.
+ line([project(x+.28,y+.30),project(x+width-.28,y+.30)],'#dfc99b73',Math.max(.5,S*.055));
+}
 
 
 paintSurface();
