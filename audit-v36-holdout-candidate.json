@@ -1,0 +1,2112 @@
+{
+  "profiles": [
+    {
+      "mode": "raid",
+      "n": 30,
+      "raidMedian": 39,
+      "winRate": 0.8852459016393442,
+      "hallMedian": 6,
+      "cupsMedian": 1493,
+      "waitMedian": 0,
+      "sixOrMoreTotalRewards": 30,
+      "originalClaimedMedian": 5,
+      "lateClaimedMedian": 4,
+      "milestones": {
+        "hall2": {
+          "reached": 30,
+          "medianMinutes": 0.6375
+        },
+        "silver": {
+          "reached": 30,
+          "medianMinutes": 4.7375
+        },
+        "gold": {
+          "reached": 30,
+          "medianMinutes": 16.8625
+        },
+        "roble": {
+          "reached": 30,
+          "medianMinutes": 34.30833333333333
+        },
+        "corona": {
+          "reached": 24,
+          "medianMinutes": 56.61666666666667
+        },
+        "legend": {
+          "reached": 0,
+          "medianMinutes": null
+        },
+        "hall6": {
+          "reached": 30,
+          "medianMinutes": 29.391666666666666
+        }
+      }
+    },
+    {
+      "mode": "balanced",
+      "n": 30,
+      "raidMedian": 33,
+      "winRate": 0.8681771369721936,
+      "hallMedian": 6,
+      "cupsMedian": 1436,
+      "waitMedian": 0,
+      "sixOrMoreTotalRewards": 30,
+      "originalClaimedMedian": 5,
+      "lateClaimedMedian": 4,
+      "milestones": {
+        "hall2": {
+          "reached": 30,
+          "medianMinutes": 0.6416666666666667
+        },
+        "silver": {
+          "reached": 30,
+          "medianMinutes": 4.35
+        },
+        "gold": {
+          "reached": 30,
+          "medianMinutes": 16.133333333333333
+        },
+        "roble": {
+          "reached": 30,
+          "medianMinutes": 35.25833333333333
+        },
+        "corona": {
+          "reached": 13,
+          "medianMinutes": 57.40833333333333
+        },
+        "legend": {
+          "reached": 0,
+          "medianMinutes": null
+        },
+        "hall6": {
+          "reached": 30,
+          "medianMinutes": 30.5625
+        }
+      }
+    },
+    {
+      "mode": "builder",
+      "n": 30,
+      "raidMedian": 33,
+      "winRate": 0.877948717948718,
+      "hallMedian": 6,
+      "cupsMedian": 1433,
+      "waitMedian": 0,
+      "sixOrMoreTotalRewards": 30,
+      "originalClaimedMedian": 5,
+      "lateClaimedMedian": 4,
+      "milestones": {
+        "hall2": {
+          "reached": 30,
+          "medianMinutes": 0.6625
+        },
+        "silver": {
+          "reached": 30,
+          "medianMinutes": 4.4125
+        },
+        "gold": {
+          "reached": 30,
+          "medianMinutes": 16.129166666666666
+        },
+        "roble": {
+          "reached": 30,
+          "medianMinutes": 35.079166666666666
+        },
+        "corona": {
+          "reached": 15,
+          "medianMinutes": 55.354166666666664
+        },
+        "legend": {
+          "reached": 0,
+          "medianMinutes": null
+        },
+        "hall6": {
+          "reached": 30,
+          "medianMinutes": 30.275
+        }
+      }
+    }
+  ],
+  "raw": [
+    {
+      "mode": "raid",
+      "raids": 40,
+      "win": 38,
+      "three": 20,
+      "claim": 10,
+      "full": 55,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1631,
+      "first": {
+        "hall2": 0.65,
+        "silver": 6.4,
+        "gold": 14.916666666666666,
+        "roble": 27.8625,
+        "corona": 52.27916666666667,
+        "legend": null,
+        "hall6": 30.05
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 34,
+      "win": 27,
+      "three": 15,
+      "claim": 10,
+      "full": 69,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1187,
+      "first": {
+        "hall2": 0.6541666666666667,
+        "silver": 4.275,
+        "gold": 17.229166666666668,
+        "roble": 41.43333333333333,
+        "corona": null,
+        "legend": null,
+        "hall6": 31.425
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 34,
+      "win": 27,
+      "three": 21,
+      "claim": 10,
+      "full": 70,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1358,
+      "first": {
+        "hall2": 0.6166666666666667,
+        "silver": 5.416666666666667,
+        "gold": 16.820833333333333,
+        "roble": 34.55,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.333333333333332
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 39,
+      "win": 34,
+      "three": 19,
+      "claim": 9,
+      "full": 54,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1401,
+      "first": {
+        "hall2": 0.7708333333333334,
+        "silver": 6.475,
+        "gold": 19.7375,
+        "roble": 36.829166666666666,
+        "corona": 59.65,
+        "legend": null,
+        "hall6": 30.275
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 3
+    },
+    {
+      "mode": "balanced",
+      "raids": 31,
+      "win": 28,
+      "three": 16,
+      "claim": 10,
+      "full": 61,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1394,
+      "first": {
+        "hall2": 0.6291666666666667,
+        "silver": 3.9833333333333334,
+        "gold": 16.133333333333333,
+        "roble": 34.71666666666667,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.195833333333333
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 35,
+      "win": 30,
+      "three": 18,
+      "claim": 10,
+      "full": 69,
+      "wait": 1,
+      "hall": 6,
+      "cups": 1266,
+      "first": {
+        "hall2": 0.7041666666666667,
+        "silver": 4.979166666666667,
+        "gold": 18.075,
+        "roble": 34.4375,
+        "corona": null,
+        "legend": null,
+        "hall6": 29.795833333333334
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 38,
+      "win": 37,
+      "three": 20,
+      "claim": 10,
+      "full": 50,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1564,
+      "first": {
+        "hall2": 0.6375,
+        "silver": 5.158333333333333,
+        "gold": 16.070833333333333,
+        "roble": 34.520833333333336,
+        "corona": 52.92916666666667,
+        "legend": null,
+        "hall6": 29.666666666666668
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 29,
+      "win": 26,
+      "three": 18,
+      "claim": 10,
+      "full": 51,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1502,
+      "first": {
+        "hall2": 0.6916666666666667,
+        "silver": 4.875,
+        "gold": 19.316666666666666,
+        "roble": 33.18333333333333,
+        "corona": 58.958333333333336,
+        "legend": null,
+        "hall6": 29.8125
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 34,
+      "win": 28,
+      "three": 19,
+      "claim": 10,
+      "full": 62,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1317,
+      "first": {
+        "hall2": 0.6166666666666667,
+        "silver": 4.995833333333334,
+        "gold": 17.658333333333335,
+        "roble": 37.204166666666666,
+        "corona": null,
+        "legend": null,
+        "hall6": 29.2625
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 39,
+      "win": 32,
+      "three": 25,
+      "claim": 10,
+      "full": 56,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1524,
+      "first": {
+        "hall2": 0.6458333333333334,
+        "silver": 3.845833333333333,
+        "gold": 12.291666666666666,
+        "roble": 32.725,
+        "corona": 56.49583333333333,
+        "legend": null,
+        "hall6": 28.7625
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 34,
+      "win": 29,
+      "three": 20,
+      "claim": 10,
+      "full": 62,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1471,
+      "first": {
+        "hall2": 0.5916666666666667,
+        "silver": 3.966666666666667,
+        "gold": 15.320833333333333,
+        "roble": 35.2625,
+        "corona": 57.40833333333333,
+        "legend": null,
+        "hall6": 29.670833333333334
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 31,
+      "win": 28,
+      "three": 17,
+      "claim": 10,
+      "full": 61,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1324,
+      "first": {
+        "hall2": 0.6791666666666667,
+        "silver": 4.2375,
+        "gold": 14.979166666666666,
+        "roble": 35.52916666666667,
+        "corona": null,
+        "legend": null,
+        "hall6": 31.229166666666668
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 38,
+      "win": 34,
+      "three": 17,
+      "claim": 10,
+      "full": 54,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1415,
+      "first": {
+        "hall2": 0.6958333333333333,
+        "silver": 4.6875,
+        "gold": 15.825,
+        "roble": 31.6625,
+        "corona": 57.675,
+        "legend": null,
+        "hall6": 31.6625
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 33,
+      "win": 27,
+      "three": 19,
+      "claim": 10,
+      "full": 63,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1412,
+      "first": {
+        "hall2": 0.6958333333333333,
+        "silver": 4.6375,
+        "gold": 15.679166666666667,
+        "roble": 36.5625,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.7125
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 34,
+      "win": 31,
+      "three": 21,
+      "claim": 10,
+      "full": 69,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1537,
+      "first": {
+        "hall2": 0.6458333333333334,
+        "silver": 4.541666666666667,
+        "gold": 16.429166666666667,
+        "roble": 32.9,
+        "corona": 55.354166666666664,
+        "legend": null,
+        "hall6": 30.095833333333335
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 37,
+      "win": 31,
+      "three": 19,
+      "claim": 9,
+      "full": 50,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1302,
+      "first": {
+        "hall2": 0.625,
+        "silver": 4.620833333333334,
+        "gold": 20.2875,
+        "roble": 40.541666666666664,
+        "corona": null,
+        "legend": null,
+        "hall6": 29.466666666666665
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 3
+    },
+    {
+      "mode": "balanced",
+      "raids": 32,
+      "win": 29,
+      "three": 17,
+      "claim": 10,
+      "full": 61,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1453,
+      "first": {
+        "hall2": 0.6291666666666667,
+        "silver": 4.279166666666667,
+        "gold": 15.820833333333333,
+        "roble": 32.045833333333334,
+        "corona": 58.291666666666664,
+        "legend": null,
+        "hall6": 31.016666666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 34,
+      "win": 28,
+      "three": 20,
+      "claim": 10,
+      "full": 66,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1367,
+      "first": {
+        "hall2": 0.7208333333333333,
+        "silver": 4.15,
+        "gold": 17.941666666666666,
+        "roble": 38.97083333333333,
+        "corona": null,
+        "legend": null,
+        "hall6": 29.779166666666665
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 39,
+      "win": 33,
+      "three": 18,
+      "claim": 9,
+      "full": 54,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1383,
+      "first": {
+        "hall2": 0.6083333333333333,
+        "silver": 6.979166666666667,
+        "gold": 18.545833333333334,
+        "roble": 38.541666666666664,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.975
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 3
+    },
+    {
+      "mode": "balanced",
+      "raids": 33,
+      "win": 28,
+      "three": 19,
+      "claim": 10,
+      "full": 68,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1485,
+      "first": {
+        "hall2": 0.6791666666666667,
+        "silver": 5.6625,
+        "gold": 14.266666666666667,
+        "roble": 34.49166666666667,
+        "corona": 58.19166666666667,
+        "legend": null,
+        "hall6": 29.291666666666668
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 37,
+      "win": 29,
+      "three": 19,
+      "claim": 10,
+      "full": 77,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1364,
+      "first": {
+        "hall2": 0.675,
+        "silver": 4.2875,
+        "gold": 13.516666666666667,
+        "roble": 36.541666666666664,
+        "corona": null,
+        "legend": null,
+        "hall6": 31.283333333333335
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 42,
+      "win": 37,
+      "three": 20,
+      "claim": 10,
+      "full": 62,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1522,
+      "first": {
+        "hall2": 0.6791666666666667,
+        "silver": 4.554166666666666,
+        "gold": 13.066666666666666,
+        "roble": 30.520833333333332,
+        "corona": 57.483333333333334,
+        "legend": null,
+        "hall6": 29.266666666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 33,
+      "win": 30,
+      "three": 17,
+      "claim": 10,
+      "full": 58,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1465,
+      "first": {
+        "hall2": 0.6333333333333333,
+        "silver": 5.658333333333333,
+        "gold": 18.804166666666667,
+        "roble": 37.575,
+        "corona": 58.175,
+        "legend": null,
+        "hall6": 30.7625
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 34,
+      "win": 30,
+      "three": 20,
+      "claim": 10,
+      "full": 57,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1501,
+      "first": {
+        "hall2": 0.6666666666666666,
+        "silver": 5.720833333333333,
+        "gold": 19.016666666666666,
+        "roble": 37.18333333333333,
+        "corona": 56.84583333333333,
+        "legend": null,
+        "hall6": 29.816666666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 38,
+      "win": 32,
+      "three": 24,
+      "claim": 10,
+      "full": 54,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1489,
+      "first": {
+        "hall2": 0.6333333333333333,
+        "silver": 6.033333333333333,
+        "gold": 16.508333333333333,
+        "roble": 32.9625,
+        "corona": 54.85,
+        "legend": null,
+        "hall6": 30.154166666666665
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 35,
+      "win": 29,
+      "three": 23,
+      "claim": 10,
+      "full": 68,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1443,
+      "first": {
+        "hall2": 0.6583333333333333,
+        "silver": 4.15,
+        "gold": 15.9625,
+        "roble": 37.8375,
+        "corona": 58.43333333333333,
+        "legend": null,
+        "hall6": 30.858333333333334
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 32,
+      "win": 30,
+      "three": 18,
+      "claim": 10,
+      "full": 60,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1544,
+      "first": {
+        "hall2": 0.6,
+        "silver": 4.141666666666667,
+        "gold": 16.129166666666666,
+        "roble": 32.270833333333336,
+        "corona": 53.3125,
+        "legend": null,
+        "hall6": 30.116666666666667
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 37,
+      "win": 33,
+      "three": 19,
+      "claim": 10,
+      "full": 53,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1440,
+      "first": {
+        "hall2": 0.6333333333333333,
+        "silver": 5.308333333333334,
+        "gold": 16.35,
+        "roble": 35.36666666666667,
+        "corona": 58.895833333333336,
+        "legend": null,
+        "hall6": 29.575
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 36,
+      "win": 29,
+      "three": 19,
+      "claim": 10,
+      "full": 71,
+      "wait": 1,
+      "hall": 6,
+      "cups": 1287,
+      "first": {
+        "hall2": 0.6208333333333333,
+        "silver": 4.2,
+        "gold": 14.9,
+        "roble": 35.75833333333333,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.566666666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 32,
+      "win": 29,
+      "three": 18,
+      "claim": 10,
+      "full": 60,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1567,
+      "first": {
+        "hall2": 0.6208333333333333,
+        "silver": 4.066666666666666,
+        "gold": 13.104166666666666,
+        "roble": 29.6875,
+        "corona": 52.725,
+        "legend": null,
+        "hall6": 31.358333333333334
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 39,
+      "win": 36,
+      "three": 15,
+      "claim": 10,
+      "full": 52,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1507,
+      "first": {
+        "hall2": 0.6375,
+        "silver": 4.716666666666667,
+        "gold": 16.8625,
+        "roble": 32.40416666666667,
+        "corona": 56.6,
+        "legend": null,
+        "hall6": 29.004166666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 29,
+      "win": 27,
+      "three": 22,
+      "claim": 10,
+      "full": 56,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1685,
+      "first": {
+        "hall2": 0.625,
+        "silver": 4.004166666666666,
+        "gold": 13.154166666666667,
+        "roble": 31.629166666666666,
+        "corona": 51.80833333333333,
+        "legend": null,
+        "hall6": 31.629166666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 29,
+      "win": 27,
+      "three": 14,
+      "claim": 10,
+      "full": 52,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1342,
+      "first": {
+        "hall2": 0.6208333333333333,
+        "silver": 4.1875,
+        "gold": 14.7875,
+        "roble": 37.05,
+        "corona": null,
+        "legend": null,
+        "hall6": 29.229166666666668
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 39,
+      "win": 36,
+      "three": 21,
+      "claim": 9,
+      "full": 55,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1614,
+      "first": {
+        "hall2": 0.6375,
+        "silver": 5.9625,
+        "gold": 16.620833333333334,
+        "roble": 31.954166666666666,
+        "corona": 52.72083333333333,
+        "legend": null,
+        "hall6": 28.829166666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 3
+    },
+    {
+      "mode": "balanced",
+      "raids": 30,
+      "win": 27,
+      "three": 19,
+      "claim": 10,
+      "full": 58,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1459,
+      "first": {
+        "hall2": 0.6333333333333333,
+        "silver": 4.654166666666667,
+        "gold": 16.1,
+        "roble": 35.25833333333333,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.191666666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 32,
+      "win": 26,
+      "three": 17,
+      "claim": 10,
+      "full": 61,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1277,
+      "first": {
+        "hall2": 0.6625,
+        "silver": 4.283333333333333,
+        "gold": 17.408333333333335,
+        "roble": 40.84166666666667,
+        "corona": null,
+        "legend": null,
+        "hall6": 29.7125
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 40,
+      "win": 37,
+      "three": 20,
+      "claim": 10,
+      "full": 55,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1511,
+      "first": {
+        "hall2": 0.5875,
+        "silver": 4.766666666666667,
+        "gold": 16.25,
+        "roble": 32.6,
+        "corona": 56.920833333333334,
+        "legend": null,
+        "hall6": 28.729166666666668
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 31,
+      "win": 29,
+      "three": 15,
+      "claim": 10,
+      "full": 58,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1349,
+      "first": {
+        "hall2": 0.6333333333333333,
+        "silver": 4.279166666666667,
+        "gold": 18.1625,
+        "roble": 38.75416666666667,
+        "corona": null,
+        "legend": null,
+        "hall6": 31.345833333333335
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 33,
+      "win": 30,
+      "three": 20,
+      "claim": 10,
+      "full": 57,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1594,
+      "first": {
+        "hall2": 0.6875,
+        "silver": 4.208333333333333,
+        "gold": 13.904166666666667,
+        "roble": 28.108333333333334,
+        "corona": 50.479166666666664,
+        "legend": null,
+        "hall6": 29.7125
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 38,
+      "win": 35,
+      "three": 20,
+      "claim": 10,
+      "full": 51,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1493,
+      "first": {
+        "hall2": 0.6583333333333333,
+        "silver": 5.391666666666667,
+        "gold": 17.108333333333334,
+        "roble": 31.4625,
+        "corona": 56.61666666666667,
+        "legend": null,
+        "hall6": 29.2125
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 34,
+      "win": 28,
+      "three": 19,
+      "claim": 10,
+      "full": 70,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1341,
+      "first": {
+        "hall2": 0.625,
+        "silver": 4.0375,
+        "gold": 16.933333333333334,
+        "roble": 36.9125,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.5625
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 35,
+      "win": 28,
+      "three": 16,
+      "claim": 9,
+      "full": 65,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1314,
+      "first": {
+        "hall2": 0.575,
+        "silver": 4.358333333333333,
+        "gold": 19.016666666666666,
+        "roble": 40.458333333333336,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.120833333333334
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 3
+    },
+    {
+      "mode": "raid",
+      "raids": 38,
+      "win": 34,
+      "three": 24,
+      "claim": 10,
+      "full": 55,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1594,
+      "first": {
+        "hall2": 0.5875,
+        "silver": 5.820833333333334,
+        "gold": 17.370833333333334,
+        "roble": 34.545833333333334,
+        "corona": 55.37916666666667,
+        "legend": null,
+        "hall6": 29.675
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 30,
+      "win": 28,
+      "three": 18,
+      "claim": 10,
+      "full": 54,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1586,
+      "first": {
+        "hall2": 0.6875,
+        "silver": 4.641666666666667,
+        "gold": 15.4,
+        "roble": 29.645833333333332,
+        "corona": 53.65833333333333,
+        "legend": null,
+        "hall6": 29.645833333333332
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 34,
+      "win": 31,
+      "three": 21,
+      "claim": 10,
+      "full": 59,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1601,
+      "first": {
+        "hall2": 0.6208333333333333,
+        "silver": 4.441666666666666,
+        "gold": 12.908333333333333,
+        "roble": 33.05416666666667,
+        "corona": 53.1625,
+        "legend": null,
+        "hall6": 30.275
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 36,
+      "win": 32,
+      "three": 20,
+      "claim": 9,
+      "full": 50,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1469,
+      "first": {
+        "hall2": 0.675,
+        "silver": 4.6125,
+        "gold": 17.829166666666666,
+        "roble": 34.9125,
+        "corona": 58.0875,
+        "legend": null,
+        "hall6": 29.154166666666665
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 3
+    },
+    {
+      "mode": "balanced",
+      "raids": 34,
+      "win": 29,
+      "three": 16,
+      "claim": 10,
+      "full": 66,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1347,
+      "first": {
+        "hall2": 0.6916666666666667,
+        "silver": 7.058333333333334,
+        "gold": 18.541666666666668,
+        "roble": 37.454166666666666,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.095833333333335
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 31,
+      "win": 28,
+      "three": 15,
+      "claim": 10,
+      "full": 60,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1331,
+      "first": {
+        "hall2": 0.6916666666666667,
+        "silver": 4.254166666666666,
+        "gold": 16.929166666666667,
+        "roble": 37.325,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.816666666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 39,
+      "win": 32,
+      "three": 24,
+      "claim": 10,
+      "full": 59,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1417,
+      "first": {
+        "hall2": 0.6291666666666667,
+        "silver": 4.129166666666666,
+        "gold": 13.154166666666667,
+        "roble": 29.379166666666666,
+        "corona": null,
+        "legend": null,
+        "hall6": 29.929166666666667
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 32,
+      "win": 26,
+      "three": 17,
+      "claim": 10,
+      "full": 62,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1260,
+      "first": {
+        "hall2": 0.6833333333333333,
+        "silver": 4.491666666666666,
+        "gold": 13.0375,
+        "roble": 38.775,
+        "corona": null,
+        "legend": null,
+        "hall6": 31.416666666666668
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 31,
+      "win": 29,
+      "three": 17,
+      "claim": 10,
+      "full": 62,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1433,
+      "first": {
+        "hall2": 0.7166666666666667,
+        "silver": 4.720833333333333,
+        "gold": 16.179166666666667,
+        "roble": 29.520833333333332,
+        "corona": 58.425,
+        "legend": null,
+        "hall6": 30.520833333333332
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 40,
+      "win": 35,
+      "three": 26,
+      "claim": 10,
+      "full": 59,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1627,
+      "first": {
+        "hall2": 0.6041666666666666,
+        "silver": 4.683333333333334,
+        "gold": 14.9875,
+        "roble": 30.204166666666666,
+        "corona": 54.020833333333336,
+        "legend": null,
+        "hall6": 29.070833333333333
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 29,
+      "win": 28,
+      "three": 20,
+      "claim": 10,
+      "full": 51,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1691,
+      "first": {
+        "hall2": 0.6041666666666666,
+        "silver": 4.145833333333333,
+        "gold": 13.8875,
+        "roble": 30.2125,
+        "corona": 50.97083333333333,
+        "legend": null,
+        "hall6": 30.2125
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 28,
+      "win": 28,
+      "three": 17,
+      "claim": 10,
+      "full": 52,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1599,
+      "first": {
+        "hall2": 0.6708333333333333,
+        "silver": 4.154166666666667,
+        "gold": 14.391666666666667,
+        "roble": 30.4375,
+        "corona": 54.1,
+        "legend": null,
+        "hall6": 30.4375
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 38,
+      "win": 32,
+      "three": 19,
+      "claim": 10,
+      "full": 59,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1403,
+      "first": {
+        "hall2": 0.7125,
+        "silver": 5.879166666666666,
+        "gold": 18.379166666666666,
+        "roble": 37.24583333333333,
+        "corona": 58.65833333333333,
+        "legend": null,
+        "hall6": 31.066666666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 32,
+      "win": 30,
+      "three": 17,
+      "claim": 10,
+      "full": 57,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1529,
+      "first": {
+        "hall2": 0.6958333333333333,
+        "silver": 4.35,
+        "gold": 18.054166666666667,
+        "roble": 33.420833333333334,
+        "corona": 57.69166666666667,
+        "legend": null,
+        "hall6": 29.545833333333334
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 32,
+      "win": 30,
+      "three": 16,
+      "claim": 10,
+      "full": 64,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1457,
+      "first": {
+        "hall2": 0.6625,
+        "silver": 4.741666666666666,
+        "gold": 17.320833333333333,
+        "roble": 39.05416666666667,
+        "corona": null,
+        "legend": null,
+        "hall6": 31.879166666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 38,
+      "win": 33,
+      "three": 18,
+      "claim": 10,
+      "full": 53,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1362,
+      "first": {
+        "hall2": 0.6416666666666667,
+        "silver": 6.154166666666667,
+        "gold": 15.408333333333333,
+        "roble": 30.570833333333333,
+        "corona": null,
+        "legend": null,
+        "hall6": 29.379166666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 28,
+      "win": 27,
+      "three": 17,
+      "claim": 10,
+      "full": 47,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1611,
+      "first": {
+        "hall2": 0.6125,
+        "silver": 4.058333333333334,
+        "gold": 18.245833333333334,
+        "roble": 32.84583333333333,
+        "corona": 55.204166666666666,
+        "legend": null,
+        "hall6": 30.766666666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 32,
+      "win": 27,
+      "three": 17,
+      "claim": 10,
+      "full": 59,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1426,
+      "first": {
+        "hall2": 0.6,
+        "silver": 4.15,
+        "gold": 12.625,
+        "roble": 29.154166666666665,
+        "corona": 57.55833333333333,
+        "legend": null,
+        "hall6": 30.0875
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 41,
+      "win": 35,
+      "three": 22,
+      "claim": 9,
+      "full": 58,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1462,
+      "first": {
+        "hall2": 0.6666666666666666,
+        "silver": 5.004166666666666,
+        "gold": 18.820833333333333,
+        "roble": 37.170833333333334,
+        "corona": 59.37916666666667,
+        "legend": null,
+        "hall6": 29.229166666666668
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 3
+    },
+    {
+      "mode": "balanced",
+      "raids": 35,
+      "win": 29,
+      "three": 20,
+      "claim": 10,
+      "full": 64,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1421,
+      "first": {
+        "hall2": 0.6208333333333333,
+        "silver": 4.6125,
+        "gold": 17.654166666666665,
+        "roble": 38.40833333333333,
+        "corona": null,
+        "legend": null,
+        "hall6": 29.820833333333333
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 29,
+      "win": 28,
+      "three": 17,
+      "claim": 10,
+      "full": 51,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1619,
+      "first": {
+        "hall2": 0.675,
+        "silver": 4.408333333333333,
+        "gold": 15.154166666666667,
+        "roble": 33.733333333333334,
+        "corona": 53.579166666666666,
+        "legend": null,
+        "hall6": 30.4125
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 39,
+      "win": 35,
+      "three": 19,
+      "claim": 10,
+      "full": 56,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1514,
+      "first": {
+        "hall2": 0.6791666666666667,
+        "silver": 4.591666666666667,
+        "gold": 17.795833333333334,
+        "roble": 36.7625,
+        "corona": 56.55833333333333,
+        "legend": null,
+        "hall6": 29.616666666666667
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 37,
+      "win": 30,
+      "three": 17,
+      "claim": 10,
+      "full": 76,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1246,
+      "first": {
+        "hall2": 0.5875,
+        "silver": 4.204166666666667,
+        "gold": 15.270833333333334,
+        "roble": 39.05833333333333,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.620833333333334
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 31,
+      "win": 26,
+      "three": 18,
+      "claim": 10,
+      "full": 52,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1287,
+      "first": {
+        "hall2": 0.6291666666666667,
+        "silver": 5.254166666666666,
+        "gold": 19.283333333333335,
+        "roble": 36.208333333333336,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.579166666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 38,
+      "win": 30,
+      "three": 18,
+      "claim": 9,
+      "full": 51,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1239,
+      "first": {
+        "hall2": 0.625,
+        "silver": 6.041666666666667,
+        "gold": 21.654166666666665,
+        "roble": 42.075,
+        "corona": null,
+        "legend": null,
+        "hall6": 29.391666666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 3
+    },
+    {
+      "mode": "balanced",
+      "raids": 33,
+      "win": 27,
+      "three": 18,
+      "claim": 9,
+      "full": 53,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1331,
+      "first": {
+        "hall2": 0.6166666666666667,
+        "silver": 5.633333333333334,
+        "gold": 22.241666666666667,
+        "roble": 43.083333333333336,
+        "corona": null,
+        "legend": null,
+        "hall6": 28.191666666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 3
+    },
+    {
+      "mode": "builder",
+      "raids": 29,
+      "win": 27,
+      "three": 14,
+      "claim": 10,
+      "full": 57,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1390,
+      "first": {
+        "hall2": 0.625,
+        "silver": 4.866666666666666,
+        "gold": 15.541666666666666,
+        "roble": 35.06666666666667,
+        "corona": null,
+        "legend": null,
+        "hall6": 31.304166666666667
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 38,
+      "win": 34,
+      "three": 21,
+      "claim": 10,
+      "full": 58,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1468,
+      "first": {
+        "hall2": 0.75,
+        "silver": 4.4,
+        "gold": 13.3,
+        "roble": 35.8875,
+        "corona": 57.80833333333333,
+        "legend": null,
+        "hall6": 29.758333333333333
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 33,
+      "win": 30,
+      "three": 20,
+      "claim": 10,
+      "full": 64,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1530,
+      "first": {
+        "hall2": 0.675,
+        "silver": 5.454166666666667,
+        "gold": 16.925,
+        "roble": 33.5125,
+        "corona": 54.825,
+        "legend": null,
+        "hall6": 29.204166666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 33,
+      "win": 30,
+      "three": 16,
+      "claim": 10,
+      "full": 60,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1436,
+      "first": {
+        "hall2": 0.6875,
+        "silver": 4.595833333333333,
+        "gold": 15.058333333333334,
+        "roble": 32.69583333333333,
+        "corona": 57.225,
+        "legend": null,
+        "hall6": 30.691666666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 40,
+      "win": 35,
+      "three": 23,
+      "claim": 9,
+      "full": 60,
+      "wait": 1,
+      "hall": 6,
+      "cups": 1505,
+      "first": {
+        "hall2": 0.5958333333333333,
+        "silver": 3.7125,
+        "gold": 18.25,
+        "roble": 37.6375,
+        "corona": 57.3125,
+        "legend": null,
+        "hall6": 29.379166666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 3
+    },
+    {
+      "mode": "balanced",
+      "raids": 30,
+      "win": 26,
+      "three": 17,
+      "claim": 10,
+      "full": 52,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1407,
+      "first": {
+        "hall2": 0.65,
+        "silver": 3.9833333333333334,
+        "gold": 17.204166666666666,
+        "roble": 33.28333333333333,
+        "corona": null,
+        "legend": null,
+        "hall6": 31.204166666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 33,
+      "win": 30,
+      "three": 19,
+      "claim": 10,
+      "full": 61,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1508,
+      "first": {
+        "hall2": 0.6291666666666667,
+        "silver": 4.0625,
+        "gold": 15.283333333333333,
+        "roble": 29.275,
+        "corona": 55.46666666666667,
+        "legend": null,
+        "hall6": 29.941666666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 38,
+      "win": 36,
+      "three": 23,
+      "claim": 10,
+      "full": 54,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1592,
+      "first": {
+        "hall2": 0.7083333333333334,
+        "silver": 4.7375,
+        "gold": 14.916666666666666,
+        "roble": 29.854166666666668,
+        "corona": 53.69166666666667,
+        "legend": null,
+        "hall6": 29.2125
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 28,
+      "win": 27,
+      "three": 14,
+      "claim": 10,
+      "full": 50,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1436,
+      "first": {
+        "hall2": 0.6416666666666667,
+        "silver": 4.433333333333334,
+        "gold": 19.204166666666666,
+        "roble": 35.22083333333333,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.916666666666668
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 35,
+      "win": 26,
+      "three": 16,
+      "claim": 9,
+      "full": 60,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1204,
+      "first": {
+        "hall2": 0.625,
+        "silver": 7.675,
+        "gold": 25.908333333333335,
+        "roble": 44.45,
+        "corona": null,
+        "legend": null,
+        "hall6": 35.31666666666667
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 3
+    },
+    {
+      "mode": "raid",
+      "raids": 37,
+      "win": 32,
+      "three": 16,
+      "claim": 9,
+      "full": 49,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1350,
+      "first": {
+        "hall2": 0.65,
+        "silver": 4.075,
+        "gold": 20.729166666666668,
+        "roble": 39.97083333333333,
+        "corona": null,
+        "legend": null,
+        "hall6": 28.579166666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 3
+    },
+    {
+      "mode": "balanced",
+      "raids": 38,
+      "win": 28,
+      "three": 19,
+      "claim": 10,
+      "full": 81,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1343,
+      "first": {
+        "hall2": 0.6333333333333333,
+        "silver": 4.825,
+        "gold": 12.741666666666667,
+        "roble": 29.679166666666667,
+        "corona": null,
+        "legend": null,
+        "hall6": 28.575
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 33,
+      "win": 26,
+      "three": 20,
+      "claim": 10,
+      "full": 71,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1331,
+      "first": {
+        "hall2": 0.5958333333333333,
+        "silver": 4.4125,
+        "gold": 17.183333333333334,
+        "roble": 35.97083333333333,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.195833333333333
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 39,
+      "win": 36,
+      "three": 21,
+      "claim": 10,
+      "full": 55,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1600,
+      "first": {
+        "hall2": 0.6375,
+        "silver": 4.5875,
+        "gold": 15.8625,
+        "roble": 33.95,
+        "corona": 54.4125,
+        "legend": null,
+        "hall6": 29.820833333333333
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "balanced",
+      "raids": 34,
+      "win": 29,
+      "three": 18,
+      "claim": 10,
+      "full": 71,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1382,
+      "first": {
+        "hall2": 0.6541666666666667,
+        "silver": 4.079166666666667,
+        "gold": 13.795833333333333,
+        "roble": 34.7125,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.3875
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 31,
+      "win": 29,
+      "three": 19,
+      "claim": 10,
+      "full": 58,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1651,
+      "first": {
+        "hall2": 0.6625,
+        "silver": 4.3125,
+        "gold": 13.029166666666667,
+        "roble": 27.979166666666668,
+        "corona": 51.895833333333336,
+        "legend": null,
+        "hall6": 30.945833333333333
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 39,
+      "win": 37,
+      "three": 21,
+      "claim": 9,
+      "full": 52,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1646,
+      "first": {
+        "hall2": 0.6166666666666667,
+        "silver": 4.566666666666666,
+        "gold": 16.975,
+        "roble": 33.25833333333333,
+        "corona": 53.675,
+        "legend": null,
+        "hall6": 28.954166666666666
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 3
+    },
+    {
+      "mode": "balanced",
+      "raids": 34,
+      "win": 27,
+      "three": 18,
+      "claim": 9,
+      "full": 64,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1214,
+      "first": {
+        "hall2": 0.6583333333333333,
+        "silver": 5.6625,
+        "gold": 23.7625,
+        "roble": 38.829166666666666,
+        "corona": null,
+        "legend": null,
+        "hall6": 30.258333333333333
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 3
+    },
+    {
+      "mode": "builder",
+      "raids": 34,
+      "win": 30,
+      "three": 18,
+      "claim": 10,
+      "full": 68,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1516,
+      "first": {
+        "hall2": 0.7166666666666667,
+        "silver": 4.579166666666667,
+        "gold": 15.6625,
+        "roble": 35.079166666666666,
+        "corona": 58.07083333333333,
+        "legend": null,
+        "hall6": 30.166666666666668
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "raid",
+      "raids": 38,
+      "win": 33,
+      "three": 19,
+      "claim": 9,
+      "full": 50,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1443,
+      "first": {
+        "hall2": 0.6083333333333333,
+        "silver": 4.679166666666666,
+        "gold": 17.404166666666665,
+        "roble": 34.30833333333333,
+        "corona": 58.5625,
+        "legend": null,
+        "hall6": 29.108333333333334
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 3
+    },
+    {
+      "mode": "balanced",
+      "raids": 30,
+      "win": 29,
+      "three": 17,
+      "claim": 10,
+      "full": 62,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1600,
+      "first": {
+        "hall2": 0.6916666666666667,
+        "silver": 4.283333333333333,
+        "gold": 15.404166666666667,
+        "roble": 32.645833333333336,
+        "corona": 52.57083333333333,
+        "legend": null,
+        "hall6": 30.583333333333332
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    },
+    {
+      "mode": "builder",
+      "raids": 33,
+      "win": 30,
+      "three": 19,
+      "claim": 10,
+      "full": 64,
+      "wait": 0,
+      "hall": 6,
+      "cups": 1492,
+      "first": {
+        "hall2": 0.6708333333333333,
+        "silver": 5.95,
+        "gold": 15.233333333333333,
+        "roble": 36.479166666666664,
+        "corona": 57.80833333333333,
+        "legend": null,
+        "hall6": 28.795833333333334
+      },
+      "originalClaimed": 5,
+      "lateClaimed": 4
+    }
+  ]
+}

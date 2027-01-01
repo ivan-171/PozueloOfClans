@@ -250,7 +250,15 @@ const GOALS=[
  {id:'conquer',name:'Una aldea conquistada',hint:'Consigue tres estrellas',gold:150,grain:100,done:s=>conquests(s).length>0},
  {id:'research',name:'Manos de maestro',hint:'Investiga una mejora de tropa',gold:120,grain:100,done:s=>Object.keys(TROOP).some(k=>troopLevel(s,k)>1)},
  {id:'silver',name:'Entre los mejores',hint:'Asciende a Liga Plata',gold:180,grain:120,done:s=>s.cups>=140},
- {id:'gold',name:'Señor de Tierra de Campos',hint:'Alcanza Liga Oro',gold:250,grain:170,done:s=>s.cups>=420}
+ {id:'gold',name:'Señor de Tierra de Campos',hint:'Alcanza Liga Oro',gold:250,grain:170,done:s=>s.cups>=420},
+ {id:'hall3',name:'Villa en expansión',hint:'Ayuntamiento nivel 3',gold:100,grain:70,done:s=>lvl(s)>=3},
+ {id:'fiveVillages',name:'Cinco estandartes',hint:'Conquista cinco aldeas diferentes',gold:120,grain:80,done:s=>conquests(s).length>=5},
+ {id:'hall4',name:'La casa consistorial',hint:'Ayuntamiento nivel 4',gold:140,grain:90,done:s=>lvl(s)>=4},
+ {id:'oak',name:'Señor del Roble',hint:'Alcanza Liga Roble',gold:180,grain:120,done:s=>s.cups>=840},
+ {id:'fifteenVillages',name:'El señorío',hint:'Conquista quince aldeas diferentes',gold:180,grain:120,done:s=>conquests(s).length>=15},
+ {id:'hall6',name:'La fortaleza de Pozuelo',hint:'Ayuntamiento nivel 6',gold:200,grain:140,done:s=>lvl(s)>=6},
+ {id:'crown',name:'La Corona de Campos',hint:'Alcanza Liga Corona',gold:240,grain:160,done:s=>s.cups>=1400},
+ {id:'legend',name:'Leyenda de la Orden',hint:'Alcanza Liga Leyenda',gold:300,grain:200,done:s=>s.cups>=2100}
 ];
 function localDay(now){let d=new Date(now);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function goals(s,now=Date.now()){
