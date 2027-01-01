@@ -85,3 +85,6 @@ Caché del terreno con margen de desplazamiento, reutiliza el mapa al arrastrar 
 
 ### V27 · Despliegue legible
 Una unidad sin reservas queda desactivada y el selector salta a una disponible. Cuando se despliega todo el grupo, se indica que el combate es automático y se desactiva el botón agotado. Retirarse siempre disponible. 4.992 combinaciones de reservas y prueba real: cinco Mozos por teclado, selección automática de Arquera, resto de grupo, recarga durante batalla, 100% y 108 copas tras recargar. Ningún cambio a atributos ni reglas.
+
+### V28 · Reconocimiento y preparación
+Ejército disponible desglosado por tipo y cola de entrenamiento en el reconocimiento. Volver al cuartel conserva el rival, y cambiar de rival y atacar quedan juntos, con botones de 44px en 320×568. 2.000 pruebas de lectura sin mutar el guardado; Chrome verificó 9→11 tropas, mismo rival, otro rival por 15 monedas, incursión retirada al 66% con +46 copas y persistencia sin doble cobro.

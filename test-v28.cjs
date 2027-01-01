@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict'),fs=require('fs'),G=require('./engine.js');let s=fs.readFileSync(__dirname+'/template.html','utf8'),i=s.indexOf('function readiness'),j=s.indexOf('function readyArmy',i);let r=new Function('G',s.slice(i,j)+';return readiness')(G),n=0;
+for(let seed=0;seed<2000;seed++){let s=G.fresh(0);s.army={guard:seed%16,archer:seed%13,giant:seed%8};s.queue=Array.from({length:seed%10},(_,i)=>({type:'guard',ready:10000+i}));let before=JSON.stringify(s),q=r(s);assert.equal(q.queued,s.queue.length);assert.equal(q.total,s.army.guard+s.army.archer+s.army.giant);assert(q.units.every(u=>u.n===s.army[u.key]));assert.equal(JSON.stringify(s),before);n++}
+console.log('PASS',n,'scout readiness snapshots without mutation')
