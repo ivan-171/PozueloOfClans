@@ -145,3 +145,6 @@ Una vez desplegada la última tropa, el panel muestra retratos y efectivos vivos
 
 ### V47.0 — guardado protegido entre pestañas
 Una única instancia actual mantiene el control del guardado. Otra ventana se pausa y pide recargar en vez de escribir datos antiguos; como medida adicional, detectamos cambios externos en el guardado. El combate se pausa en segundo plano y los recursos/obras avanzan al regresar. Las pestañas antiguas no entienden esta protección: ciérralas antes de continuar. Probado con 1.000 trazas de arbitraje, dos instancias del navegador, victoria y restauración con copia previa.
+
+### V48.0 — ruinas de miniaturas 3D
+Seis modelos originales de Blender reemplazan los bloques de destrucción: adobe/teja, fortificaciones de piedra, muralla, pozo, era y trabuco. Se muestran en combate, informe final y repetición defensiva; los puntos de vida, colisiones y reglas permanecen intactos. Verificado en tres tamaños de Chrome con una conquista completa y una defensa reproducida al mismo 33%.
