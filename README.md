@@ -148,3 +148,6 @@ Una única instancia actual mantiene el control del guardado. Otra ventana se pa
 
 ### V48.0 — ruinas de miniaturas 3D
 Seis modelos originales de Blender reemplazan los bloques de destrucción: adobe/teja, fortificaciones de piedra, muralla, pozo, era y trabuco. Se muestran en combate, informe final y repetición defensiva; los puntos de vida, colisiones y reglas permanecen intactos. Verificado en tres tamaños de Chrome con una conquista completa y una defensa reproducida al mismo 33%.
+
+### V49.0 — golpes y desenlaces
+Diferentes partículas para espada, flecha, cañón y fortachón, fragmentos cuando cae un edificio. Se conserva la lectura de daño real y el ajuste de movimiento reducido. Al acabar, los efectos y números temporales desaparecen para que el informe muestre el terreno sin texto congelado. En Chrome: dos victorias completas y una defensa reproducida, sin duplicar la pérdida de copas.
