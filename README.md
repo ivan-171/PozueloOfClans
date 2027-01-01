@@ -94,3 +94,6 @@ Botín acreditado, cereal y copas en tres columnas, objetivo siguiente destacado
 
 ### V30 · Dirección artística
 Renovación general: 31 miniaturas 3D con materiales y nueva iluminación, cinco elementos del paisaje, sombras de silueta, caminos/parcelas más detallados, cámara más cercana, HUD hierro/latón. Motor y guardados intactos. Ver ART-V30.md: comparativa y QA en 320/393/844, victoria 100%, casa2 y 108 copas tras recargar, 21 suites.
+
+### V31 · Combate animado y mapa coherente
+Doce poses 3D de marcha y ataque sincronizadas con el evento real, orientación visual, escombros y polvo en derribo, profundidad correcta entre edificios y unidades. Cámara automática al terminar de desplegar; tocar zoom/arrastrar o pulsar seguimiento devuelve control. Sin seguimiento ni poses animadas si se reduce movimiento. Caminos dibujados por capas de red completas, sin contornos de extremos redondos en cruces. 8.316 objetivos de cámara y 144 casos de poses sin mutación, Chrome 393→320→844 incursión de prueba, 100%/3 estrellas, +48 copas (60→108) y guardado. FPS estable 59–60 tras carga inicial; no equipo físico.
