@@ -121,3 +121,6 @@ Las nuevas defensas automáticas guardan una instantánea del nivel y posición 
 
 ### V39 · Caminos de tierra y campos
 Material procedural original de grava y color con uniones suaves, anclado al mundo, cruces sin bordes superpuestos, parcelas con márgenes y relieve más visibles. Se conserva el trazado público y las conexiones de juego; la microcurvatura solo es visual. 27.244 comprobaciones de extremos y radios, sin modificar coordenadas. Comparativa Chrome móvil 393, incursión completa 320→844 contra La Atalaya · Palomar: 100%, 3★, +48 (60→108), recarga 393 mantuvo dos victorias, una conquista y 108 copas; atlas real muestra ese rival. Render p95 observado 0,7 ms en batalla horizontal, 0,6 ms en vertical. Motor idéntico a V38.
+
+### V40 · Cartografía de las conquistas
+Atlas original sobre pergamino: relieves, arboledas dibujadas a tinta, cultivos, río, pistas y rosa de los vientos. No representa posiciones geográficas reales, no modifica reglas o progreso. 9.900 pruebas de marcadores y páginas idénticas. Chrome 320 (6+6+3), 393 (12+3) y 844 (9+6), selección con Intro de la aldea correcta, 900 copas y 15 conquistas tras recarga.
