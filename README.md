@@ -163,3 +163,6 @@ Las copas de árboles se dibujan delante o detrás de edificios, vecinos y tropa
 
 ### V53.0 — vida rural
 Oveja, cabra y gallinas originales modeladas en Blender merodean por zonas libres de la propia aldea, junto a granjas y casas, lejos de caminos y edificios. Respetan movimiento reducido y desaparecen al explorar o luchar en aldeas ajenas. No alteran recursos ni reglas. Se verificaron 41 suites, 256.000 posiciones de paseo y una conquista completa con mejora de granja.
+
+### V54.0 — conquistas que dejan huella
+La plaza de Pozuelo cambia al conquistar 1, 5 y 15 aldeas: pendón, monumento de piedra y copa sobre pedestal. Los tres modelos originales se colocan sólo en zonas libres, sin bloquear caminos, ganado ni edificios. Los hitos tienen un aviso breve al ganar, no modifican las reglas ni requieren gastar recursos. Confirmados en prueba de victoria real, traslado de ayuntamiento y recarga.
