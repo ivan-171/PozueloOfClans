@@ -886,16 +886,12 @@ function meadowEdge(bi){
  }
  return out;
 }
-function paintMeadowEdge(bi,biome){
- const edges=meadowEdge(bi);
+function paintMeadowEdge(bi,base){
+ const edges=meadowEdge(bi),outline=edges.flatMap(edge=>edge.map(q=>project(...q.outer)));
+ // One continuous meadow, not an artificial band around a rectangular tile.
+ ctx.save();ctx.filter='blur('+Math.max(.7,S*.085)+'px)';poly(outline,base);ctx.restore();
+ poly(outline,base);
  for(let edge of edges){
-  // Dark grassy verge over the cultivated headland. Inner coat meets the meadow gradient.
-  for(let j=1;j<edge.length;j++){
-   let a=edge[j-1],b=edge[j],mid=q=>q.inner.map((v,i)=>v+(q.outer[i]-v)*.68);
-   poly([project(...a.inner),project(...b.inner),project(...mid(b)),project(...mid(a))],biome.grass[1]);
-   poly([project(...mid(a)),project(...mid(b)),project(...b.outer),project(...a.outer)],bi===2?'#9b955fbc':'#708647c7');
-  }
-  // Grass tufts across the softer margin: small enough to read as plants, not gameplay markers.
   const r=G.rng(33+bi*23+edges.indexOf(edge)*73);
   for(let j=1;j<edge.length;j++){let a=edge[j-1],b=edge[j];for(let i=0;i<5;i++){
    let t=r(),u=.15+r()*.73,pt=a.inner.map((v,k)=>(v+(b.inner[k]-v)*t)+(a.outer[k]-v+(b.outer[k]-a.outer[k]-b.inner[k]+v)*t)*u),q=project(...pt);
@@ -996,8 +992,7 @@ for(let {x,y,width,depth,tone,seed} of fieldParcels(bi)){
 
 
 paintSurface();
-paintMeadowEdge(bi,biome);
-let base=ctx.createLinearGradient(0,oy,0,oy+S*24);base.addColorStop(0,biome.grass[0]);base.addColorStop(.38,biome.grass[1]);base.addColorStop(1,biome.grass[2]);poly([project(0,0),project(24,0),project(24,24),project(0,24)],base,moving||buildType||showDeployment?'#6b754a':null,moving||buildType?1.5:0);
+let base=ctx.createLinearGradient(0,oy,0,oy+S*24);base.addColorStop(0,biome.grass[0]);base.addColorStop(.38,biome.grass[1]);base.addColorStop(1,biome.grass[2]);paintMeadowEdge(bi,base);if(moving||buildType||showDeployment)poly([project(0,0),project(24,0),project(24,24),project(0,24)],'transparent','#6b754a',moving||buildType?1.5:.6);
 for(let x=0;x<24;x++)for(let y=0;y<24;y++)if((moving||buildType||showDeployment)&&(x+y)%2===0)poly([project(x,y),project(x+1,y),project(x+1,y+1),project(x,y+1)],'#b9bb7614');
 // Natural patches soften terrain and show vegetated field boundaries without altering the playable grid.
 const patchRand=G.rng(1782);for(let n=0;n<38;n++){let x=.5+patchRand()*23,y=.5+patchRand()*23,r=.6+patchRand()*1.7,jitter=patchRand();let pts=Array.from({length:9},(_,i)=>{let a=i*Math.PI*2/9,k=r*(.73+patchRand()*.27);return project(x+Math.cos(a)*k,y+Math.sin(a)*k*.72)});poly(pts,jitter>.45?'#6c83501b':'#cab87623')}
