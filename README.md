@@ -175,3 +175,5 @@ Al pulsar la tarjeta de un edificio, el mapa lo encuadra si queda fuera del áre
 
 ### V57.0 — volver y seguir jugando
 El resumen al volver muestra ingresos y la obra que terminó, con acceso directo al edificio. Si terminó sólo entrenamiento o investigación, abre el cuartel o la fragua; si sólo hay recursos, permite cerrar sin acciones innecesarias. El ingreso pasivo no se modifica ni se cobra dos veces. Se verificaron 2.000 retornos y las cuatro ramas en Chrome móvil.
+
+**V58.0**: exploración móvil: título resumido sin repetir nombre del rival, tipo de reto visible y alcance de defensa antes del ejército. En 320×568, botón de alcance visible por completo (98×44 px); se puede consultar, cambiar rival por 15 monedas y regresar al cuartel conservando el mismo rival. Sin cambios en motor o balance. 46 suites y 2.000 comprobaciones específicas aprobadas; combate completo en Chrome a 393→844, 100%, tres estrellas, recompensa +48 copas, recarga y reposición comprobadas.
