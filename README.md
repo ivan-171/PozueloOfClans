@@ -100,3 +100,6 @@ Doce poses 3D de marcha y ataque sincronizadas con el evento real, orientación 
 
 ### V32 · Arquitectura y regiones
 Seis siluetas de Ayuntamiento (cada nivel), cinco de torre y tres paisajes persistentes por identidad del rival: Campiña, Páramo y Encinar. Siete modelos nuevos/rehechos con cámara ajustada y anclaje geométrico, sin recortes; decoración y color no modifican el combate. 10.000 identidades deterministas y 24 correspondencias nivel/arte; Chrome Leyenda 2.200 copas, torre mejorada a 2, tres paisajes observados, rival Encinar conservado tras recarga 320, incursión de 34 tropas, victoria de una estrella 35% +39 a 2239, torre2 y Ayto6 tras recarga.
+
+### V33 · Terreno pintado y claridad de asedio
+Material periódico original WebP (25KB) aplicado en coordenadas del mundo y cacheado, surcos más naturales, posición de árboles intacta. Las barras de PS aparecen al recibir daño en vez de saturar con todas las barras; números reales de impactos se recolocan cuando hay espacio y nunca alteran el daño. 20.000 pruebas de límites de etiquetas. Chrome veterano 34 tropas, lectura más clara y 60 FPS/1.1ms en 320 tras carga; B 9 tropas 100%, +48 copas (60→108) y recarga. Motor sin cambios.
