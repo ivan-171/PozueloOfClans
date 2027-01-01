@@ -103,3 +103,6 @@ Seis siluetas de Ayuntamiento (cada nivel), cinco de torre y tres paisajes persi
 
 ### V33 · Terreno pintado y claridad de asedio
 Material periódico original WebP (25KB) aplicado en coordenadas del mundo y cacheado, surcos más naturales, posición de árboles intacta. Las barras de PS aparecen al recibir daño en vez de saturar con todas las barras; números reales de impactos se recolocan cuando hay espacio y nunca alteran el daño. 20.000 pruebas de límites de etiquetas. Chrome veterano 34 tropas, lectura más clara y 60 FPS/1.1ms en 320 tras carga; B 9 tropas 100%, +48 copas (60→108) y recarga. Motor sin cambios.
+
+### V34 · Menú ilustrado y accesible
+Los 42 iconos de menú encuadran el arte original dentro de su control, usando la misma imagen sin descargar duplicados. Precio y duración separados, coste incluido en la etiqueta accesible; estado En obras real. Tres tropas visibles en móvil 320, controles 94×80 dentro de panel, pestañas con contraste uniforme. Chrome compra de fortachón, mejora torre200/20s, incursión con 9 tropas 100% +48 copas, y recarga torre2/icono correspondiente, una tropa entrenada durante combate y 48 copas conservadas. Sin cambios de economía.
