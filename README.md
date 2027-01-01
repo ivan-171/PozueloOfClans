@@ -106,3 +106,6 @@ Material periódico original WebP (25KB) aplicado en coordenadas del mundo y cac
 
 ### V34 · Menú ilustrado y accesible
 Los 42 iconos de menú encuadran el arte original dentro de su control, usando la misma imagen sin descargar duplicados. Precio y duración separados, coste incluido en la etiqueta accesible; estado En obras real. Tres tropas visibles en móvil 320, controles 94×80 dentro de panel, pestañas con contraste uniforme. Chrome compra de fortachón, mejora torre200/20s, incursión con 9 tropas 100% +48 copas, y recarga torre2/icono correspondiente, una tropa entrenada durante combate y 48 copas conservadas. Sin cambios de economía.
+
+### V35 · Paisaje con intención
+Los árboles conservan su ubicación si es segura o se desplazan a una margen cercana cuando invaden camino o edificio. Flores cerca de ermita/taberna, carro en era/pósito y madera cerca de casas/fragua, no objetos dispersos sin explicación. Caché del paisaje por disposición de edificios/bioma; no recalcula al desplazar cámara. 85.949 posiciones comprobadas en 1.400 disposiciones. Chrome casa trasladada y mejorada, mapa coherente, incursión completa 100% +48 a 108 y recarga conservó ubicación/nivel. P95 render observado 1.1ms en 393 durante pan y 0.7ms en 320 durante batalla. 
