@@ -169,3 +169,6 @@ La plaza de Pozuelo cambia al conquistar 1, 5 y 15 aldeas: pendón, monumento de
 
 ### V55.0 — obras reconocibles en el mapa
 Los edificios en construcción muestran andamios de madera originales, salientes, travesaños y escaleras adaptados a su altura; la era de cereal usa un carro agrícola. Se conserva la barra de progreso y los timers. Probadas cuatro obras, dos simultáneas, una incursión mientras terminaban y recarga con niveles intactos.
+
+### V56.0 — selección visible
+Al pulsar la tarjeta de un edificio, el mapa lo encuadra si queda fuera del área cómoda, sin cambiar el zoom ni mover la cámara cuando ya es visible. Los avisos temporales de la acción anterior desaparecen al seleccionar otra estructura. Probados 13.105 estados geométricos, 44 suites, traslado y mejora de era, victoria y recarga.
